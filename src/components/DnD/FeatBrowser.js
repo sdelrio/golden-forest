@@ -24,6 +24,7 @@ export default function FeatBrowser({ children }) {
                     level: child.props.level || 0,
                     abilityIncrease: child.props.abilityIncrease || [],
                     book: child.props.book || '',
+                    type: child.props.type || '',
                     id: child.props.name.replace(/\s+/g, '-').toLowerCase()
                 });
             }
@@ -96,6 +97,7 @@ export default function FeatBrowser({ children }) {
                             <option value="All">All Books</option>
                             <option value="Player's Handbook">Player's Handbook</option>
                             <option value="Heroes of Faerûn">Heroes of Faerûn</option>
+                            <option value="Arcana Unleashed">Arcana Unleashed</option>
                             <option value="Fifth Edition Feats">Fifth Edition Feats</option>
                             <option value="Epic Characters & Heroes Handbook">Epic Characters & Heroes Handbook</option>
                         </select>

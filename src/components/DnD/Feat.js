@@ -5,6 +5,7 @@ import { FeatFilterContext } from './FeatBrowser';
 export const BOOK_ALIASES = {
     "Player's Handbook": ['phb', 'phb2024'],
     "Heroes of Faerûn": ['hof', 'hof2024'],
+    "Arcana Unleashed": ['au'],
     "Fifth Edition Feats": ['fef'],
     "Unknown": ['unknown'],
     "Epic Characters & Heroes Handbook": ['echh'],

@@ -10,7 +10,8 @@ export default function FeatTable({ category }) {
     const filteredFeats = allFeats.filter(feat => {
         // 1. Category Filter
         let categoryMatch = false;
-        if (category === 'Origin') categoryMatch = feat.level < 4;
+        if (category === 'Origin') categoryMatch = feat.level < 4 && feat.type !== 'Fighting Style Feat';
+        else if (category === 'Fighting Style') categoryMatch = feat.type === 'Fighting Style Feat';
         else if (category === 'General') categoryMatch = feat.level >= 4 && feat.level < 19;
         else if (category === 'L19') categoryMatch = feat.level === 19;
         else if (category === 'L21') categoryMatch = feat.level === 21;

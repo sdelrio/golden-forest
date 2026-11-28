@@ -45,6 +45,58 @@ These Feats are in the Origin category. Can be selected anytime you pick a feat.
 - _**Initiative Swap.**_ Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can't make this swap if you or the ally has the Incapacitated condition.
 </Feat>
 
+<Feat name="Arcane Artist" level={0} book="au">
+
++ _**Cantrip.**_ You learn the Minor Illusion cantrip. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat).
++ _**Inspiring Magic.**_ When you cast a spell from the Illusion school, you can choose one ally within 30 feet of yourself who can see you. That ally gains Heroic Inspiration. Once you use this benefit, you can't use it again until you finish a Long Rest.
+
+</Feat>
+
+<Feat name="Arcane Eloquence" level={0} book="au">
+
++ _**Cantrip.**_ You learn the Vicious Mockery cantrip. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat).
++ _**Smooth Talker.**_ When you make a Charisma (Deception, Intimidation, or Persuasion) check, you can roll 1d4 and add the number rolled to the ability check.
+
+</Feat>
+
+<Feat name="Arcane Infiltrator" level={0} book="au">
+
++ _**Cantrip.**_ You learn the Friends cantrip. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat).
++ _**Cunning Diversion.**_ You can take the Dodge action as a Bonus Action. You can use this benefit a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.
+
+</Feat>
+
+<Feat name="Arcane Omens" level={0} book="au">
+
++ _**Cantrip.**_ You learn the Guidance cantrip. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat).
++ _**Helpful Premonition.**_ When you or a creature you can see within 30 feet of yourself fails a saving throw, you can take a Reaction to roll 1d4 and add the number rolled to the save's total, potentially turning the failure into a success. You can use this benefit a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.
+
+</Feat>
+
+<Feat name="Arcane Overload" level={0} book="au">
+
++ _**Cantrip.**_ You learn the Fire Bolt cantrip. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat).
++ _**Power Surge.**_ When you cast an Evocation spell and deal damage with it, you can add your Proficiency Bonus to one damage roll of that spell. Once you use this benefit, you can't do so again until you finish a Long Rest.
+
+</Feat>
+
+<Feat name="Arcane Safeguard" level={0} book="au">
+
++ _**Cantrip.**_ You learn the Resistance cantrip. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat).
+
+  You can cast the Resistance cantrip as a Bonus Action. You can do so a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.
++ _**Sheltering Aid.**_ When you take the Help action to assist with an ally's ability check, that ally gains a number of Temporary Hit Points equal to your Proficiency Bonus.
+
+</Feat>
+
+<Feat name="Arcane Undertaker" level={0} book="au">
+
++ _**Cantrip.**_ You learn one Cleric or Wizard cantrip of your choice. The cantrip must be from the Necromancy school. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat).
++ _**Knowledge from the Dead.**_ When you make an Intelligence (History) or Wisdom (Medicine) check, you can roll 1d4 and add the number rolled to the ability check.
++ _**Understanding of Death.**_ When you take the Help action to stabilize a creature with 0 Hit Points, you gain Heroic Inspiration. Once you use this benefit, you can't use it again until you finish a Long Rest.
+
+</Feat>
+
 <Feat name="Crafter" level={0} book="phb">
 
 - _**Tool Proficiency.**_ You gain proficiency with three different Artisan's Tools of your choice from the Fast Crafting table.
@@ -78,6 +130,14 @@ These Feats are in the Origin category. Can be selected anytime you pick a feat.
 
 + _**Speak with Animals:**_ You always have the Speak with Animals spell prepared and can cast it with any spell slots you have. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat). When you cast this spell as a Ritual, its duration is 8 hours.
 + _**Tag Team:**_ When you take the Help action, you can switch places with a willing ally within 5 feet of yourself as part of that same action. This movement doesn't provoke Opportunity Attacks. You can't use this benefit if the ally has the Incapacitated condition.
+</Feat>
+
+<Feat name="Familiar Friend" level={0} book="au">
+
++ _**Faithful Companion.**_ You always have the Find Familiar spell prepared. Intelligence, Wisdom, or Charisma is your spellcasting ability for this spell (choose when you select this feat). You can cast it once without a spell slot or Material components, and you regain the ability to cast it in this way when you finish a Long Rest. You can also cast the spell using any spell slots you have.
++ _**Fortified Familiar.**_ When you cast the Find Familiar spell, your familiar's Hit Point maximum and current Hit Points are increased by an amount equal to twice your character level.
++ _**Helpful Friend.**_ When you make an ability check using a skill in which you have proficiency while your familiar is within 5 feet of you, you gain Advantage on the check. You can use this benefit a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.
+
 </Feat>
 
 <Feat name="Harper Agent" level={0} book="hof">
@@ -120,6 +180,13 @@ These Feats are in the Origin category. Can be selected anytime you pick a feat.
 + _**Encouraging Song.**_ As you finish a Short or Long Rest, you can play a song on a Musical Instrument with which you have proficiency and give Heroic Inspiration to allies who hear the song. The number of allies you can affect in this way equals your Proficiency Bonus.
 </Feat>
 
+<Feat name="Portal Jumper" level={0} book="au">
+
++ _**Otherworldly Resilience.**_ You have Resistance to one of the following damage types: Necrotic, Psychic, or Radiant (choose when you select this feat).
++ _**Portal Step.**_ You can spend 15 feet of movement to teleport to an unoccupied space you can see within 15 feet of yourself. You can use this benefit a number of times equal to your Proficiency Bonus but only once per turn, and you regain all expended uses when you finish a Long Rest.
+
+</Feat>
+
 <Feat name="Purple Dragon Rook" level={0} book="hof">
 
 + _**Entreat.**_ You gain proficiency in one of the following skills: Insight, Performance, or Persuasion.
@@ -158,6 +225,15 @@ Your Hit Point maximum increases by an amount equal to twice your character leve
 
 </Feat>
 
+<Feat name="Transmuted Anatomy" level={0} book="au">
+
++ _**Lengthened Stride.**_ Your Speed increases by 5 feet.
++ _**Resilient Anatomy.**_ You have Advantage on saving throws against effects that would compel you to shape-shift against your will.
+
+  Additionally, when you fail a Constitution saving throw, you can take a Reaction to roll 1d4 and add the number rolled to the save, potentially turning the failure into a success. You can use this benefit a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.
+
+</Feat>
+
 <Feat name="Tyro of the Gauntlet" level={0} book="hof">
 
 + _**Stand as One.**_ When an ally within 5 feet of you is subjected to an effect that would push or pull it, you can take a Reaction to prevent that ally from being pushed or pulled. To receive this benefit, the ally can't have the Incapacitated condition.
@@ -179,6 +255,23 @@ Can be selected from level 4th onwards.
 <FeatTable category="General" />
 
 
+
+<Feat name="Abjuration Adept" level={4} book="au" abilityIncrease={["Intelligence", "Wisdom", "Charisma"]} prerequisite="Spellcasting or Pact Magic Feature">
+
++ _**Additional Spells.**_ Your prowess allows you to always have certain spells at the ready. When you have spell slots of a level specified in the Abjuration Adept Spells table, you thereafter always have the spells listed for that level and lower prepared.
++ _**Protective Ward.**_ When you cast a spell from the Abjuration school using a spell slot, you or one creature you can see within 30 feet of yourself gains Temporary Hit Points equal to twice the level of spell slot expended.
+
+#### Abjuration Adept Spells
+
+| Spell Slot Level | Spell |
+|:---:|:---|
+| 1 | Shield |
+| 2 | Lesser Restoration |
+| 3 | Protection from Energy |
+| 4 | Banishment |
+| 5 | Mass Cure Wounds |
+
+</Feat>
 
 <Feat name="Active Alchemy"
 level={4}
@@ -404,6 +497,23 @@ Once you use this ability you cannot do so again until you complete a short or l
 
 </Feat>
 
+<Feat name="Conjuration Adept" level={4} book="au" abilityIncrease={["Intelligence", "Wisdom", "Charisma"]} prerequisite="Spellcasting or Pact Magic Feature">
+
++ _**Additional Spells.**_ Your prowess allows you to always have certain spells at the ready. When you have spell slots of a level specified in the Conjuration Adept Spells table, you thereafter always have the spells listed for that level and lower prepared.
++ _**Persistent Conjuration.**_ While maintaining Concentration on a spell from the Conjuration school, you gain a bonus to Constitution saving throws to maintain this Concentration. This bonus is equal to the ability modifier of the score increased by this feat.
+
+#### Conjuration Adept Spells
+
+| Spell Slot Level | Spell |
+|:---:|:---|
+| 1 | Entangle |
+| 2 | Misty Step |
+| 3 | Conjure Animals |
+| 4 | Dimension Door |
+| 5 | Conjure Elemental |
+
+</Feat>
+
 <Feat name="Counter-Riposte" level={4}
 abilityIncrease={["Strength","Dexterity"]}
 youGain={false}
@@ -463,6 +573,25 @@ book="echh">
 When the chips are down and the situation looks dire, you rise to the occasion.
 + If you fail a saving throw, you gain advantage on the next saving throw your roll during this encounter.
 + When you have less than one-half of your maximum hit points (rounded down), your weapon attacks each round deal an extra 2 damage of the weapon type.
+
+</Feat>
+
+<Feat name="Divination Adept" level={4} book="au" abilityIncrease={["Intelligence", "Wisdom", "Charisma"]} prerequisite="Spellcasting or Pact Magic Feature">
+
++ _**Additional Spells.**_ Your prowess allows you to always have certain spells at the ready. When you have spell slots of a level specified in the Divination Adept Spells table, you thereafter always have the spells listed for that level and lower prepared.
++ _**Prescient Intervention.**_ When a creature you can see within 60 feet of yourself makes a D20 Test, you can take a Reaction to give that creature Advantage or Disadvantage (your choice) on that roll.
+
+  Once you use this benefit, you can't do so again until you finish a Long Rest. You can also regain use of this feature when you cast a spell from the Divination school using a spell slot.
+
+#### Divination Adept Spells
+
+| Spell Slot Level | Spell |
+|:---:|:---|
+| 1 | Detect Evil and Good |
+| 2 | Mind Spike |
+| 3 | Clairvoyance |
+| 4 | Divination |
+| 5 | Scrying |
 
 </Feat>
 
@@ -566,12 +695,37 @@ book="phb">
 
 </Feat>
 
+<Feat name="Elemental Familiar" level={4} book="au" abilityIncrease={["Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"]} prerequisite="Familiar Friend Feat">
+
++ _**Elemental Energy.**_ You learn how to imbue your familiar with elemental power. When you cast the Find Familiar spell, choose Acid, Cold, Fire, Lightning, or Thunder damage. Your familiar is imbued with this energy until you cast Find Familiar again, granting it the following benefits:
+  + _**Elemental Resistance.**_ Your familiar has Resistance to the chosen damage type.
+  + _**Energy Pulse.**_ As a Bonus Action, you command your familiar to unleash a burst of elemental energy. Your familiar must be within 120 feet of you and take a Reaction to unleash this burst. Each creature in a 5-foot Emanation originating from your familiar makes a Dexterity saving throw (DC 8 plus your spellcasting ability modifier for the Find Familiar spell and your Proficiency Bonus). On a failed save, a creature takes 2d4 damage of the chosen type, and if the creature is Medium or smaller, it has the Prone condition.
+
+</Feat>
+
 <Feat name="Elementary Expertise" level={4}
 prerequisite="The ability to cast at least one spell"
 youGain={false}
 book="echh">
 
 You can cast a 1st level spell which you know or have prepared with your spellcasting feature without expending a spell slot. When you do, treat the spell as though it were cast using a spell slot equal to your proficiency bonus. Once you cast a spell this way you cannot do so again until you complete a short or long rest.
+
+</Feat>
+
+<Feat name="Enchantment Adept" level={4} book="au" abilityIncrease={["Intelligence", "Wisdom", "Charisma"]} prerequisite="Spellcasting or Pact Magic Feature">
+
++ _**Additional Spells.**_ Your prowess allows you to always have certain spells at the ready. When you have spell slots of a level specified in the Enchantment Adept Spells table, you thereafter always have the spells listed for that level and lower prepared.
++ _**Subtle Enchantments.**_ When you cast a spell from the Enchantment school using a spell slot, you can cast it without any Verbal, Somatic, or Material components, except Material components that are consumed by the spell or that have a cost specified in the spell.
+
+#### Enchantment Adept Spells
+
+| Spell Slot Level | Spell |
+|:---:|:---|
+| 1 | Dissonant Whispers |
+| 2 | Enthrall |
+| 3 | Hold Person |
+| 4 | Dominate Beast |
+| 5 | Modify Memory |
 
 </Feat>
 
@@ -598,6 +752,23 @@ The spell slots can have a combined leveI that is equal to or less than half you
 For example, if you're a 4th-level bard, you can recover up to two leves worth of spell slots. You can recover either a 2nd-level spell slot or two 1st-level spell slots.
 
 If you already have this feature (i.e. wizard and some druids), you can use this feature 2 times between long rests.
+
+</Feat>
+
+<Feat name="Evocation Adept" level={4} book="au" abilityIncrease={["Intelligence", "Wisdom", "Charisma"]} prerequisite="Spellcasting or Pact Magic Feature">
+
++ _**Additional Spells.**_ Your prowess allows you to always have certain spells at the ready. When you have spell slots of a level specified in the Evocation Adept Spells table, you thereafter always have the spells listed for that level and lower prepared.
++ _**Fueled Evocation.**_ Once per turn when you cast an Evocation spell and deal damage, you can roll up to two of your unexpended Hit Point Dice and add the total rolled to one of the spell's damage rolls. Those Hit Point Dice are then expended.
+
+#### Evocation Adept Spells
+
+| Spell Slot Level | Spell |
+|:---:|:---|
+| 1 | Chromatic Orb |
+| 2 | Shatter |
+| 3 | Fireball |
+| 4 | Vitriolic Sphere |
+| 5 | Wall of Force |
 
 </Feat>
 
@@ -739,6 +910,25 @@ You are a broad and formidable size for your race, either due to extensive train
 
 </Feat>
 
+<Feat name="Illusion Adept" level={4} book="au" abilityIncrease={["Intelligence", "Wisdom", "Charisma"]} prerequisite="Spellcasting or Pact Magic Feature">
+
++ _**Additional Spells.**_ Your prowess allows you to always have certain spells at the ready. When you have spell slots of a level specified in the Illusion Adept Spells table, you thereafter always have the spells listed for that level and lower prepared.
++ _**Masterful Illusions.**_ When you cast a spell from the Illusion school using a spell slot, you can cast it without any Verbal, Somatic, or Material components, except Material components that are consumed by the spell or that have a cost specified in the spell.
+
+  Additionally, creatures have Disadvantage on Intelligence (Investigation) checks made to discern the true nature of illusions created by your spells.
+
+#### Illusion Adept Spells
+
+| Spell Slot Level | Spell |
+|:---:|:---|
+| 1 | Silent Image |
+| 2 | Phantasmal Force |
+| 3 | Major Image |
+| 4 | Hallucinatory Terrain |
+| 5 | Seeming |
+
+</Feat>
+
 <Feat name="Inspiring Leader" level={4}
 prerequisite="Wisdom or Charisma 13+"
 abilityIncrease={["Charisma","Wisdom"]}
@@ -840,6 +1030,13 @@ book="phb">
 
 + _**Concentration Breaker.**_ When you damage a creature that is concentrating, it has Disadvantage on the saving throw it makes to maintain Concentration.
 + _**Guarded Mind.**_ If you fail an Intelligence, a Wisdom, or a Charisma saving throw, you can cause yourself to succeed instead. Once you use this benefit, you can't use it again until you finish a Short or Long Rest.
+
+</Feat>
+
+<Feat name="Magic Connoisseur" level={4} book="au" abilityIncrease={["Intelligence", "Wisdom", "Charisma"]} prerequisite="Magic Initiate Feat">
+
++ _**Additional Spells.**_ Choose a level 1 and a level 2 spell from the same list you selected for the Magic Initiate feat's cantrips. You always have those spells prepared. You can cast each spell once without a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest. You can also cast those spells using any spell slots you have of the appropriate level. The spellcasting ability for these spells is the same as the spellcasting ability chosen for your Magic Initiate feat's spells.
++ _**Spell Change.**_ Whenever you gain a new level, you can replace one of the spells you chose for this feat with a different spell of the same level from the chosen spell list.
 
 </Feat>
 
@@ -986,6 +1183,23 @@ You can use this benefit a number of times equal to your Proficiency Bonus, and 
 
 </Feat>
 
+<Feat name="Necromancy Adept" level={4} book="au" abilityIncrease={["Intelligence", "Wisdom", "Charisma"]} prerequisite="Spellcasting or Pact Magic Feature">
+
++ _**Additional Spells.**_ Your prowess allows you to always have certain spells at the ready. When you have spell slots of a level specified in the Necromancy Adept Spells table, you thereafter always have the spells listed for that level and lower prepared.
++ _**Life Manipulation.**_ When you cast a spell from the Necromancy school using a spell slot, you can immediately roll up to two of your unexpended Hit Point Dice. You regain Hit Points equal to the total rolled plus the level of spell slot expended. Those Hit Point Dice are then expended.
+
+#### Necromancy Adept Spells
+
+| Spell Slot Level | Spell |
+|:---:|:---|
+| 1 | Inflict Wounds |
+| 2 | Ray of Enfeeblement |
+| 3 | Vampiric Touch |
+| 4 | Blight |
+| 5 | Raise Dead |
+
+</Feat>
+
 <Feat name="Nimble Physique" level={4} prerequisite="Dexterity 14 or higher" abilityIncrease={["Dexterity"]} youGain={false}>
 
 You are small and thin for your race. You have a mysterious and consistent ability to avoid danger.
@@ -1007,6 +1221,14 @@ This feat grants the following benefits:
 
 + _**Resurge.**_ When you have the Prone condition, you can right yourself with only 5 feet of movement.
 + _**Stronger Together.**_ If you are within 5 feet of an ally that doesn't have the Incapacitated condition, you and that ally have Advantage on Strength saving throws. You can't use this benefit while you have the Incapacitated condition.
+
+</Feat>
+
+<Feat name="Otherworldly Familiar" level={4} book="au" abilityIncrease={["Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"]} prerequisite="Familiar Friend Feat">
+
++ _**Otherworldly Power.**_ When you cast the Find Familiar spell, you can imbue your familiar with otherworldly might, which lasts until you cast Find Familiar again. While imbued, your familiar gains the following benefits:
+  + _**Energy Resistance.**_ Choose Necrotic, Poison, Psychic, Radiant, or Thunder damage. Your familiar has Resistance to the chosen damage type.
+  + _**Phase Walk.**_ Your familiar can move through other creatures and objects as if they were Difficult Terrain. If your familiar ends its turn inside an object, it is shunted to the last unoccupied space it was in.
 
 </Feat>
 
@@ -1265,11 +1487,31 @@ When casting a spell with this feat, intelligence is your casting modifier.
 
 </Feat>
 
+<Feat name="Soothing Familiar" level={4} book="au" abilityIncrease={["Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"]} prerequisite="Familiar Friend Feat">
+
++ _**Healing Beacon.**_ Positive energy fills a 5-foot Emanation originating from your familiar as long as it is within 120 feet of you. Whenever an ally in that Emanation rolls a die to determine the number of Hit Points restored to a creature, that ally can treat a roll of 1 or 2 on the die as a 3.
+
+</Feat>
+
 <Feat name="Speedy" level={4} prerequisite="Dexterity or Constitution 13+" abilityIncrease={["Dexterity","Constitution"]} book="phb">
 
 + _**Speed Increase.**_ Your Speed increases by 10 feet.
 + _**Dash over Difficult Terrain.**_ When you take the Dash action on your turn, Difficult Terrain doesn't cost you extra movement for the rest of that turn.
 + _**Agile Movement.**_ Opportunity Attacks have Disadvantage against you.
+
+</Feat>
+
+<Feat name="Spell Resistant" level={4} book="au" abilityIncrease={["Dexterity", "Constitution"]}>
+
++ _**Magical Resilience.**_ You have Resistance to one of the following damage types (choose when you gain this feat): Necrotic, Psychic, Radiant, or Thunder.
++ _**Magic Resistant.**_ When you would fail a saving throw against a spell or magical effect, you can roll 1d6 and add the number rolled to the save's total, potentially turning the failure into a success. You can use this benefit a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.
+
+</Feat>
+
+<Feat name="Spell Subterfuge" level={4} book="au" abilityIncrease={["Intelligence", "Wisdom", "Charisma"]} prerequisite="Spellcasting or Pact Magic Feature">
+
++ _**Shrouding Spells.**_ After you cast a spell that has a casting time of an action using a spell slot, you can take both the Dash and Hide actions as a Bonus Action. You can use this benefit a number of times equal to the ability modifier of the score increased by this feat, and you regain all expended uses when you finish a Long Rest.
++ _**Sneaky Casting.**_ If you have the Hide action's Invisible condition, casting a spell with a Verbal component or making a spell attack doesn't end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover.
 
 </Feat>
 
@@ -1410,6 +1652,23 @@ youGain={false}>
 
 </Feat>
 
+<Feat name="Transmutation Adept" level={4} book="au" abilityIncrease={["Intelligence", "Wisdom", "Charisma"]} prerequisite="Spellcasting or Pact Magic Feature">
+
++ _**Additional Spells.**_ Your prowess allows you to always have certain spells at the ready. When you have spell slots of a level specified in the Transmutation Adept Spells table, you thereafter always have the spells listed for that level and lower prepared.
++ _**Magical Augmentation.**_ On your turn when you cast a spell from the Transmutation school using a spell slot, your Speed increases by a number of feet equal to five times the level of spell slot expended. This increase lasts until the end of the turn.
+
+#### Transmutation Adept Spells
+
+| Spell Slot Level | Spell |
+|:---:|:---|
+| 1 | Jump |
+| 2 | Spider Climb |
+| 3 | Slow |
+| 4 | Polymorph |
+| 5 | Animate Objects |
+
+</Feat>
+
 <Feat name="Unrelenting Caster" level={4}
 prerequisite="The ability to cast at least one spell"
 abilityIncrease={["Charisma","Wisdom","Intelligence"]}
@@ -1434,6 +1693,13 @@ prerequisite="Spellcasting feature" youGain={false}>
 + _**Concentration.**_ You have Advantage on Constitution Saving Throws that you make to maintain Concentration.
 + _**Reactive Spell.**_ When a creature provokes an Opportunity Attack from you by leaving your reach, you can take a Reaction to cast a spell at the creature rather than making an Opportunity Attack. The spell must have a casting time of one action and must target only that creature.
 + _**Somatic Components.**_ You can perform the Somatic components of spells even when you have weapons or a Shield in one or both hands.
+
+</Feat>
+
+<Feat name="Warlike Familiar" level={4} book="au" abilityIncrease={["Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"]} prerequisite="Familiar Friend Feat">
+
++ _**Battle Familiar.**_ You always have the Battle Familiar spell (see chapter 2) prepared. You can cast it once without a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level. Your spellcasting ability for this spell is the one chosen for the Faithful Companion benefit of your Familiar Friend feat.
++ _**Intercept Attack.**_ When a creature within 5 feet of your familiar is hit by an attack roll, your familiar can take a Reaction to add a bonus to the creature's Armor Class against that attack, potentially causing the attack to miss. The bonus is equal to your Proficiency Bonus.
 
 </Feat>
 
@@ -1464,6 +1730,20 @@ A spell cast using a whimsy requires no components, and a creature uses its spel
 
 + _**Retaliate.**_ Immediately after a creature within 5 feet of you hits you with a melee attack, you can make an Opportunity Attack against that creature.
 + _**Versatile Merc.**_ When you finish a Long Rest, choose a skill in which you have proficiency. You have Expertise in that skill until you finish your next Long Rest.
+
+</Feat>
+
+## Fighting Style Feats
+
+These feats require the Fighting Style feature.
+
+<FeatTable category="Fighting Style" />
+
+<Feat name="Arcane Warrior" level={0} book="au" type="Fighting Style Feat" prerequisite="Fighting Style Feature" youGain={false}>
+
+You learn two Wizard cantrips of your choice. Mage Hand and Ray of Frost are recommended. Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (choose when you select this feat).
+
+Whenever you gain a level, you can replace one of these cantrips with another Wizard cantrip.
 
 </Feat>
 
@@ -1552,6 +1832,12 @@ abilityIncrease={["Charisma","Wisdom","Intelligence","Dexterity","Strength","Con
 
 + _**Energy Resistances.**_ You gain Resistance to two of the following damage types of your choice: Acid, Cold, Fire, Lightning, Necrotic, Poison, Psychic, Radiant, or Thunder. Whenever you finish a Long Rest, you can change your choices.
 + _**Energy Redirection.**_ When you take damage of one of the types chosen for the Energy Resistances benefit, you can take a Reaction to direct damage of the same type toward another creature you can see within 60 feet of yourself that isn't behind Total Cover. If you do so, that creature must succeed on a Dexterity saving throw (DC 8 plus your Constitution modifier and Proficiency Bonus) or take damage equal to 2d12 plus your Constitution modifier.
+
+</Feat>
+
+<Feat name="Boon of Erupting Spellpower" level={19} book="au" abilityIncrease={["Intelligence", "Wisdom", "Charisma"]} abilityMax={30} prerequisite="Spellcasting or Pact Magic Feature">
+
++ _**Spell Overload.**_ When you cast a spell that deals damage using a spell slot, you can cause its magical energy to surge. You can treat any 1 or 2 on a damage die rolled for the spell as a 3, and creatures that took damage from the spell also have the Prone condition. Once you use this benefit, you can't do so again until you roll Initiative or finish a Long or Short Rest.
 
 </Feat>
 
@@ -1646,6 +1932,18 @@ You gain 1 Legendary Action. A Legendary Action can be used at the end of anothe
 You can take this boon more than once, up to 3 times. Each time you take it after the first, you gain an additional Legendary Action. Only one Legendary Action can be used at a time.
 
 If you have more than 1 Legendary Action, you can spend 2 Legendary Actions to cast a spell up to 5th level with a casting time of one action, or you can spend 3 Legenday Actions to cast a spell up to 9th level with a casting time of one action.
+
+</Feat>
+
+<Feat name="Boon of Magic School Mastery" level={19} book="au" abilityIncrease={["Intelligence", "Wisdom", "Charisma"]} abilityMax={30} prerequisite="Spellcasting or Pact Magic Feature">
+
++ _**Mastered School.**_ Choose one of the eight schools of magic: Abjuration, Conjuration, Divination, Enchantment, Evocation, Illusion, Necromancy, or Transmutation. Your choice grants you the following features:
+  + _**Rote Casting.**_ Choose a level 1 spell from the chosen school that appears on your class's spell list. You always have that spell prepared and can cast it without a spell slot or spell components.
+  + _**Signature Arcanum.**_ Choose a level 7 or lower spell from the chosen school. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest.
+
+You can also cast these prepared spells using any spell slots you have of the appropriate level.
+
++ _**Repeatable.**_ You can take this feat more than once, but you must choose a different school of magic each time.
 
 </Feat>
 
@@ -1785,6 +2083,12 @@ book="hof">
 
 + _**Eye of the Storm.**_ You have Resistance to Lightning and Thunder damage. While you are Bloodied, you have Immunity to Lightning and Thunder damage.
 + _**Storm's Strength.**_ Creatures have Disadvantage on saving throws against your spells that deal Lightning or Thunder damage.
+
+</Feat>
+
+<Feat name="Boon of the Iron Mind" level={19} book="au" abilityIncrease={["Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"]} abilityMax={30}>
+
++ _**Unshakable Focus.**_ When you are maintaining Concentration on an effect, you lose Concentration only if you cast a spell or activate another effect that requires Concentration, if you have the Petrified or Unconscious condition, or if you die.
 
 </Feat>
 
@@ -2427,3 +2731,7 @@ You are able to focus on multiple tasks simultaneously, diverting your focus pre
 
 
 </FeatBrowser>
+
+## References
+
+- **Arcana Unleashed**, printed pages 26-33: Origin, General, Fighting Style, and Epic Boon feats.
