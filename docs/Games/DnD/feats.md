@@ -2731,7 +2731,3 @@ You are able to focus on multiple tasks simultaneously, diverting your focus pre
 
 
 </FeatBrowser>
-
-## References
-
-- **Arcana Unleashed**, printed pages 26-33: Origin, General, Fighting Style, and Epic Boon feats.
