@@ -6,11 +6,11 @@ tags: [web-development, rust, programming]
 
 # Micro-Frameworks & Thin Fullstack
 
-When lightweight HTML-first libraries like htmx pair with a performant server framework, you get a pattern best described as **"micro-JavaScript + thin fullstack"** — minimal client-side code, all rendering on the server. This isn't a single framework but a composition philosophy: small client library + fast backend + compile-time templating. **Topcoat** is the exception at the end of this page: a framework that bakes the same model in, with its own client runtime instead of htmx.
+When lightweight HTML-first libraries like htmx pair with a performant server framework, you get a pattern best described as **"micro-JavaScript + thin fullstack"**: minimal client-side code, all rendering on the server. This isn't a single framework but a composition philosophy: small client library + fast backend + compile-time templating. **Topcoat** is the exception at the end of this page: a framework that bakes the same model in, with its own client runtime instead of htmx.
 
 ## The HTMX + Axum Stack (Rust)
 
-A representative implementation: **HTMX (~14KB)** on the client, **Axum** (Tokio ecosystem) on the server, **Askama** for compile-time templates, and **SQLx** for database access.
+A representative implementation: **HTMX (16KB min+gzip in v4)** on the client, **Axum** (Tokio ecosystem) on the server, **Askama** for compile-time templates, and **SQLx** for database access.
 
 ```mermaid
 flowchart TB
@@ -26,19 +26,21 @@ flowchart TB
 
     Browser <-->|"HTTP (hx-get / hx-post)"| Router
 
-    SQLx -->|"Raw HTML fragment"| Browser
+    Askama -->|"Rendered HTML fragment"| Browser
 ```
 
-**How it works:** HTMX attributes (`hx-get`, `hx-post`, `hx-target`) on HTML tags trigger HTTP requests. The `axum-htmx` crate inspects the `HX-Request` header, letting a single route serve either a full page layout or an isolated HTML snippet. Askama compiles templates into Rust source code at build time — rendering small HTML blocks in ~109 nanoseconds, removing template rendering as a bottleneck entirely.
+**How it works:** HTMX attributes (`hx-get`, `hx-post`, `hx-target`) on HTML tags trigger HTTP requests. The `axum-htmx` crate inspects the `HX-Request` header, letting a single route serve either a full page layout or an isolated HTML snippet. Askama compiles templates into Rust source code at build time, so rendering is a function call rather than a parse of a template string.
 
 :::info
-**TechEmpower Round 23 — Position 7:** HTMX + Axum achieves extreme raw throughput on database-backed HTML responses. Real-world performance with standard database drivers (SQLx) lands around **38,700 req/sec** — a theoretical ceiling of ~3.3 billion page views/day on a single server, assuming no static assets, auth overhead, or connection pool exhaustion.
+**TechEmpower Round 23, Position 7:** the Axum entry ranks near the top on database-backed HTML responses. The figure belongs to the server framework, not to htmx: the client cost of htmx is a 16KB script, and server throughput does not depend on it. A reported **38,700 req/sec** with SQLx and Postgres is a theoretical ceiling of roughly 3.3 billion page views/day on one server, assuming no static assets, auth overhead or connection pool exhaustion.
 :::
 
 **Key advantages:**
-- **No client hydration:** The browser renders C++-tuned raw HTML fragments directly — no parsing heavy JS bundles
-- **Significant code reduction:** ~66% fewer total lines of code compared to equivalent React/Next.js apps
+- **No client hydration:** The browser parses plain HTML with its native parser, with no framework bundle to download and hydrate
+- **Significant code reduction:** ~67% fewer total lines of code in htmx's own React-to-htmx port
 - **No GC pauses:** Multi-threaded work-stealing execution without garbage collector overhead
+
+**Rust compile times** remain the friction point: over 55% of surveyed Rust developers report waiting more than 10 seconds for incremental rebuilds. Streaming SSR is supported by returning a streamed body, e.g. `Body::from_stream`.
 
 ## The HTMX + Go Stack
 
@@ -59,7 +61,7 @@ func addTask(w http.ResponseWriter, r *http.Request) {
   <button>Add</button>
 </form>
 
-<ul id="tasks">{{template "tasks" .Tasks}}</ul>
+<ul id="tasks">{{range .Tasks}}{{template "task" .}}{{end}}</ul>
 ```
 
 `hx-target` picks the element to update, `hx-swap` controls how the response is inserted (`beforeend`, `outerHTML`, `innerHTML`), and `hx-trigger` decides what fires the request (`click`, `change`, `keyup changed delay:500ms`). Toggling a task and editing it in place are the same shape: a handler returning the updated row.
@@ -93,7 +95,7 @@ The tradeoff is smaller: Go templates are less ergonomic than Askama's typed str
 
 **templ** is the closest match to Askama. Components are typed Go functions, so a missing field or a wrong argument is a build error, and the generated `_templ.go` files compile like any other code.
 
-```go
+```templ
 templ Task(t Task) {
 	<li id={ t.ID } class={ statusClass(t.Done) }>{ t.Title }</li>
 }
@@ -160,13 +162,17 @@ Topcoat does not replace **Axum**. It sits above it: Axum stays the choice for p
 | :--- | :--- |
 | **Interdependent state** | Apps where one input recalculates dozens of UI elements in real-time (e.g., spreadsheets) suffer from HTTP round-trip overhead |
 | **Frame-rate interactions** | High-frequency updates (60fps animations, canvas drawing, map dragging) require local client-side execution |
-| **Hiring & ecosystem** | Most web developers and component libraries target React; Rust + HTMX requires team buy-in outside the mainstream JS ecosystem |
+| **Hiring & ecosystem** | Most web developers and component libraries target React; every stack here needs buy-in outside the mainstream JS ecosystem |
 
 :::tip
 For localized client state (dropdown toggles, modal dialogs), combine **Alpine.js** alongside HTMX without needing a full SPA setup.
 :::
 
-**HTMX v4 (stable since 28 August 2026):** No longer beta. 4.0.2 is the current patch. Internally the release replaced `XMLHttpRequest` with the native `fetch` API, which is mostly transparent to users. What does change:
+Topcoat narrows the first wall by re-rendering only the subtrees that read a changed signal, but walls two and three stand.
+
+## HTMX v4 (2026)
+
+**Stable since 28 August 2026.** No longer beta; 4.0.2 is the current patch. Internally the release replaced `XMLHttpRequest` with the native `fetch` API, which is mostly transparent to users. What does change:
 
 - **Explicit inheritance:** attributes no longer cascade to children unless you write `hx-confirm:inherited`. This is the biggest migration item.
 - **Standardized events:** `htmx:beforeRequest` becomes `htmx:before:request`, and the `htmx:xhr:*` events are gone.
@@ -176,14 +182,14 @@ For localized client state (dropdown toggles, modal dialogs), combine **Alpine.j
 - **`hx-status`:** per-code behavior, e.g. `hx-status:422="target:#errors select:#validation-errors"`.
 
 :::warning
-**Install 4.x explicitly.** The team deliberately did not move the npm `latest` tag, so `npm i htmx.org` still installs 2.0.11 and keeps doing so until early 2027. Pin `htmx.org@4.0.x`, use the `next` tag, or load a versioned CDN URL. The 2.x line stays supported indefinitely, and v4 has its own docs at [four.htmx.org](https://four.htmx.org) because htmx.org still documents 2.x by default.
+**Install 4.x explicitly.** The team deliberately did not move the npm `latest` tag, so `npm i htmx.org` still installs 2.0.11 and keeps doing so until early 2027. Pin `htmx.org@4.0.x`, use the `next` tag, or load a versioned CDN URL. The 2.x line stays supported indefinitely, and v4 has its own docs at [four.htmx.org](https://four.htmx.org).
 :::
 
-**Rust compile times** remain a friction point — over 55% of surveyed Rust developers report waiting more than 10 seconds for incremental rebuilds. Streaming SSR is supported in Axum via the `IntoResponse` trait for custom error types. **Offline/PWA is not supported** by HTMX.
+**Offline/PWA is not supported** by htmx, in either line.
 
 ## Comparison to Mature Stacks
 
-The server-rendered HTML fragment pattern is not new. **Rails + Hotwire/Turbo** and **Laravel + Livewire** implement the same philosophy with more mature ecosystems. HTMX + Axum is not meaningfully different in approach - it's the same pattern with a lighter client (~14KB) and a Rust backend instead of Ruby/PHP. The Go variant trades peak throughput for a standard library only build.
+The server-rendered HTML fragment pattern is not new. **Rails + Hotwire/Turbo** and **Laravel + Livewire** implement the same philosophy with more mature ecosystems. HTMX + Axum is not meaningfully different in approach - it's the same pattern with a lighter client (~16KB) and a Rust backend instead of Ruby/PHP. The Go variant trades peak throughput for a standard-library-only build, and Topcoat goes the other way, turning the pattern into a framework with its own client runtime.
 
 ## When to Use
 
@@ -196,6 +202,7 @@ The server-rendered HTML fragment pattern is not new. **Rails + Hotwire/Turbo** 
 ## References
 
 - [HTMX + Axum Example](https://github.com/jeremyckahn/htmx-axum-template)
+- [A Real World React to htmx Port (67% less code)](https://htmx.org/essays/a-real-world-react-to-htmx-port/)
 - [Askama Template Benchmarks](https://askama-rs.github.io/template-benchmark/)
 - [TechEmpower Benchmarks Round 23](https://www.techempower.com/benchmarks/#section=data-r23)
 - [HTMX + Axum Deep Dive](https://youtu.be/vag9njGMb_4)
