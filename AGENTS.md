@@ -69,6 +69,11 @@ When I correct you, or you catch yourself making a mistake: before continuing, a
 - **Why it matters**: Docusaurus hydrates as light and then flips to dark, so the renderer re-runs its effect with the same mermaid id while the first render is still in flight; the two collide and one returns an empty SVG. Light mode never flips, so the bug only shows in dark.
 - **Rule**: Keep `key={colorMode}` on the renderer inside `src/theme/Mermaid/index.js`, and always test a Mermaid change in dark mode.
 
+### Wrap a slash-joined pair in one code span, not two
+- **When**: 2026-11-29 - wrote `templ`/`gomponents` in a comparison table; the user asked twice for the whole `templ/gomponents` in code format.
+- **Why it matters**: Backticks around each side leave the `/` in prose font, so the pair renders as two chips with a gap instead of one unit.
+- **Rule**: When both terms of an "or" are code, span the slash too: `templ/gomponents`, never `templ`/`gomponents`.
+
 ## Build/Lint/Test Commands
 
 ### Core Operations
