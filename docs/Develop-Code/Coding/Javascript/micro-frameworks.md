@@ -1,12 +1,12 @@
 ---
 title: "Micro-Frameworks & Thin Fullstack"
-description: "Combining lightweight HTML-first libraries with fast server frameworks - the HTMX + Axum and HTMX + Go patterns."
+description: "Combining lightweight HTML-first libraries with fast server frameworks - the HTMX + Axum, HTMX + Go and Topcoat stacks."
 tags: [web-development, rust, programming]
 ---
 
 # Micro-Frameworks & Thin Fullstack
 
-When lightweight HTML-first libraries like htmx pair with a performant server framework, you get a pattern best described as **"micro-JavaScript + thin fullstack"** — minimal client-side code, all rendering on the server. This isn't a single framework but a composition philosophy: small client library + fast backend + compile-time templating.
+When lightweight HTML-first libraries like htmx pair with a performant server framework, you get a pattern best described as **"micro-JavaScript + thin fullstack"** — minimal client-side code, all rendering on the server. This isn't a single framework but a composition philosophy: small client library + fast backend + compile-time templating. **Topcoat** is the exception at the end of this page: a framework that bakes the same model in, with its own client runtime instead of htmx.
 
 ## The HTMX + Axum Stack (Rust)
 
@@ -72,7 +72,7 @@ func addTask(w http.ResponseWriter, r *http.Request) {
 
 | | HTMX + Axum (Rust) | HTMX + Go |
 | :--- | :--- | :--- |
-| Templates | Askama, generated as Rust at build time | `html/template` at runtime, or templ/gomponents for build-time checks |
+| Templates | Askama, generated as Rust at build time | `html/template` at runtime, or `templ/gomponents` for build-time checks |
 | Errors surface | At compile time | At startup, or on first render if parsed lazily |
 | Raw throughput | Higher | More than enough for CRUD |
 | Build loop | Slow increments | Seconds |
@@ -113,6 +113,47 @@ func TestTemplates(t *testing.T) {
 
 Whichever you pick, the HTMX side does not change: every option above emits HTML fragments, so `hx-target` and `hx-swap` work the same. Only the layer producing the string differs.
 
+## The Topcoat Stack (Rust)
+
+Tokio's answer is to stop composing the pattern yourself. **[Topcoat](https://github.com/tokio-rs/topcoat)** (announced July 2026, v0.9 by September) is a batteries-included full-stack Rust framework where everything renders on the server and reactivity is added by returning HTML snippets with "reactive instructions" as metadata. The announcement describes it as "similar in idea to HTMX", with no WebAssembly and no client bundle to split.
+
+Two mechanisms replace htmx attributes:
+
+- **Signals** live in the browser. A subset of fully type-checked Rust inside the `view!` macro is transpiled to JavaScript, so a click handler runs locally with no round trip.
+- **Shards** are components that re-render on the server when their arguments change. Read a signal while rendering a shard and Topcoat refetches just that part of the page, morphed in so focus and input state survive.
+
+```rust
+#[shard]
+pub async fn search(cx: &Cx) -> Result<impl View> {
+    let query = signal(cx, String::new);
+    let products = search_products(cx, &query.get()).await?;
+
+    Ok(view! {
+        <input @input=$(|e: Event| query.set(e.target.value))>
+        <ul>
+            for product in products {
+                <li>(product.name)</li>
+            }
+        </ul>
+    })
+}
+```
+
+**Batteries:** an asset pipeline with content hashing (`asset!("./ferris.png")`), Fontsource fonts and Iconify icon sets as macros, shadcn-style Tailwind components copied into your source so you can edit them, **Toasty** as the ORM, and `live!` + `emit!` for streaming partial updates, including WebSocket server push since 0.9.
+
+**Caveats:** it is pre-1.0, client-side reactivity is the newest part of it, and it is the most opinionated option here. You adopt the whole toolbox instead of a library plus a router.
+
+### How the Three Compare
+
+| | HTMX + Axum | HTMX + Go | Topcoat |
+| :--- | :--- | :--- | :--- |
+| Client runtime | htmx attributes | htmx attributes | transpiled signals plus server updates |
+| View layer | Askama | `html/template` or `templ` | `view!` macro |
+| Included | nothing, compose it | standard library | assets, components, ORM, streaming |
+| Maturity | stable | stable | 0.9, pre-1.0 |
+
+Topcoat does not replace **Axum**. It sits above it: Axum stays the choice for plain HTTP endpoints, and the announcement expects projects to use both.
+
 ## The Three Walls
 
 | Wall | Limitation |
@@ -150,6 +191,8 @@ The server-rendered HTML fragment pattern is not new. **Rails + Hotwire/Turbo** 
 
 **Avoid:** Complex client-side interactions requiring high frame rates or offline capabilities.
 
+**If you want the pattern as a framework:** Topcoat, accepting pre-1.0 status and its opinions in exchange for assets, components and an ORM.
+
 ## References
 
 - [HTMX + Axum Example](https://github.com/jeremyckahn/htmx-axum-template)
@@ -159,5 +202,6 @@ The server-rendered HTML fragment pattern is not new. **Rails + Hotwire/Turbo** 
 - [HTMX v4 Migration](https://youtu.be/qhfgXVVNYL0)
 - [htmx 4.0.0 Release Announcement](https://four.htmx.org/announcements/2026-08-28-htmx-4.0.0-is-released)
 - [templ](https://templ.guide) and [gomponents](https://www.gomponents.com)
+- [Announcing Topcoat (Tokio)](https://tokio.rs/blog/2026-07-22-announcing-topcoat) and [Topcoat 0.9](https://tokio.rs/blog/2026-09-24-topcoat-server-applications)
 - [Build a Live Web App with HTMX and Go (Codynn)](https://www.codynn.com/documentation/build-a-live-web-app-with-htmx-and-go/getting-started)
 - [HTMX + Go Full Build (video)](https://www.youtube.com/watch?v=i4Jw-7PVY04)
