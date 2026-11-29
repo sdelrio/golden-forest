@@ -72,8 +72,8 @@ func addTask(w http.ResponseWriter, r *http.Request) {
 
 | | HTMX + Axum (Rust) | HTMX + Go |
 | :--- | :--- | :--- |
-| Templates | Askama, compiled into the binary | `html/template`, parsed at startup |
-| Errors surface | At compile time | At startup or first render |
+| Templates | Askama, generated as Rust at build time | `html/template`, parsed at runtime (usually once in `main`) |
+| Errors surface | At compile time | At startup, or on first render if parsed lazily |
 | Raw throughput | Higher | More than enough for CRUD |
 | Build loop | Slow increments | Seconds |
 | Dependencies | Axum, Askama, SQLx, Tokio | Standard library only |
