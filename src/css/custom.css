@@ -315,6 +315,8 @@ pre code {
 
 html,
 body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
   background-color: #fffaeb;
   background-image: radial-gradient(115% 55vh at 50% -8vh, rgba(233, 151, 0, 0.13) 0%, rgba(233, 151, 0, 0) 68%);
