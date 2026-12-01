@@ -35,3 +35,4 @@ import Exploding from './_markdown-impactful.mdx';
 |:------:|:------:|:------:|
 | Musket | 2d6 (instead of 1d12) | Critical range +1 |
 | Pistol | 1d10 | ^|
+| Arquebus | 1d10 | ^|
