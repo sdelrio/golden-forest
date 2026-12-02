@@ -1,6 +1,6 @@
 ---
 title: "OpenUI - Generative UI"
-description: "OpenUI is a compact streaming-first UI language that lets AI agents generate interactive React UIs up to 67% more token-efficient than JSON."
+description: "OpenUI is an open standard for Generative UI: a compact, streaming-first language that lets any model build interactive interfaces from your own React components."
 tags: [ai, agents, web-development, llm]
 ---
 
@@ -8,83 +8,109 @@ import Card from '@site/src/components/Card/Card';
 import CardGroup from '@site/src/components/Card/CardGroup';
 import Steps from '@site/src/components/Steps/Steps';
 import Step from '@site/src/components/Steps/Step';
-import Accordion from '@site/src/components/Accordion/Accordion';
-import AccordionGroup from '@site/src/components/Accordion/AccordionGroup';
 
-# OpenUI – Generative UI
+# OpenUI
+
+OpenUI is an open standard for **Generative UI**: instead of answering in Markdown or picking from pre-built UI responses, the model composes an interface from a component library you control. At the core is **OpenUI Lang**, a compact line-oriented language that any model can generate, paired with a renderer that draws each line as it streams.
+
+The result is an app where "compare these two quarters" returns a real chart and table, built from your own components and your own design system.
+
+## How it works
+
+```mermaid
+flowchart LR
+    Lib["Component Library<br/>(your components)"] --> Prompt["System Prompt<br/>(generated spec)"]
+    Prompt --> LLM["Any LLM"]
+    LLM --> Stream["OpenUI Lang Stream"]
+    Stream --> Renderer["Renderer<br/>(parse + validate)"]
+    Renderer --> UI["Live UI"]
+```
+
+1. You define the components the model may use.
+2. OpenUI turns that library into a system prompt.
+3. A model (through the OpenUI Gateway or your own provider) answers in OpenUI Lang.
+4. The `Renderer` maps each line to a React component as it arrives.
+
+A response is a list of assignments, using positional arguments instead of repeated JSON keys:
+
+```text
+root = Card([title])
+title = TextContent("Order 42")
+```
+
+## When to use it
+
+- **Chat and agent products** where a text answer is the wrong shape: dashboards, comparisons, forms, monitoring views.
+- **Token and latency budgets matter**: OpenUI reports up to 67% fewer tokens than [equivalent JSON](https://github.com/thesysdev/openui/tree/main/benchmarks), and streaming starts rendering before generation ends.
+- **You need a controlled surface**: the model can only emit components you registered, so it cannot invent markup or styles.
+- **Your frontend is already React** and you have a component library worth reusing.
+
+## When not to use it
+
+- **Static content**: docs, blogs and marketing pages do not need generation at runtime.
+- **Plain text is enough**: Markdown is cheaper and simpler when the answer has no structure.
+- **The output is not component based**: canvas, 3D scenes or free-form SVG do not map cleanly onto a component library.
+- **You cannot maintain the library**: every component and prop you expose becomes prompt surface and a thing the model can get wrong.
+- **Non-React frontends**: Vue, Angular and Svelte integrations exist, but the reference implementation and examples are React-first.
+
+## Advantages and disadvantages
+
+| Advantages | Disadvantages |
+| :--- | :--- |
+| Token-efficient, line-oriented format | Another DSL to learn, prompt and debug |
+| Renders progressively while streaming | Partial UI can reflow as data arrives |
+| Output constrained to your components | Quality is capped by the component library design |
+| Works with any model or provider | Reliability features (Gateway, Autofix) are vendor services |
+| Invalid parts are dropped, the rest still renders | Young ecosystem with fast-moving APIs |
 
 :::info
-OpenUI is a **full‑stack generative UI framework** that combines a compact, streaming‑first language (OpenUI Lang) with a React runtime and ready‑to‑use component libraries. It reduces the token payload of model‑generated UI by up to **67 % compared with equivalent JSON**.
+Token savings do not survive a bloated library. Every extra component adds prompt tokens and another way for the model to pick the wrong one. Keep the exposed set small.
 :::
 
-## Why OpenUI?
-
-- **Token efficiency** – Benchmarks show a 2/3 reduction in token count for the same UI definition.
-- **Streaming‑first** – UI is rendered incrementally as the model streams tokens, giving instant visual feedback.
-- **Component‑driven** – Define a library of components; the model can only emit those, guaranteeing a safe UI surface.
-- **Typed contracts** – Zod schemas describe component props, enabling validation before rendering.
-
-## How It Works
-
-<AccordionGroup>
-  <Accordion title="Core Architecture" icon="lucide:layers-3">
-    The runtime follows a simple pipeline:
-    ```mermaid
-    flowchart LR
-        A[Component Library] --> B[System Prompt]
-        B --> C[LLM]
-        C --> D[OpenUI Lang Stream]
-        D --> E[Renderer]
-        E --> F[Live UI]
-    ```
-  </Accordion>
-  <Accordion title="Key Packages" icon="tabler:packages">
-    - `@openuidev/react-lang` – parser & renderer.
-    - `@openuidev/react-headless` – chat state & streaming adapters.
-    - `@openuidev/react-ui` – pre‑built layout components.
-    - `@openuidev/cli` – project scaffolding.
-  </Accordion>
-</AccordionGroup>
-
-## Quick Start
+## Quick start
 
 <Steps>
-  <Step title="Scaffold a new app">
+  <Step title="Scaffold an app">
     ```bash
-    npx @openuidev/cli@latest create --name genui-chat-app
-    cd genui-chat-app
-    echo "OPENAI_API_KEY=sk-your-key-here" > .env
-    npm install
-    npm run dev
+    npx @openuidev/cli@latest create
+    ```
+    Pick an agent framework; the CLI creates the project and installs dependencies.
+  </Step>
+  <Step title="Define the library">
+    Register the components the model may emit, then export the spec the server needs:
+    ```bash
+    npx @openuidev/cli@latest generate src/lib/openui.tsx --spec --out src/lib/openui.spec.json
     ```
   </Step>
-  <Step title="Add a component library">
-    Edit `src/components/library.js` to expose the components you want the model to use.
+  <Step title="Call a model">
+    Send `generateSystemPrompt({ library })` with the user message and stream the completion. Keep the API key on the server.
   </Step>
-  <Step title="Prompt the model">
-    Use the provided `generate` helper to send the system prompt generated from your library to the LLM.
+  <Step title="Render the stream">
+    Pass the accumulated text to `Renderer` with your library and `isStreaming` flag. Structure renders first, data fills in.
   </Step>
 </Steps>
+
+:::tip
+The video's demo app, [Generative UI - Nova Designs](https://github.com/Nova-Designs-Creative/Generative-UI-Nova-Designs), is a complete Next.js + Groq example: clone it, set `GROQ_API_KEY` in `.env` and run `npm run dev`.
+:::
 
 ## Resources
 
 <CardGroup cols={2}>
-  <Card title="OpenUI Playground" href="https://www.openui.com/playground" icon="mdi:play-circle" >
-    Try the live demo – pick a component library and watch the UI render token‑by‑token.
+  <Card title="Live Demo" href="https://www.openui.com/chat" icon="mdi:play-circle">
+    Chat with an agent that answers in generated interfaces.
   </Card>
-  <Card title="GitHub Repository" href="https://github.com/thesysdev/openui" icon="mdi:github" >
-    Browse the source, benchmarks, and contribute.
+  <Card title="Demo Source" href="https://github.com/Nova-Designs-Creative/Generative-UI-Nova-Designs" icon="mdi:github">
+    Next.js chat app built with OpenUI and Groq.
   </Card>
 </CardGroup>
 
 ## References
 
-- **Official site** – [OpenUI](https://openui.com)
-- **GitHub repo** – [GitHub](https://github.com/thesysdev/openui)
-- **Documentation** – [Docs](https://openui.com/docs)
-- **Benchmarks (token‑efficiency)** – [Benchmarks](https://github.com/thesysdev/openui/tree/main/benchmarks)
-- **Community Discord** – [Discord](https://discord.com/invite/Pbv5PsqUSv)
-
-:::tip
-OpenUI ships an **Agent Skill** (`skills/openui`) that lets AI assistants scaffold, build, and debug OpenUI apps directly from chat.
-:::
+- [OpenUI website](https://www.openui.com/)
+- [OpenUI documentation](https://www.openui.com/docs)
+- [OpenUI Lang specification](https://www.openui.com/docs/openui-lang/specification)
+- [Token-efficiency benchmarks](https://github.com/thesysdev/openui/tree/main/benchmarks)
+- [GitHub repository](https://github.com/thesysdev/openui)
+- [Video: build a generative UI app](https://www.youtube.com/watch?v=dqE1uD8wJlU&t=23s)
+- [Demo source code](https://github.com/Nova-Designs-Creative/Generative-UI-Nova-Designs)
