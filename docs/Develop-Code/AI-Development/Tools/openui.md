@@ -41,7 +41,7 @@ title = TextContent("Order 42")
 ## When to use it
 
 - **Chat and agent products** where a text answer is the wrong shape: dashboards, comparisons, forms, monitoring views.
-- **Token and latency budgets matter**: OpenUI reports up to 67% fewer tokens than equivalent JSON, and streaming starts rendering before generation ends.
+- **Token and latency budgets matter**: OpenUI reports up to 67% fewer tokens than [equivalent JSON](https://github.com/thesysdev/openui/tree/main/benchmarks), and streaming starts rendering before generation ends.
 - **You need a controlled surface**: the model can only emit components you registered, so it cannot invent markup or styles.
 - **Your frontend is already React** and you have a component library worth reusing.
 
@@ -110,6 +110,7 @@ The video's demo app, [Generative UI - Nova Designs](https://github.com/Nova-Des
 - [OpenUI website](https://www.openui.com/)
 - [OpenUI documentation](https://www.openui.com/docs)
 - [OpenUI Lang specification](https://www.openui.com/docs/openui-lang/specification)
+- [Token-efficiency benchmarks](https://github.com/thesysdev/openui/tree/main/benchmarks)
 - [GitHub repository](https://github.com/thesysdev/openui)
 - [Video: build a generative UI app](https://www.youtube.com/watch?v=dqE1uD8wJlU&t=23s)
 - [Demo source code](https://github.com/Nova-Designs-Creative/Generative-UI-Nova-Designs)
