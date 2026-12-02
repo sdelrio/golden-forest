@@ -110,3 +110,4 @@ flowchart LR
 - [OpenSandbox GitHub](https://github.com/alibaba/OpenSandbox)
 - [ClaudeKit Workflow](../Workflows/ClaudeKit-Workflow.md): Spec-driven AI development methodology.
 - [Interactive Agents](./interactive-agents.md): Claude Code and OpenCode for real-time coding.
+- [Sandcastle vs OpenAI Symphony](./sandcastle-vs-openai-symphony.md): two ways to turn a backlog into agent-opened pull requests.

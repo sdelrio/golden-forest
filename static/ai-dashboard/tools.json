@@ -1297,6 +1297,22 @@
     "docPath": "/docs/Develop-Code/AI-Development/Tools/rtk"
   },
   {
+    "id": "sandcastle-vs-openai-symphony",
+    "name": "Sandcastle vs OpenAI Symphony",
+    "description": "Sandcastle is a TypeScript library for sandboxed agent runs; Symphony is a long-running service that drains an issue tracker with Codex. When to use each as an AI factory.",
+    "category": "comparatives",
+    "github": null,
+    "license": "N/A",
+    "tags": [
+      "comparison",
+      "sandcastle",
+      "symphony",
+      "devops"
+    ],
+    "docPath": "/docs/Develop-Code/AI-Development/comparatives/sandcastle-vs-openai-symphony",
+    "supportedBy": []
+  },
+  {
     "id": "scrapling",
     "name": "Scrapling",
     "description": "Self-healing Python web scraping framework with HTTP and stealth browser fetchers, adaptive selectors, concurrent spiders and Markdown export for building documentation corpora.",
