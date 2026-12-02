@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-21T14:48:07.698Z",
+  "generatedAt": "2026-12-02T22:25:09.503Z",
   "toolCount": 72,
   "tools": [
     {
@@ -40,8 +40,8 @@
         "cursor"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Agents/ai-agency",
-      "githubStars": 169612,
-      "githubOpenIssues": 38,
+      "githubStars": 172787,
+      "githubOpenIssues": 40,
       "githubArchived": false,
       "githubLastPush": "2026-11-09T00:27:04Z",
       "githubLanguage": "Shell",
@@ -67,10 +67,10 @@
       ],
       "supportedBy": [],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/agentgateway",
-      "githubStars": 6343,
-      "githubOpenIssues": 238,
+      "githubStars": 6605,
+      "githubOpenIssues": 269,
       "githubArchived": false,
-      "githubLastPush": "2026-11-21T08:23:54Z",
+      "githubLastPush": "2026-12-02T20:33:45Z",
       "githubLanguage": "Rust",
       "healthScore": 74
     },
@@ -100,13 +100,13 @@
         "cline"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/agentmemory",
-      "githubStars": 30511,
-      "githubOpenIssues": 244,
+      "npmVersion": "0.9.34",
+      "npmLastPublished": "2026-11-28T20:23:01.642Z",
+      "githubStars": 30741,
+      "githubOpenIssues": 238,
       "githubArchived": false,
-      "githubLastPush": "2026-11-18T12:15:33Z",
+      "githubLastPush": "2026-11-30T06:23:29Z",
       "githubLanguage": "TypeScript",
-      "npmVersion": "0.9.33",
-      "npmLastPublished": "2026-11-09T12:21:35.305Z",
       "healthScore": 100
     },
     {
@@ -133,7 +133,7 @@
         "codex"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Skills/anatomy",
-      "githubStars": 28494,
+      "githubStars": 30203,
       "githubOpenIssues": 17,
       "githubArchived": false,
       "githubLastPush": "2026-10-18T20:20:24Z",
@@ -164,10 +164,10 @@
         "codex"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Skills/archify",
-      "githubStars": 98481,
-      "githubOpenIssues": 170,
+      "githubStars": 102520,
+      "githubOpenIssues": 166,
       "githubArchived": false,
-      "githubLastPush": "2026-11-21T12:33:39Z",
+      "githubLastPush": "2026-12-01T15:08:30Z",
       "githubLanguage": "JavaScript",
       "healthScore": 75
     },
@@ -221,13 +221,13 @@
         "opencode"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/bla",
-      "githubStars": 6365,
+      "npmVersion": "3.7.0",
+      "npmLastPublished": "2026-11-29T13:48:38.869Z",
+      "githubStars": 7500,
       "githubOpenIssues": 0,
       "githubArchived": false,
-      "githubLastPush": "2026-11-21T11:03:40Z",
+      "githubLastPush": "2026-12-02T05:10:01Z",
       "githubLanguage": "TypeScript",
-      "npmVersion": "3.5.6",
-      "npmLastPublished": "2026-11-21T06:51:43.304Z",
       "healthScore": 99
     },
     {
@@ -270,8 +270,8 @@
         "agency-agents"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Agents/claude-code",
-      "npmVersion": "2.1.330",
-      "npmLastPublished": "2026-11-20T19:16:01.070Z",
+      "npmVersion": "2.1.334",
+      "npmLastPublished": "2026-12-01T18:55:49.579Z",
       "healthScore": 45
     },
     {
@@ -295,10 +295,10 @@
         "claude-code"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Proxy/free-claude-code-proxy",
-      "githubStars": 72372,
-      "githubOpenIssues": 324,
+      "githubStars": 75955,
+      "githubOpenIssues": 342,
       "githubArchived": false,
-      "githubLastPush": "2026-11-21T09:59:26Z",
+      "githubLastPush": "2026-12-02T10:40:46Z",
       "githubLanguage": "Python",
       "healthScore": 75
     },
@@ -370,8 +370,8 @@
         "claude-code"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Skills/cloudflare-security-audit-skill",
-      "githubStars": 76490,
-      "githubOpenIssues": 52,
+      "githubStars": 81632,
+      "githubOpenIssues": 58,
       "githubArchived": false,
       "githubLastPush": "2026-09-14T19:29:02Z",
       "githubLanguage": "JavaScript",
@@ -401,13 +401,13 @@
         "codex"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/codegraph",
-      "githubStars": 78284,
-      "githubOpenIssues": 141,
+      "npmVersion": "1.6.7",
+      "npmLastPublished": "2026-11-30T15:20:02.512Z",
+      "githubStars": 79435,
+      "githubOpenIssues": 138,
       "githubArchived": false,
-      "githubLastPush": "2026-11-20T23:39:45Z",
+      "githubLastPush": "2026-12-02T21:49:40Z",
       "githubLanguage": "TypeScript",
-      "npmVersion": "1.6.4",
-      "npmLastPublished": "2026-11-20T15:15:04.991Z",
       "healthScore": 100
     },
     {
@@ -434,7 +434,7 @@
         "cursor"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/MCPs/cve-mcp-server",
-      "githubStars": 1788,
+      "githubStars": 1801,
       "githubOpenIssues": 5,
       "githubArchived": false,
       "githubLastPush": "2026-10-01T07:11:17Z",
@@ -462,12 +462,12 @@
         "claude-code"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Skills/cybersecurity-skills",
-      "githubStars": 36488,
-      "githubOpenIssues": 33,
+      "githubStars": 37060,
+      "githubOpenIssues": 34,
       "githubArchived": false,
       "githubLastPush": "2026-08-31T04:32:44Z",
       "githubLanguage": "Python",
-      "healthScore": 75
+      "healthScore": 65
     },
     {
       "id": "elephant-goldfish-model",
@@ -497,10 +497,10 @@
         "antigravity"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Workflows/elephant-goldfish-model",
-      "githubStars": 21816,
-      "githubOpenIssues": 76,
+      "githubStars": 24583,
+      "githubOpenIssues": 97,
       "githubArchived": false,
-      "githubLastPush": "2026-11-20T20:10:41Z",
+      "githubLastPush": "2026-12-02T20:54:14Z",
       "githubLanguage": "Python",
       "healthScore": 75
     },
@@ -529,13 +529,13 @@
         "gemini"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Agents/everything-claude-code",
-      "githubStars": 308113,
-      "githubOpenIssues": 94,
-      "githubArchived": false,
-      "githubLastPush": "2026-11-20T01:13:45Z",
-      "githubLanguage": "JavaScript",
       "npmVersion": "2.2.3",
       "npmLastPublished": "2026-10-02T01:56:16.379Z",
+      "githubStars": 315273,
+      "githubOpenIssues": 115,
+      "githubArchived": false,
+      "githubLastPush": "2026-12-01T22:33:12Z",
+      "githubLanguage": "JavaScript",
       "healthScore": 100
     },
     {
@@ -579,7 +579,12 @@
         "codex"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/floorplan",
-      "healthScore": 20
+      "githubStars": 7504,
+      "githubOpenIssues": 56,
+      "githubArchived": false,
+      "githubLastPush": "2026-11-16T16:57:59Z",
+      "githubLanguage": "JavaScript",
+      "healthScore": 74
     },
     {
       "id": "freellmapi",
@@ -610,10 +615,10 @@
         "cline"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Proxy/freellmapi",
-      "githubStars": 55926,
-      "githubOpenIssues": 32,
+      "githubStars": 61483,
+      "githubOpenIssues": 13,
       "githubArchived": false,
-      "githubLastPush": "2026-11-20T11:08:57Z",
+      "githubLastPush": "2026-12-02T22:24:28Z",
       "githubLanguage": "TypeScript",
       "healthScore": 75
     },
@@ -705,13 +710,13 @@
         "opencode"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/graft",
-      "githubStars": 11395,
-      "githubOpenIssues": 150,
-      "githubArchived": false,
-      "githubLastPush": "2026-11-21T08:28:39Z",
-      "githubLanguage": "TypeScript",
       "npmVersion": "0.30.1",
       "npmLastPublished": "2026-11-16T09:58:42.594Z",
+      "githubStars": 11584,
+      "githubOpenIssues": 158,
+      "githubArchived": false,
+      "githubLastPush": "2026-12-02T15:35:36Z",
+      "githubLanguage": "TypeScript",
       "healthScore": 100
     },
     {
@@ -739,10 +744,10 @@
         "gemini"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/graphify",
-      "githubStars": 151428,
-      "githubOpenIssues": 775,
+      "githubStars": 156295,
+      "githubOpenIssues": 834,
       "githubArchived": false,
-      "githubLastPush": "2026-11-20T22:49:07Z",
+      "githubLastPush": "2026-12-02T12:21:13Z",
       "githubLanguage": "Python",
       "healthScore": 75
     },
@@ -761,7 +766,12 @@
         "workflow"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Workflows/harness-engineering",
-      "healthScore": 20
+      "githubStars": 26754,
+      "githubOpenIssues": 8,
+      "githubArchived": false,
+      "githubLastPush": "2026-11-24T07:42:47Z",
+      "githubLanguage": "TypeScript",
+      "healthScore": 75
     },
     {
       "id": "harnessrouter",
@@ -783,10 +793,10 @@
       ],
       "supportedBy": [],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/harnessrouter",
-      "githubStars": 4395,
-      "githubOpenIssues": 19,
+      "githubStars": 4634,
+      "githubOpenIssues": 17,
       "githubArchived": false,
-      "githubLastPush": "2026-11-21T07:29:28Z",
+      "githubLastPush": "2026-12-02T20:34:05Z",
       "githubLanguage": "Python",
       "healthScore": 73
     },
@@ -834,12 +844,12 @@
       ],
       "supportedBy": [],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/holmesgpt",
-      "githubStars": 3950,
-      "githubOpenIssues": 163,
+      "githubStars": 4040,
+      "githubOpenIssues": 165,
       "githubArchived": false,
-      "githubLastPush": "2026-11-20T18:37:29Z",
+      "githubLastPush": "2026-12-02T17:26:05Z",
       "githubLanguage": "Python",
-      "healthScore": 72
+      "healthScore": 73
     },
     {
       "id": "interactive-agents",
@@ -950,13 +960,13 @@
       ],
       "supportedBy": [],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/lightpanda",
-      "githubStars": 42292,
-      "githubOpenIssues": 61,
-      "githubArchived": false,
-      "githubLastPush": "2026-11-21T11:05:17Z",
-      "githubLanguage": "Zig",
       "npmVersion": "1.6.0",
       "npmLastPublished": "2026-08-31T09:31:51.783Z",
+      "githubStars": 42845,
+      "githubOpenIssues": 57,
+      "githubArchived": false,
+      "githubLastPush": "2026-12-02T20:48:40Z",
+      "githubLanguage": "Zig",
       "healthScore": 100
     },
     {
@@ -979,7 +989,7 @@
       ],
       "supportedBy": [],
       "docPath": "/docs/Develop-Code/AI-Development/Models-LLMs/mac-code",
-      "githubStars": 1035,
+      "githubStars": 1032,
       "githubOpenIssues": 5,
       "githubArchived": false,
       "githubLastPush": "2026-04-09T18:39:22Z",
@@ -1006,10 +1016,10 @@
       ],
       "supportedBy": [],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/markitdown",
-      "githubStars": 197344,
-      "githubOpenIssues": 321,
+      "githubStars": 199505,
+      "githubOpenIssues": 333,
       "githubArchived": false,
-      "githubLastPush": "2026-11-07T00:14:01Z",
+      "githubLastPush": "2026-12-02T08:04:43Z",
       "githubLanguage": "Python",
       "healthScore": 75
     },
@@ -1039,10 +1049,10 @@
         "copilot"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Workflows/matpocock",
-      "githubStars": 329404,
-      "githubOpenIssues": 236,
+      "githubStars": 337858,
+      "githubOpenIssues": 224,
       "githubArchived": false,
-      "githubLastPush": "2026-11-19T13:35:13Z",
+      "githubLastPush": "2026-11-30T22:42:24Z",
       "githubLanguage": "Shell",
       "healthScore": 75
     },
@@ -1071,13 +1081,13 @@
         "cursor"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Prompt-Library/modern-web-guidance",
-      "githubStars": 9719,
-      "githubOpenIssues": 309,
+      "npmVersion": "1.0.3",
+      "npmLastPublished": "2026-11-30T14:59:24.941Z",
+      "githubStars": 12397,
+      "githubOpenIssues": 308,
       "githubArchived": false,
-      "githubLastPush": "2026-11-20T22:14:50Z",
+      "githubLastPush": "2026-12-02T21:53:27Z",
       "githubLanguage": "TypeScript",
-      "npmVersion": "1.0.1",
-      "npmLastPublished": "2026-11-16T15:04:35.119Z",
       "healthScore": 100
     },
     {
@@ -1121,10 +1131,10 @@
       ],
       "supportedBy": [],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/obscura",
-      "githubStars": 36813,
-      "githubOpenIssues": 148,
+      "githubStars": 38666,
+      "githubOpenIssues": 172,
       "githubArchived": false,
-      "githubLastPush": "2026-11-20T05:09:35Z",
+      "githubLastPush": "2026-12-02T20:55:45Z",
       "githubLanguage": "Rust",
       "healthScore": 75
     },
@@ -1164,10 +1174,10 @@
         "claude-code"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Skills/obsidian-skills-setup",
-      "githubStars": 53346,
-      "githubOpenIssues": 2,
+      "githubStars": 55845,
+      "githubOpenIssues": 5,
       "githubArchived": false,
-      "githubLastPush": "2026-11-20T19:22:47Z",
+      "githubLastPush": "2026-11-26T17:50:16Z",
       "githubLanguage": "Shell",
       "healthScore": 75
     },
@@ -1193,13 +1203,13 @@
         "opencode"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Agents/oh-my-openagent",
-      "githubStars": 71040,
-      "githubOpenIssues": 2018,
+      "npmVersion": "5.1.92",
+      "npmLastPublished": "2026-12-02T15:24:57.718Z",
+      "githubStars": 71294,
+      "githubOpenIssues": 2073,
       "githubArchived": false,
-      "githubLastPush": "2026-11-21T13:15:53Z",
+      "githubLastPush": "2026-12-02T21:20:52Z",
       "githubLanguage": "TypeScript",
-      "npmVersion": "5.1.79",
-      "npmLastPublished": "2026-11-19T06:14:39.788Z",
       "healthScore": 100
     },
     {
@@ -1224,13 +1234,13 @@
         "opencode"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Workflows/oh-my-opencode-slim",
-      "githubStars": 10308,
-      "githubOpenIssues": 30,
+      "npmVersion": "3.0.8",
+      "npmLastPublished": "2026-11-22T12:38:01.443Z",
+      "githubStars": 10433,
+      "githubOpenIssues": 25,
       "githubArchived": false,
-      "githubLastPush": "2026-11-21T08:06:31Z",
+      "githubLastPush": "2026-11-29T08:39:03Z",
       "githubLanguage": "TypeScript",
-      "npmVersion": "3.0.7",
-      "npmLastPublished": "2026-11-04T19:15:21.739Z",
       "healthScore": 100
     },
     {
@@ -1264,13 +1274,13 @@
         "copilot"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Proxy/omniroute",
-      "githubStars": 89314,
-      "githubOpenIssues": 285,
-      "githubArchived": false,
-      "githubLastPush": "2026-11-21T13:21:27Z",
-      "githubLanguage": "TypeScript",
       "npmVersion": "3.8.54",
       "npmLastPublished": "2026-11-18T16:39:34.170Z",
+      "githubStars": 91850,
+      "githubOpenIssues": 374,
+      "githubArchived": false,
+      "githubLastPush": "2026-12-02T22:20:17Z",
+      "githubLanguage": "TypeScript",
       "healthScore": 100
     },
     {
@@ -1297,10 +1307,10 @@
         "oh-my-opencode-slim"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Agents/opencode",
-      "githubStars": 228348,
-      "githubOpenIssues": 2720,
+      "githubStars": 230677,
+      "githubOpenIssues": 2950,
       "githubArchived": false,
-      "githubLastPush": "2026-11-21T13:19:32Z",
+      "githubLastPush": "2026-12-02T22:23:37Z",
       "githubLanguage": "TypeScript",
       "healthScore": 75
     },
@@ -1324,7 +1334,7 @@
       ],
       "supportedBy": [],
       "docPath": "/docs/Develop-Code/AI-Development/Agents/openfang",
-      "githubStars": 18272,
+      "githubStars": 18303,
       "githubOpenIssues": 78,
       "githubArchived": false,
       "githubLastPush": "2026-07-02T08:13:12Z",
@@ -1355,17 +1365,17 @@
         "cursor"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Workflows/opensre",
-      "githubStars": 13809,
-      "githubOpenIssues": 14,
+      "githubStars": 17572,
+      "githubOpenIssues": 21,
       "githubArchived": false,
-      "githubLastPush": "2026-11-21T11:38:34Z",
+      "githubLastPush": "2026-12-02T11:05:13Z",
       "githubLanguage": "Python",
       "healthScore": 75
     },
     {
       "id": "openui",
       "name": "OpenUI",
-      "description": "Streaming-first generative UI language for AI agents, 67% more token-efficient than JSON.",
+      "description": "Open standard for Generative UI: a compact, streaming-first language that lets any model build interactive interfaces from your own components.",
       "category": "tools",
       "github": "https://github.com/thesysdev/openui",
       "npm": "@openuidev/react-lang",
@@ -1381,13 +1391,13 @@
       ],
       "supportedBy": [],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/openui",
-      "githubStars": 15387,
+      "npmVersion": "1.2.0",
+      "npmLastPublished": "2026-11-24T13:56:38.210Z",
+      "githubStars": 16239,
       "githubOpenIssues": 85,
       "githubArchived": false,
-      "githubLastPush": "2026-11-21T12:25:12Z",
+      "githubLastPush": "2026-12-02T13:38:32Z",
       "githubLanguage": "TypeScript",
-      "npmVersion": "1.1.1",
-      "npmLastPublished": "2026-11-12T15:24:06.401Z",
       "healthScore": 100
     },
     {
@@ -1414,13 +1424,13 @@
         "gemini-cli"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/ponytail",
-      "githubStars": 196024,
-      "githubOpenIssues": 150,
-      "githubArchived": false,
-      "githubLastPush": "2026-10-29T11:59:31Z",
-      "githubLanguage": "JavaScript",
       "npmVersion": "5.3.3",
       "npmLastPublished": "2026-10-29T03:08:20.518Z",
+      "githubStars": 203622,
+      "githubOpenIssues": 168,
+      "githubArchived": false,
+      "githubLastPush": "2026-11-22T02:31:58Z",
+      "githubLanguage": "JavaScript",
       "healthScore": 100
     },
     {
@@ -1443,10 +1453,10 @@
       ],
       "supportedBy": [],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/presenton",
-      "githubStars": 11984,
-      "githubOpenIssues": 23,
+      "githubStars": 12124,
+      "githubOpenIssues": 18,
       "githubArchived": false,
-      "githubLastPush": "2026-11-20T07:33:55Z",
+      "githubLastPush": "2026-12-02T05:34:15Z",
       "githubLanguage": "TypeScript",
       "healthScore": 75
     },
@@ -1526,13 +1536,13 @@
         "cline"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Skills/remotion-skills",
-      "githubStars": 74684,
-      "githubOpenIssues": 152,
+      "npmVersion": "4.0.548",
+      "npmLastPublished": "2026-11-30T14:12:54.126Z",
+      "githubStars": 77281,
+      "githubOpenIssues": 142,
       "githubArchived": false,
-      "githubLastPush": "2026-11-20T21:05:57Z",
+      "githubLastPush": "2026-12-02T18:44:22Z",
       "githubLanguage": "TypeScript",
-      "npmVersion": "4.0.545",
-      "npmLastPublished": "2026-11-18T09:45:37.392Z",
       "healthScore": 100
     },
     {
@@ -1557,10 +1567,10 @@
         "opencode"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/rtk",
-      "githubStars": 87359,
-      "githubOpenIssues": 946,
+      "githubStars": 88584,
+      "githubOpenIssues": 964,
       "githubArchived": false,
-      "githubLastPush": "2026-11-21T11:59:56Z",
+      "githubLastPush": "2026-12-02T20:23:23Z",
       "githubLanguage": "Rust",
       "healthScore": 75
     },
@@ -1582,10 +1592,10 @@
         "markdown"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/scrapling",
-      "githubStars": 104759,
-      "githubOpenIssues": 5,
+      "githubStars": 107677,
+      "githubOpenIssues": 4,
       "githubArchived": false,
-      "githubLastPush": "2026-11-17T09:51:33Z",
+      "githubLastPush": "2026-12-01T18:58:46Z",
       "githubLanguage": "Python",
       "healthScore": 75
     },
@@ -1612,10 +1622,10 @@
         "copilot"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Skills/skillopt",
-      "githubStars": 19179,
-      "githubOpenIssues": 33,
+      "githubStars": 19522,
+      "githubOpenIssues": 46,
       "githubArchived": false,
-      "githubLastPush": "2026-11-21T09:25:30Z",
+      "githubLastPush": "2026-12-02T18:58:58Z",
       "githubLanguage": "Python",
       "healthScore": 75
     },
@@ -1672,10 +1682,10 @@
         "opencode"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Workflows/superpowers",
-      "githubStars": 323353,
-      "githubOpenIssues": 203,
+      "githubStars": 331368,
+      "githubOpenIssues": 214,
       "githubArchived": false,
-      "githubLastPush": "2026-11-03T23:24:58Z",
+      "githubLastPush": "2026-11-28T05:13:56Z",
       "githubLanguage": "Shell",
       "healthScore": 75
     },
@@ -1806,10 +1816,10 @@
         "opencode"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Agents/tuxee",
-      "githubStars": 460,
-      "githubOpenIssues": 1,
+      "githubStars": 529,
+      "githubOpenIssues": 0,
       "githubArchived": false,
-      "githubLastPush": "2026-11-21T11:23:29Z",
+      "githubLastPush": "2026-12-02T12:02:50Z",
       "githubLanguage": "JavaScript",
       "healthScore": 67
     },
@@ -1840,10 +1850,10 @@
         "opencode"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/understand-anything",
-      "githubStars": 93509,
-      "githubOpenIssues": 139,
+      "githubStars": 95201,
+      "githubOpenIssues": 140,
       "githubArchived": false,
-      "githubLastPush": "2026-11-18T08:31:20Z",
+      "githubLastPush": "2026-11-25T06:30:57Z",
       "githubLanguage": "TypeScript",
       "healthScore": 75
     },
@@ -1887,7 +1897,7 @@
         "opencode"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Skills/webwright",
-      "githubStars": 6099,
+      "githubStars": 6108,
       "githubOpenIssues": 16,
       "githubArchived": false,
       "githubLastPush": "2026-10-27T03:03:47Z",
@@ -1913,12 +1923,12 @@
       ],
       "supportedBy": [],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/yogurt",
-      "githubStars": 2826,
-      "githubOpenIssues": 37,
+      "githubStars": 4088,
+      "githubOpenIssues": 61,
       "githubArchived": false,
-      "githubLastPush": "2026-11-21T09:13:02Z",
+      "githubLastPush": "2026-12-02T21:58:44Z",
       "githubLanguage": "TypeScript",
-      "healthScore": 72
+      "healthScore": 73
     }
   ]
 }

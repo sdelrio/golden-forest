@@ -1135,7 +1135,7 @@
   {
     "id": "openui",
     "name": "OpenUI",
-    "description": "Streaming-first generative UI language for AI agents, 67% more token-efficient than JSON.",
+    "description": "Open standard for Generative UI: a compact, streaming-first language that lets any model build interactive interfaces from your own components.",
     "category": "tools",
     "github": "https://github.com/thesysdev/openui",
     "npm": "@openuidev/react-lang",
