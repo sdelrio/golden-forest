@@ -203,7 +203,7 @@ State lives on the server, not in the browser. That is what makes multi-user upd
 * You need client-side routing, offline mode, or heavy client-side state that must work without a round trip. A signal-heavy SPA is not its sweet spot.
 * Your host buffers or kills long-lived responses. Serverless platforms with short timeouts, some proxies, and HTTP/1.1 with more than ~6 tabs per domain fight SSE. htmx's short requests fit those environments better.
 * You need a large hiring pool, Stack Overflow answers, or a mature extension ecosystem. htmx has years of both.
-* Core-only is enough for you and you want URL/history sync or persisted signals. Those live in the paid Datastar Pro tier, while htmx ships `hx-push-url` and `hx-boost` for free.
+* Core-only is not enough for you and you want URL/history sync or persisted signals. Those live in the paid Datastar Pro tier, while htmx ships `hx-push-url` and `hx-boost` for free.
 
 #### Datastar vs htmx
 
