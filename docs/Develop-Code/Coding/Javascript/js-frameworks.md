@@ -169,16 +169,72 @@ HMPL is a server-oriented templating library that uses fetch-based `{{#request}}
 * [HMPL Homepage](https://hmpl-language.github.io/hmpl/)
 * ~7KB min+gzip
 
-### htmx vs Alpine.js vs HMPL
+### Datastar
 
-| Feature | htmx | Alpine.js | HMPL |
-| :--- | :--- | :--- | :--- |
-| **Approach** | HTML attributes | HTML directives | Compiled templates |
-| **Rendering** | Server returns HTML fragments | Client-side reactivity | Server-driven via fetch |
-| **JS Required** | No (progressive) | No (progressive) | Yes (compile step) |
-| **HTTP Method** | XMLHttpRequest only | fetch or XMLHttpRequest | fetch only |
-| **Bundle Size** | ~14KB | ~15KB | ~7KB |
-| **Best For** | Server-rendered apps with partial updates | Lightweight client interactivity | Server-driven UI with complex request flows |
+Datastar is a hypermedia framework that folds htmx and Alpine.js into one ~12.5KB file. `data-*` attributes handle events and DOM updates, signals (`$count`, `$user.name`) hold local state, and the server can patch any element at any time. It accepts plain `text/html` responses like htmx, but its native transport is Server-Sent Events, so the backend can push updates instead of waiting for a request.
+
+```html
+<button data-on:click="@get('/api/likes')">Like</button>
+<div>Likes: <span id="likes" data-text="$likes"></span></div>
+```
+
+The same endpoint can answer with SSE and patch several elements plus signals in one response:
+
+```go
+sse.PatchElements(`<span id="likes">42</span>`)
+sse.PatchSignals(`{"likes": 42}`)
+```
+
+State lives on the server, not in the browser. That is what makes multi-user updates cheap: every connected client gets the same patch stream, and reconnect and replay are handled by the browser's built-in SSE support.
+
+* [Datastar Homepage](https://data-star.dev/)
+* [GitHub Repository](https://github.com/starfederation/datastar)
+* ~12.5KB min+gzip (v1.0.5, MIT)
+
+#### When to use Datastar
+
+* Real-time and multi-user UI: live dashboards, admin panels, collaborative tools, notification feeds.
+* You want one dependency instead of htmx plus Alpine.js, with fewer attributes per interaction.
+* Your backend already speaks a supported language: there are SDKs for Go, Python, TypeScript, PHP, C#, Java, Rust, and more.
+* You are comfortable making the server the source of truth and rendering HTML there.
+
+#### When not to use Datastar
+
+* You need client-side routing, offline mode, or heavy client-side state that must work without a round trip. A signal-heavy SPA is not its sweet spot.
+* Your host buffers or kills long-lived responses. Serverless platforms with short timeouts, some proxies, and HTTP/1.1 with more than ~6 tabs per domain fight SSE. htmx's short requests fit those environments better.
+* You need a large hiring pool, Stack Overflow answers, or a mature extension ecosystem. htmx has years of both.
+* Core-only is enough for you and you want URL/history sync or persisted signals. Those live in the paid Datastar Pro tier, while htmx ships `hx-push-url` and `hx-boost` for free.
+
+#### Datastar vs htmx
+
+What Datastar does better:
+
+* One download instead of two: it covers htmx and Alpine.js, at ~12.5KB versus ~29KB combined, and no htmx/Alpine event-bridging code.
+* Server-pushed updates over SSE are first-class. htmx needs the SSE extension, and most htmx apps poll instead.
+* One attribute per interaction (`data-on:click="@get('/url')"`). htmx often needs `hx-get`, `hx-target`, `hx-swap`, and `hx-select` on the trigger, and the response shape has to be known when writing that markup.
+* The server decides what to replace, so a single response can patch unrelated parts of the page without out-of-band swaps.
+* Signals are sent to the backend with each request, replacing hidden inputs for passing client state.
+* Its SDKs generate the SSE event stream, so you do not hand-roll the wire format in Go, Python, or PHP.
+
+What is worse than htmx:
+
+* Maturity and ecosystem: htmx has been production-proven since 2020, with extensions and answers for most problems. Datastar reached v1 in 2025.
+* SSE infrastructure: proxies must disable response buffering, load balancers need longer idle timeouts, and HTTP/1.1 caps connections per domain. htmx works over ordinary request/response with no such tuning.
+* Debugging is split: the visible state lives in server logs, so reproducing a client bug means replaying the server's patch stream. htmx bugs are usually visible in one HTML file.
+* Progressive enhancement is weaker out of the box. htmx forms degrade to normal form posts; a Datastar patch stream needs a fallback you write yourself.
+* Every interactive behaviour needs a server endpoint, or a signal expression. There is no zero-JS escape hatch for client-only widgets, and conveniences such as persisted signals, query-string sync, and URL replacement are Pro attributes.
+
+### htmx vs Alpine.js vs HMPL vs Datastar
+
+| Feature | htmx | Alpine.js | HMPL | Datastar |
+| :--- | :--- | :--- | :--- | :--- |
+| **Approach** | HTML attributes | HTML directives | Compiled templates | HTML attributes + signals |
+| **Rendering** | Server returns HTML fragments | Client-side reactivity | Server-driven via fetch | Server HTML or SSE patches |
+| **JS Required** | No (progressive) | No (progressive) | Yes (compile step) | No (progressive) |
+| **HTTP Method** | XMLHttpRequest only | fetch or XMLHttpRequest | fetch only | fetch, including SSE |
+| **Server Push** | SSE extension (opt-in) | No | No | Native SSE |
+| **Bundle Size** | ~14KB | ~15KB | ~7KB | ~12.5KB |
+| **Best For** | Server-rendered apps with partial updates | Lightweight client interactivity | Server-driven UI with complex request flows | Real-time server-driven and multi-user UI |
 
 ## Micro-Frameworks & Thin Fullstack
 
@@ -235,6 +291,7 @@ TypeScript is a strongly typed superset of JavaScript that provides a robust dev
     { name: 'SvelteKit', value: 15 },
     { name: 'Alpine.js', value: 15 },
     { name: 'htmx', value: 14 },
+    { name: 'Datastar', value: 12.5 },
     { name: 'HMPL', value: 7 },
     { name: 'Astro', value: 0 },
   ]}
@@ -248,6 +305,7 @@ TypeScript is a strongly typed superset of JavaScript that provides a robust dev
     'SvelteKit': '#7b1fa2',
     'Alpine.js': '#4e342e',
     'htmx': '#37474f',
+    'Datastar': '#0277bd',
     'HMPL': '#558b2f',
     'Astro': '#ffb300',
   }}
@@ -294,6 +352,7 @@ TypeScript is a strongly typed superset of JavaScript that provides a robust dev
 | **Full-stack SaaS app** | Next.js | SvelteKit |
 | **Form-heavy CRUD app** (admin, dashboards) | Remix | Next.js |
 | **Server-rendered app with partial updates** | htmx | HMPL |
+| **Server-rendered app with live, multi-user updates** | Datastar | htmx + SSE extension |
 | **Lightweight interactivity on existing HTML** | Alpine.js | htmx |
 | **Server-driven UI with complex request flows** | HMPL | htmx |
 | **Startup / small team** | SvelteKit | Remix |
@@ -321,7 +380,12 @@ TypeScript is a strongly typed superset of JavaScript that provides a robust dev
 | **htmx** | ~14KB | Server HTML fragments | Easy | Server-rendered partial updates | Community |
 | **Alpine.js** | ~15KB | Client-side directives | Easy | Lightweight interactivity | Community |
 | **HMPL** | ~7KB | Server fetch templates | Easy | Server-driven UI | Community |
+| **Datastar** | ~12.5KB | Server HTML/SSE patches | Easy | Real-time server-driven UI | Community (Star Federation) |
 
 ## References
 
+- [Datastar Homepage](https://data-star.dev/)
+- [Datastar GitHub Repository](https://github.com/starfederation/datastar)
+- [Why I Switched from HTMX to Datastar](https://everydaysuperpowers.dev/articles/why-i-switched-from-htmx-to-datastar/)
+- [HTMX vs Datastar Review 2026 (video)](https://youtu.be/xe_jW64dRO4)
 - [Next.js vs Remix vs Astro vs SvelteKit in 2026: The Definitive Framework Decision Guide](https://dev.to/pockit_tools/nextjs-vs-remix-vs-astro-vs-sveltekit-in-2026-the-definitive-framework-decision-guide-lp5)
