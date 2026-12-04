@@ -216,15 +216,15 @@ What Datastar does better:
 * Signals are sent to the backend with each request, replacing hidden inputs for passing client state.
 * Its SDKs generate the SSE event stream, so you do not hand-roll the wire format in Go, Python, or PHP.
 
-htmx 4's docs now include an Alpine.js Support section that treats Alpine as the inline-scripting companion, and the `hx-alpine-compat` extension lets the two run together without conflicts. htmx 4 also ships `hx-live`, a DOM-oriented inline-binding alternative to Alpine, and `htmax.js`, a single file that bundles htmx with its most popular extensions. Together those narrow the one-library-instead-of-two advantage, though Alpine is still a second download with htmx today. Most projects will not see any of it yet: npm's `latest` tag still points at htmx `2.0.11`, while `4.0.2` sits on `next`.
+htmx 4's docs now include an Alpine.js Support section that treats Alpine as the inline-scripting companion, and the `hx-alpine-compat` extension lets the two run together without conflicts. htmx 4 also ships `hx-live`, a DOM-oriented inline-binding alternative to Alpine, and `htmax.js`, a single file that bundles htmx with its most popular extensions. Together those narrow the one-library-instead-of-two advantage, though Alpine is still a second download with htmx today. An unpinned install still gets htmx `2.0.11`: npm's `latest` tag points there, while `4.0.2` sits on `next`.
 
 What htmx does better:
 
 * Maturity and ecosystem: htmx has been production-proven since 2020, with extensions and answers for most problems. Datastar reached v1 in 2025.
 * SSE infrastructure: proxies must disable response buffering, load balancers need longer idle timeouts, and HTTP/1.1 caps connections per domain. htmx works over ordinary request/response with no such tuning.
-* Debugging is split: the visible state lives in server logs, so reproducing a client bug means replaying the server's patch stream. htmx bugs are usually visible in one HTML file.
+* Debugging is split: the code that produces the DOM lives on the server, so reproducing a client bug means replaying the server's patch stream. htmx bugs are usually visible in one HTML file.
 * Progressive enhancement is weaker out of the box. htmx forms degrade to normal form posts; a Datastar patch stream needs a fallback you write yourself.
-* Every interactive behavior needs a server endpoint, or a signal expression. Client-only widgets still need a signal expression or plain JS, where Alpine would do it inline, and a set of conveniences sits behind the Pro license (table below).
+* Every interactive behavior needs a server endpoint, or a signal expression. Client-only widgets still need a signal expression or plain JS, where Alpine would do it inline. A set of conveniences also sits behind the Pro license (table below).
 
 #### What Datastar Pro adds, and what is free elsewhere
 
