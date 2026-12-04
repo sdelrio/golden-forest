@@ -222,7 +222,32 @@ What is worse than htmx:
 * SSE infrastructure: proxies must disable response buffering, load balancers need longer idle timeouts, and HTTP/1.1 caps connections per domain. htmx works over ordinary request/response with no such tuning.
 * Debugging is split: the visible state lives in server logs, so reproducing a client bug means replaying the server's patch stream. htmx bugs are usually visible in one HTML file.
 * Progressive enhancement is weaker out of the box. htmx forms degrade to normal form posts; a Datastar patch stream needs a fallback you write yourself.
-* Every interactive behaviour needs a server endpoint, or a signal expression. There is no zero-JS escape hatch for client-only widgets, and conveniences such as persisted signals, query-string sync, and URL replacement are Pro attributes.
+* Every interactive behaviour needs a server endpoint, or a signal expression. There is no zero-JS escape hatch for client-only widgets, and a set of conveniences sits behind the Pro license (table below).
+
+#### What Datastar Pro adds, and what is free elsewhere
+
+Pro features are licensed separately and are not part of the free ~12.5KB core download. htmx and Alpine.js ship most of the equivalents in their free packages, though a few are only approximate.
+
+| Datastar Pro feature | What it does | Free equivalent |
+| :--- | :--- | :--- |
+| `data-persist` | Persists signals in local or session storage | Alpine `$persist` plugin; plain JS `localStorage` |
+| `data-query-string` | Syncs signals with query-string params, with optional history | No direct htmx equivalent. Plain JS `URLSearchParams` plus the History API; `hx-vals` only adds values to a request, it does not sync the URL |
+| `data-replace-url` | Replaces the current URL without a reload | htmx `hx-replace-url` attribute or `HX-Replace-Url` response header |
+| `data-view-transition` | Sets `view-transition-name` and drives page transitions | htmx `hx-swap="... transition:true"`; plain View Transitions API |
+| `data-scroll-into-view` | Scrolls an element into view after a patch | htmx `hx-swap="... show:selector:top"`; plain `scrollIntoView()` |
+| `data-animate` | Animates element attributes over time | CSS transitions or the Web Animations API; htmx `swap:`/`settle:` delays coordinate with them; Alpine `x-transition` is approximate |
+| `data-match-media` | Keeps a signal in sync with a media query | Plain `matchMedia()` plus a listener; Alpine needs `x-init` and `$watch` |
+| `data-on-raf` | Runs an expression on every animation frame | Plain `requestAnimationFrame()` |
+| `data-on-resize` | Runs an expression when an element resizes | Alpine `x-resize` plugin (free); plain `ResizeObserver` |
+| `data-custom-validity` | Sets a custom form validity message | Plain `setCustomValidity()` |
+| `@clipboard()`, `@fit()`, `@intl()` | Clipboard writes, linear interpolation, locale-aware formatting | `navigator.clipboard`, a few lines of JS, `Intl.*` |
+| Bundler | Custom bundles and aliased `data-*` prefixes | Not needed for htmx (single file); any JS bundler works |
+| Datastar Inspector | Inspects signals, patch events and SSE events | Browser DevTools; `htmx.logAll()`; Alpine DevTools extension |
+| Stellar CSS (alpha) | CSS design system driven by variables | Tailwind, Open Props, plain CSS |
+
+Alpine's `persist` and `resize` plugins are free but are separate downloads, so they are not in the ~15KB core figure either.
+
+The Pro split is a licensing and packaging decision, not a size optimization of the same feature set. The free core is small mainly because one library replaces htmx (~14KB) plus Alpine.js (~15KB), and because it ships fewer attributes; the Pro attributes are simply absent from that download. That makes "12.5KB vs 14KB" partly apples-to-oranges, because htmx includes `hx-push-url`, `hx-boost` and `HX-Replace-Url` in its free bundle, so compare feature for feature rather than file size for file size.
 
 ### htmx vs Alpine.js vs HMPL vs Datastar
 
