@@ -263,6 +263,35 @@ The Pro split is a licensing and packaging decision, not a size optimization of 
 | **Bundle Size** | ~14KB | ~15KB | ~7KB | ~12.5KB |
 | **Best For** | Server-rendered apps with partial updates | Lightweight client interactivity | Server-driven UI with complex request flows | Real-time server-driven and multi-user UI |
 
+### htmx + Alpine.js Together
+
+The two libraries are meant to run side by side: htmx owns everything that crosses the network, Alpine owns state that never leaves the browser. Keep both from owning the same value and they compose cleanly.
+
+```html
+<div x-data="{ open: false }">
+  <button hx-get="/api/rows" hx-target="#rows" @click="open = false">Refresh</button>
+  <ul id="rows"><!-- htmx swaps this --></ul>
+</div>
+```
+
+The one real pitfall is state loss: a swap that replaces an element carrying `x-data` throws that component's state away. Keep the stateful wrapper outside the swapped target, mark it `hx-preserve`, or swap through Alpine's morph plugin with the `htmx-ext-alpine-morph` extension from the official htmx extensions repo. htmx 4 also ships the `hx-alpine-compat` extension for the corner cases where the two disagree.
+
+There is no official single file that contains both libraries. `htmax.js` bundles htmx with its most useful extensions, `hx-alpine-compat` included, but Alpine is still a separate download, so the usual setup is two script tags or one bundler entry that imports both. If a single download is the goal, that is the gap Datastar targets; see [Datastar](#datastar) above.
+
+Stacks that formalise the pairing:
+
+| Stack | What it is |
+| :--- | :--- |
+| **AHA** | Astro + htmx + Alpine, coined by Flavio Copes |
+| **HAT** | htmx + Alpine + Tailwind |
+| **GoTHAM** | Go + Tailwind + htmx + Alpine + MySQL/MariaDB/MongoDB, as a small reference repo |
+
+* [htmx 4: Alpine.js support and `hx-alpine-compat`](https://four.htmx.org/extensions/hx-alpine-compat)
+* [`htmax.js` distribution](https://four.htmx.org/docs/htmax)
+* [`htmx-ext-alpine-morph`](https://github.com/bigskysoftware/htmx-extensions)
+* [Alpine.js morph plugin](https://alpinejs.dev/plugins/morph)
+* [The AHA Stack](https://flaviocopes.com/the-aha-stack/)
+
 ## Micro-Frameworks & Thin Fullstack
 
 When lightweight HTML-first libraries pair with a fast server framework, you get **"micro-JavaScript + thin fullstack"** — minimal client code, all rendering on the server. See [Micro-Frameworks & Thin Fullstack](../micro-frameworks) for the HTMX + Axum stack deep dive, performance benchmarks, and when to use (or avoid) this pattern.
