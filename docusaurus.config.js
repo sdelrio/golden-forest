@@ -68,6 +68,10 @@ const config = {
   },
 
   plugins: [
+    // DocSearch v5 (keyword search only). Replaces the v4 search theme that
+    // preset-classic loads whenever the legacy algolia config key exists,
+    // so the two must never coexist.
+    '@docsearch/docusaurus-adapter',
     // ... Your other plugins.
     [
       '@docusaurus/plugin-content-docs',
@@ -170,14 +174,14 @@ const config = {
           dark: 'base',
         },
       },
-      algolia: {
+      docsearch: {
         // The application ID provided by Algolia
         appId: '5VR022LUD5',
 
         // Public API key: it is safe to commit it
         apiKey: 'df83999fe52871d81bab9de4ef15dcba',
 
-        indexName: 'loriencloud',
+        indices: [{ name: 'loriencloud' }],
 
         // Optional: see doc section below
         contextualSearch: true,
@@ -185,13 +189,11 @@ const config = {
         // Optional: Specify domains where the navigation should occur through window.location instead on history.push. Useful when our Algolia config crawls multiple documentation sites and we want to navigate with window.location.href to them.
         externalUrlRegex: 'www.lorien.cloud',
 
-        // Optional: Algolia search parameters
-        searchParameters: {},
+        // Optional: path for search page. Default path is 'search',
+        // which preserves the existing /search URL.
+        searchPage: {},
 
-        // Optional: path for search page that enabled by default (`false` to disable it)
-        searchPagePath: 'search',
-
-        //... other Algolia params
+        //... other DocSearch params
       },
       // Replace with your project's social card
       image: 'img/tree.png',
