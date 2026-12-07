@@ -69,6 +69,8 @@ Agents accelerate software entropy. Codebases grow complex at an unprecedented r
   </Card>
 </CardGroup>
 
+The grilling skills live in the terminal. For a session long enough that scrollback loses the earlier decisions, see [grill-with-ui](../Tools/grill-with-ui.md), which runs the same interview on a local browser page.
+
 ### User-Invoked Skills
 
 | Skill | Purpose |
