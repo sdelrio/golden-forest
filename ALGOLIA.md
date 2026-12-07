@@ -25,14 +25,18 @@ node scripts/algolia-index.mjs            -> replaceAllObjects on loriencloud
 
 ## Record Shape
 
-One record per (url, anchor, type). `objectID` is
-`sha1(url + '#' + anchor + ':' + type)`, so running the indexer twice produces
-the same ids, and a section keeps its first paragraph: later paragraphs of the
-same section share the id and are dropped, exactly like the live index.
+One record per extracted element: the h1, every h2, every h3 and every
+non-empty paragraph. `objectID` is
+`sha1(url + '#' + anchor + ':' + type + ':' + position)`, where `position` is
+the record index inside the page. Every run starts from a full
+`replaceAllObjects`, so the ordinal only has to be stable for one build, and it
+keeps siblings apart: several paragraphs of one section, and the headings that
+a component renders without an `id` (card titles and the like, about 900 `h3`
+elements in the build), share the same anchor but never the same id.
 
 ```json
 {
-  "objectID": "c1ec0e2fecdecff70da66cfd48321272033bb565",
+  "objectID": "5199a3ec8d6558255eda23e901c264fe8a632631",
   "anchor": "basic-setup",
   "content": null,
   "hierarchy": { "lvl0": "Documents", "lvl1": "Corsair Overclock on Ryzen", "lvl2": "Basic Setup", "lvl3": null, "lvl4": null, "lvl5": null, "lvl6": null },
@@ -59,10 +63,11 @@ same section share the id and are dropped, exactly like the live index.
 | `lvl1` | `header h1` |
 | `lvl2` / `lvl3` | `h2` / `h3` inside the page body |
 | `type` | `lvl1`, `lvl2`, `lvl3` or `content` |
-| `anchor` | Heading `id`, inherited by the paragraphs of that section |
+| `anchor` | Heading `id`, inherited by the paragraphs of that section and by headings that carry no `id`. `null` only before the first heading with an `id` |
 | `content` | Paragraph text, `null` for heading records |
 | `weight.level` | 90 / 80 / 70 for `lvl1` / `lvl2` / `lvl3`, 60 for `content` |
 | `weight.position` | Record index inside the page |
+| `url_without_anchor` | Page URL. `url_without_variables` keeps the anchor, it only drops query parameters |
 | `hierarchy_*_camel` | Camel duplicates of the snake_case fields, kept for the v5 UI |
 
 The camel duplicates are stored, not computed at query time, so the indexer
@@ -88,8 +93,12 @@ Carried over from the old scraper config, they still explain the record count:
 |--------|---------|------|
 | Original scraper config | 46,250 | `article li` as text selector |
 | After 2026-07-08 config change | 5,808 | `text` switched to `article p`, h4 to h6 dropped |
-| Live index since the last scrape | 3,269 | deduplicated per (url, anchor, type) |
-| Fresh local run | ~4,800 | site grew since the last scrape, same shape |
+| Live index, stored records | 8,507 | indexed by the last successful scrape |
+| Live index, query results | 3,269 | the index returns one hit per page, `distinct` is on |
+| Fresh local run | 8,577 | 1,787 `lvl2`, 1,914 `lvl3`, 4,491 `content`, 385 pages |
+
+The 5,808 and 3,269 numbers only look small because those queries counted
+deduplicated hits. The index itself holds one record per element.
 
 If the count needs to come down again, reduce coverage in that order: drop
 `lvl3`, then exclude whole sections by path, then stop indexing paragraphs.
@@ -109,7 +118,7 @@ the record count in the Algolia dashboard.
 
 The index fits the Algolia free plan with room to spare:
 
-- 50,000 records (3,269 in use, about 6% of the quota)
+- 50,000 records (8,577 in use, about 17% of the quota)
 - 10,000 search requests per month
 - 5,000 Recommend requests per month
 - 10 KB per record
@@ -130,5 +139,5 @@ The previous pipeline ran `algolia/docsearch-scraper` from Docker Hub:
 - The old `.algolia.docsearch.json` config was deleted with the scraper. Its
   selector intent lives in `scripts/algolia-index.mjs`.
 
-The result was a frozen index at 3,269 records, which is what the first run of
-the new indexer replaces.
+The result was a frozen index, last built from an older version of the site.
+The first run of the new indexer replaces it with a full set of records.

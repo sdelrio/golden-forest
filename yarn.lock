@@ -3956,6 +3956,26 @@ algoliasearch-helper@^3.26.0:
   dependencies:
     "@algolia/events" "^4.0.1"
 
+algoliasearch@5.41.0, algoliasearch@^5.37.0:
+  version "5.41.0"
+  resolved "https://registry.npmjs.org/algoliasearch/-/algoliasearch-5.41.0.tgz"
+  integrity sha512-9E4b3rJmYbBkn7e3aAPt1as+VVnRhsR4qwRRgOzpeyz4PAOuwKh0HI4AN6mTrqK0S0M9fCCSTOUnuJ8gPY/tvA==
+  dependencies:
+    "@algolia/abtesting" "1.7.0"
+    "@algolia/client-abtesting" "5.41.0"
+    "@algolia/client-analytics" "5.41.0"
+    "@algolia/client-common" "5.41.0"
+    "@algolia/client-insights" "5.41.0"
+    "@algolia/client-personalization" "5.41.0"
+    "@algolia/client-query-suggestions" "5.41.0"
+    "@algolia/client-search" "5.41.0"
+    "@algolia/ingestion" "1.41.0"
+    "@algolia/monitoring" "1.41.0"
+    "@algolia/recommend" "5.41.0"
+    "@algolia/requester-browser-xhr" "5.41.0"
+    "@algolia/requester-fetch" "5.41.0"
+    "@algolia/requester-node-http" "5.41.0"
+
 algoliasearch@^5.28.0:
   version "5.65.1"
   resolved "https://registry.yarnpkg.com/algoliasearch/-/algoliasearch-5.65.1.tgz#e28668cf5bfd16ee7ea3b3f95af947d41e4f6268"
@@ -3975,26 +3995,6 @@ algoliasearch@^5.28.0:
     "@algolia/requester-browser-xhr" "5.65.1"
     "@algolia/requester-fetch" "5.65.1"
     "@algolia/requester-node-http" "5.65.1"
-
-algoliasearch@^5.37.0:
-  version "5.41.0"
-  resolved "https://registry.npmjs.org/algoliasearch/-/algoliasearch-5.41.0.tgz"
-  integrity sha512-9E4b3rJmYbBkn7e3aAPt1as+VVnRhsR4qwRRgOzpeyz4PAOuwKh0HI4AN6mTrqK0S0M9fCCSTOUnuJ8gPY/tvA==
-  dependencies:
-    "@algolia/abtesting" "1.7.0"
-    "@algolia/client-abtesting" "5.41.0"
-    "@algolia/client-analytics" "5.41.0"
-    "@algolia/client-common" "5.41.0"
-    "@algolia/client-insights" "5.41.0"
-    "@algolia/client-personalization" "5.41.0"
-    "@algolia/client-query-suggestions" "5.41.0"
-    "@algolia/client-search" "5.41.0"
-    "@algolia/ingestion" "1.41.0"
-    "@algolia/monitoring" "1.41.0"
-    "@algolia/recommend" "5.41.0"
-    "@algolia/requester-browser-xhr" "5.41.0"
-    "@algolia/requester-fetch" "5.41.0"
-    "@algolia/requester-node-http" "5.41.0"
 
 ansi-align@^3.0.1:
   version "3.0.1"

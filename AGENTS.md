@@ -74,6 +74,11 @@ When I correct you, or you catch yourself making a mistake: before continuing, a
 - **Why it matters**: Backticks around each side leave the `/` in prose font, so the pair renders as two chips with a gap instead of one unit.
 - **Rule**: When both terms of an "or" are code, span the slash too: `templ/gomponents`, never `templ`/`gomponents`.
 
+### Never infer Algolia index contents from a plain query count
+- **When**: 2026-12-07 - issue #411, `nbHits` said 3,269 and I built a dedupe into the indexer; the index actually stores 8,507 records and the query API returns one hit per group because `distinct` is on.
+- **Why it matters**: `nbHits` is post-dedup, so any before/after comparison of a `replaceAllObjects` run is wrong by a factor of two if it uses a plain query.
+- **Rule**: Compare index contents with `"distinct": false` in the query, and never infer storage or add dedupe from `nbHits` alone.
+
 ## Build/Lint/Test Commands
 
 ### Core Operations

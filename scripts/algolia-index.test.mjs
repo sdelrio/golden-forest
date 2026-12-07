@@ -8,26 +8,39 @@ import { extractRecords } from './algolia-index.mjs';
 const FIXTURES = path.join(fileURLToPath(import.meta.url), '../__fixtures__/algolia-index');
 const read = (name) => readFile(path.join(FIXTURES, name), 'utf8');
 
-test('extracts one record per h1, heading and paragraph', async () => {
+test('emits one record per h1, heading and paragraph', async () => {
   const records = await read('page.html').then(extractRecords);
 
   assert.deepEqual(
     records.map((record) => record.type),
-    ['lvl1', 'content', 'lvl2', 'content', 'lvl3', 'content', 'lvl2', 'content'],
+    [
+      'lvl1',
+      'content',
+      'lvl2',
+      'content',
+      'content',
+      'lvl3',
+      'content',
+      'lvl2',
+      'lvl3',
+      'content',
+      'lvl3',
+    ],
   );
   assert.deepEqual(
     records.map((record) => record.weight.position),
-    [0, 1, 2, 3, 4, 5, 6, 7],
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
   );
   assert.deepEqual(
     records.map((record) => record.weight.level),
-    [90, 60, 80, 60, 70, 60, 80, 60],
+    [90, 60, 80, 60, 60, 70, 60, 80, 70, 60, 70],
   );
 });
 
 test('nests hierarchy and anchors like the live index', async () => {
-  const [lvl1, intro, firstSection, firstParagraph, nestedHeading, nestedParagraph, secondSection] =
-    await read('page.html').then(extractRecords);
+  const records = await read('page.html').then(extractRecords);
+  const [lvl1, intro, firstSection, firstParagraph, , nestedHeading, nestedParagraph, secondSection] =
+    records;
 
   assert.deepEqual(lvl1.hierarchy, {
     lvl0: 'Documents',
@@ -51,19 +64,19 @@ test('nests hierarchy and anchors like the live index', async () => {
   assert.equal(intro.anchor, null);
   assert.equal(intro.content, 'Intro paragraph.');
   assert.equal(intro.content_camel, 'Intro paragraph.');
+  assert.equal(intro.url_without_variables, 'https://www.lorien.cloud/docs/Example/page/');
 
   assert.equal(firstSection.anchor, 'first-section');
   assert.equal(firstSection.hierarchy.lvl2, 'First Section');
   assert.equal(firstSection.url, 'https://www.lorien.cloud/docs/Example/page/#first-section');
+  assert.equal(
+    firstSection.url_without_variables,
+    'https://www.lorien.cloud/docs/Example/page/#first-section',
+  );
+  assert.equal(firstSection.url_without_anchor, 'https://www.lorien.cloud/docs/Example/page/');
 
   assert.equal(firstParagraph.anchor, 'first-section');
   assert.equal(firstParagraph.content, 'First paragraph.');
-  assert.deepEqual(firstParagraph.hierarchy_radio, {
-    lvl0: null,
-    lvl1: null,
-    lvl2: null,
-    lvl3: null,
-  });
 
   assert.equal(nestedHeading.hierarchy.lvl2, 'First Section');
   assert.equal(nestedHeading.hierarchy.lvl3, 'Nested');
@@ -81,6 +94,33 @@ test('nests hierarchy and anchors like the live index', async () => {
   assert.equal(secondSection.url, 'https://www.lorien.cloud/docs/Example/page/#second-section');
 });
 
+test('keeps every paragraph of a section', async () => {
+  const records = await read('page.html').then(extractRecords);
+  const contents = records
+    .filter((record) => record.anchor === 'first-section' && record.type === 'content')
+    .map((record) => record.content);
+
+  assert.deepEqual(contents, ['First paragraph.', 'Second paragraph of the same section.']);
+});
+
+test('keeps anchorless headings apart', async () => {
+  const records = await read('page.html').then(extractRecords);
+  const anchorless = records.filter((record) => record.type === 'lvl3' && record.anchor === 'second-section');
+
+  assert.deepEqual(
+    anchorless.map((record) => record.hierarchy.lvl3),
+    ['Anchorless one', 'Anchorless two'],
+  );
+  assert.deepEqual(
+    anchorless.map((record) => record.url),
+    [
+      'https://www.lorien.cloud/docs/Example/page/#second-section',
+      'https://www.lorien.cloud/docs/Example/page/#second-section',
+    ],
+  );
+  assert.notEqual(anchorless[0].objectID, anchorless[1].objectID);
+});
+
 test('objectIDs are stable across runs and unique', async () => {
   const first = await read('page.html').then(extractRecords);
   const second = await read('page.html').then(extractRecords);
@@ -90,14 +130,6 @@ test('objectIDs are stable across runs and unique', async () => {
     second.map((record) => record.objectID),
   );
   assert.equal(new Set(first.map((record) => record.objectID)).size, first.length);
-});
-
-test('keeps only the first paragraph of a section', async () => {
-  const records = await read('page.html').then(extractRecords);
-  const contents = records.map((record) => record.content);
-
-  assert.ok(contents.includes('First paragraph.'));
-  assert.ok(!contents.includes('Second paragraph of the same section is collapsed.'));
 });
 
 test('ignored pages produce no records', async () => {

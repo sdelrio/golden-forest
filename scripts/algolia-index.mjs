@@ -46,14 +46,6 @@ export function extractRecords(html) {
   const lvl1 = text($('header h1').first()) || null;
 
   const records = [];
-  const seen = new Set();
-  // One record per (url, anchor, type): the formula below collapses a section's
-  // later paragraphs, so keep the first one, like the live index does.
-  const add = (record) => {
-    if (seen.has(record.objectID)) return;
-    seen.add(record.objectID);
-    records.push(record);
-  };
   const record = (type, anchor, content, hierarchy, radio) => {
     const fullHierarchy = {
       lvl0,
@@ -67,8 +59,12 @@ export function extractRecords(html) {
     };
     const fullRadio = { lvl0: null, lvl1: null, lvl2: null, lvl3: null, ...radio };
     const recordUrl = anchor ? `${url}#${anchor}` : url;
+    const position = records.length;
     return {
-      objectID: createHash('sha1').update(`${url}#${anchor}:${type}`).digest('hex'),
+      // The per-page ordinal keeps siblings apart (several paragraphs of one
+      // section, headings a component renders without an id); every run does a
+      // full replace, so it only has to be stable for one build.
+      objectID: createHash('sha1').update(`${url}#${anchor}:${type}:${position}`).digest('hex'),
       anchor,
       content,
       hierarchy: fullHierarchy,
@@ -78,9 +74,10 @@ export function extractRecords(html) {
       content_camel: content,
       type,
       tags: [],
-      weight: { page_rank: 0, level: LEVELS[type], position: records.length },
+      weight: { page_rank: 0, level: LEVELS[type], position },
       url: recordUrl,
       url_without_anchor: url,
+      // "variables" means query parameters, the anchor stays part of the URL.
       url_without_variables: recordUrl,
       no_variables: true,
       language: 'en',
@@ -89,24 +86,26 @@ export function extractRecords(html) {
     };
   };
 
-  if (lvl1) add(record('lvl1', null, null, {}, { lvl1 }));
+  if (lvl1) records.push(record('lvl1', null, null, {}, { lvl1 }));
 
   let lvl2 = null;
   let lvl3 = null;
   let anchor = null;
   container.find('h2, h3, p').each((_, element) => {
     const value = text($(element));
+    // Component headings (card titles and similar) carry no id; the live index
+    // keeps the enclosing section anchor for them instead of dropping to null.
+    const id = $(element).attr('id');
+    if (id) anchor = id;
     if (element.name === 'h2') {
       lvl2 = value || null;
       lvl3 = null;
-      anchor = $(element).attr('id') ?? null;
-      add(record('lvl2', anchor, null, { lvl2 }, { lvl2 }));
+      records.push(record('lvl2', anchor, null, { lvl2 }, { lvl2 }));
     } else if (element.name === 'h3') {
       lvl3 = value || null;
-      anchor = $(element).attr('id') ?? null;
-      add(record('lvl3', anchor, null, { lvl2, lvl3 }, { lvl3 }));
+      records.push(record('lvl3', anchor, null, { lvl2, lvl3 }, { lvl3 }));
     } else if (value) {
-      add(record('content', anchor, value, { lvl2, lvl3 }, {}));
+      records.push(record('content', anchor, value, { lvl2, lvl3 }, {}));
     }
   });
 
