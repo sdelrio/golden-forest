@@ -13,7 +13,14 @@ import Step from '@site/src/components/Steps/Step';
 
 grill-with-ui is a skill for coding agents that moves a grilling design interview out of the terminal and onto a local browser page. The agent asks its questions as cards, each with lettered options and a highlighted recommendation. You answer in any order, defer or reopen questions, discuss any single one in its own thread without losing the rest of the session, and press **Send to Agent** to ship everything you staged as one turn. When the interview ends, the agent writes an exhaustive design doc for the topic.
 
-It is the interface layer over the grilling pattern popularised by Matt Pocock's `/grill-me`, which is covered in [Matt Pocock's Skills](../Workflows/matpocock.md). The interview method is the same: walk the design tree one frontier at a time until every branch is settled. What changes is the place where the decisions get made.
+It is a fork of Matt Pocock's [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me), the terminal grilling skill covered in [Matt Pocock's Skills](../Workflows/matpocock.md). The interview method is unchanged: walk the design tree one frontier at a time until every branch is settled. The fork changes where the decisions get made, how much a round tells you about your own attention, and what you keep afterwards:
+
+- **Browser page instead of chat.** Cards hold the questions, state survives a reload, and one Send ships every staged answer as a single turn.
+- **Importance levels.** Skim, Check, Decide carefully or Your call, rated per question with a reason.
+- **Per-question threads.** A follow-up stays with its question instead of hijacking the rest of the session.
+- **Explore deeper and Visualize.** A pros and cons table for one question, and a prototype or diagram of the design so far.
+- **A design doc, not a chat summary.** Terms, locked decisions, rejected options and open threads.
+- **Agent-agnostic packaging.** One `SKILL.md`, one Node script and one page.
 
 ## Why Move the Interview Out of the Terminal
 
