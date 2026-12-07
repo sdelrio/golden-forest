@@ -1,5 +1,6 @@
 ---
-title: "grill-with-ui: Grilling Design Interview in the Browser"
+title: "grill-with-ui"
+sidebar_label: "grill-with-ui"
 description: "grill-with-ui is an agent-agnostic skill that runs a grilling design interview on a local browser page: lettered options, a recommendation per question, discussion threads, a Send to Agent button and a design doc at the end."
 tags: [agents, skills, productivity, ai]
 ---
