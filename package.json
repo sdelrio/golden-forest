@@ -15,12 +15,12 @@
     "build:search-index": "node scripts/build-search-index.mjs"
   },
   "dependencies": {
+    "@docsearch/docusaurus-adapter": "^5",
     "@docusaurus/core": "^3.10.2",
     "@docusaurus/faster": "^3.10.2",
     "@docusaurus/plugin-content-docs": "^3.10.2",
     "@docusaurus/preset-classic": "^3.10.2",
     "@docusaurus/theme-mermaid": "^3.10.2",
-    "@docusaurus/theme-search-algolia": "^3.10.1",
     "@iconify/icons-game-icons": "^1.2.1",
     "@iconify/icons-mdi": "^1.2.48",
     "@iconify/react": "^6.0.4",

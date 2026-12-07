@@ -12,6 +12,52 @@
     section-matter "^1.0.0"
     strip-bom-string "^1.0.0"
 
+"@ai-sdk/gateway@3.0.248":
+  version "3.0.248"
+  resolved "https://registry.yarnpkg.com/@ai-sdk/gateway/-/gateway-3.0.248.tgz#d2d56c346a14f9c4e1e4932f1d6075312525bbf6"
+  integrity sha512-a+7moqMkRb18OVL7ZlF1YdoYgkWDWUAUYSFQjEBbWvMnRBSSfT7o/NBJr1f4abqnSn0NNnnPQNyOYVkDX2ThPg==
+  dependencies:
+    "@ai-sdk/provider" "3.0.19"
+    "@ai-sdk/provider-utils" "4.0.69"
+    "@vercel/oidc" "3.2.0"
+
+"@ai-sdk/provider-utils@4.0.69":
+  version "4.0.69"
+  resolved "https://registry.yarnpkg.com/@ai-sdk/provider-utils/-/provider-utils-4.0.69.tgz#2129311b10e34f370bb93877fdd910c0b0fb261e"
+  integrity sha512-j4coUNodGSDug1pGqmBOdRJKSoJ+QwbVs+gsfufLUx6YPuO87b3Q5ryUfsk1G5xL7IvGLFH+SNih26Oh8Ucv2Q==
+  dependencies:
+    "@ai-sdk/provider" "3.0.19"
+    "@standard-schema/spec" "^1.1.0"
+    eventsource-parser "^3.1.1"
+    undici "^6.28.0"
+
+"@ai-sdk/provider@3.0.19":
+  version "3.0.19"
+  resolved "https://registry.yarnpkg.com/@ai-sdk/provider/-/provider-3.0.19.tgz#9adebbcb183f41d6f726f00efd528485b58d56d3"
+  integrity sha512-5lWq7zSfRaU5ylDESn3sDQjgGl2AI1vjZKO/6JY3aFW70ct4zcP1kN+ZUYOuTXr28fVsYbyu2YFhddLdIgQFZQ==
+  dependencies:
+    json-schema "^0.4.0"
+
+"@ai-sdk/react@^3.0.259":
+  version "3.0.346"
+  resolved "https://registry.yarnpkg.com/@ai-sdk/react/-/react-3.0.346.tgz#69800fc466709fe2c69986603aa58e9e93fe7216"
+  integrity sha512-+Jm/+lyIZnhzUF98iGJ3UKs/bgyeY/yLn6senIdSP4NjcQWlka54vwnxt68wiB+yMr6vEoc7xmu/Fy4lvhJkGQ==
+  dependencies:
+    "@ai-sdk/provider-utils" "4.0.69"
+    ai "6.0.343"
+    swr "^2.2.5"
+    throttleit "2.1.0"
+
+"@algolia/abtesting@1.31.1":
+  version "1.31.1"
+  resolved "https://registry.yarnpkg.com/@algolia/abtesting/-/abtesting-1.31.1.tgz#dd6e1d2868b602a3b3b7572c037837f6fbba9a41"
+  integrity sha512-aEAfP/GFquKKzWjQf7k7YDwEdk1vfgZ0IZZAASYa0X8AYm65yKuRy3TsdfXjqaEu5jj+sjyzJpwx7CFD/eBgvg==
+  dependencies:
+    "@algolia/client-common" "5.65.1"
+    "@algolia/requester-browser-xhr" "5.65.1"
+    "@algolia/requester-fetch" "5.65.1"
+    "@algolia/requester-node-http" "5.65.1"
+
 "@algolia/abtesting@1.7.0":
   version "1.7.0"
   resolved "https://registry.npmjs.org/@algolia/abtesting/-/abtesting-1.7.0.tgz"
@@ -72,6 +118,16 @@
     "@algolia/requester-fetch" "5.41.0"
     "@algolia/requester-node-http" "5.41.0"
 
+"@algolia/client-abtesting@5.65.1":
+  version "5.65.1"
+  resolved "https://registry.yarnpkg.com/@algolia/client-abtesting/-/client-abtesting-5.65.1.tgz#74148bb15b93d8088650bc0adfc2710a328d7a90"
+  integrity sha512-fGzKe+Z9sbS8TvlyLCHiZH+UPU0K/udlycflZtuYDkrClPIIz2uxXNJeeiWq8EtFONoQctlDhaxTQJ8EZWuTAg==
+  dependencies:
+    "@algolia/client-common" "5.65.1"
+    "@algolia/requester-browser-xhr" "5.65.1"
+    "@algolia/requester-fetch" "5.65.1"
+    "@algolia/requester-node-http" "5.65.1"
+
 "@algolia/client-analytics@5.41.0":
   version "5.41.0"
   resolved "https://registry.npmjs.org/@algolia/client-analytics/-/client-analytics-5.41.0.tgz"
@@ -82,10 +138,25 @@
     "@algolia/requester-fetch" "5.41.0"
     "@algolia/requester-node-http" "5.41.0"
 
+"@algolia/client-analytics@5.65.1":
+  version "5.65.1"
+  resolved "https://registry.yarnpkg.com/@algolia/client-analytics/-/client-analytics-5.65.1.tgz#4ac2d19e5b768d213a609551fd751e1b7ed5e233"
+  integrity sha512-0/exopDS2d9QMxm6PmXFUPed3M8Bz4+27Q3XhTPfse8uX0+WCA2NsqZrDQlQ4X1YXU3mlzhAl64gr78PfWy7dQ==
+  dependencies:
+    "@algolia/client-common" "5.65.1"
+    "@algolia/requester-browser-xhr" "5.65.1"
+    "@algolia/requester-fetch" "5.65.1"
+    "@algolia/requester-node-http" "5.65.1"
+
 "@algolia/client-common@5.41.0":
   version "5.41.0"
   resolved "https://registry.npmjs.org/@algolia/client-common/-/client-common-5.41.0.tgz"
   integrity sha512-8Mc9niJvfuO8dudWN5vSUlYkz7U3M3X3m1crDLc9N7FZrIVoNGOUETPk3TTHviJIh9y6eKZKbq1hPGoGY9fqPA==
+
+"@algolia/client-common@5.65.1":
+  version "5.65.1"
+  resolved "https://registry.yarnpkg.com/@algolia/client-common/-/client-common-5.65.1.tgz#83aede284ef7629753384a768504b71804b8b7ac"
+  integrity sha512-durFJaNT6oMWGWI46v6hWVPVG8b5qRoKfrgX+FbQ091hMsbV4KKqyQ44lYyiYuJd6dRVIrg8EaGI8pGmwpXGiw==
 
 "@algolia/client-insights@5.41.0":
   version "5.41.0"
@@ -97,6 +168,16 @@
     "@algolia/requester-fetch" "5.41.0"
     "@algolia/requester-node-http" "5.41.0"
 
+"@algolia/client-insights@5.65.1":
+  version "5.65.1"
+  resolved "https://registry.yarnpkg.com/@algolia/client-insights/-/client-insights-5.65.1.tgz#911959d01187f9e2afa90e6f0f71a37483c66a37"
+  integrity sha512-nCfEyuoomum0Q/UnmuBP6I6aoEpIaVQREkjbDsBblrNoh8jjASQAW+JYoE/eETxFxLWQnOs8KWcEECz9a/L2Aw==
+  dependencies:
+    "@algolia/client-common" "5.65.1"
+    "@algolia/requester-browser-xhr" "5.65.1"
+    "@algolia/requester-fetch" "5.65.1"
+    "@algolia/requester-node-http" "5.65.1"
+
 "@algolia/client-personalization@5.41.0":
   version "5.41.0"
   resolved "https://registry.npmjs.org/@algolia/client-personalization/-/client-personalization-5.41.0.tgz"
@@ -106,6 +187,16 @@
     "@algolia/requester-browser-xhr" "5.41.0"
     "@algolia/requester-fetch" "5.41.0"
     "@algolia/requester-node-http" "5.41.0"
+
+"@algolia/client-personalization@5.65.1":
+  version "5.65.1"
+  resolved "https://registry.yarnpkg.com/@algolia/client-personalization/-/client-personalization-5.65.1.tgz#ea50b90f6c1561f933d1ff622d191bc124a8e2fb"
+  integrity sha512-gxXMmORTcrhnL8f+30jHkPM5tCwM/QFUtH9cy3ZBB2yQBRjAmw2WPYfQQu0cFOwc1RW/WXBwngvK/Lur09wRxw==
+  dependencies:
+    "@algolia/client-common" "5.65.1"
+    "@algolia/requester-browser-xhr" "5.65.1"
+    "@algolia/requester-fetch" "5.65.1"
+    "@algolia/requester-node-http" "5.65.1"
 
 "@algolia/client-query-suggestions@5.41.0":
   version "5.41.0"
@@ -117,6 +208,16 @@
     "@algolia/requester-fetch" "5.41.0"
     "@algolia/requester-node-http" "5.41.0"
 
+"@algolia/client-query-suggestions@5.65.1":
+  version "5.65.1"
+  resolved "https://registry.yarnpkg.com/@algolia/client-query-suggestions/-/client-query-suggestions-5.65.1.tgz#e47e71eabfae4f3d3e35e3a4afcd074e48a5abe8"
+  integrity sha512-GogHLxI3U7Xj1zxdxJSO30rPbBsmws9uEIHDHotLtU3Pevl0lyhpcmR3N5BQXJ4Szq96x5wt3s+JpUV2ji1qRw==
+  dependencies:
+    "@algolia/client-common" "5.65.1"
+    "@algolia/requester-browser-xhr" "5.65.1"
+    "@algolia/requester-fetch" "5.65.1"
+    "@algolia/requester-node-http" "5.65.1"
+
 "@algolia/client-search@5.41.0":
   version "5.41.0"
   resolved "https://registry.npmjs.org/@algolia/client-search/-/client-search-5.41.0.tgz"
@@ -126,6 +227,16 @@
     "@algolia/requester-browser-xhr" "5.41.0"
     "@algolia/requester-fetch" "5.41.0"
     "@algolia/requester-node-http" "5.41.0"
+
+"@algolia/client-search@5.65.1":
+  version "5.65.1"
+  resolved "https://registry.yarnpkg.com/@algolia/client-search/-/client-search-5.65.1.tgz#f73dcecb88ee1986b35628cb743d56b9904fa450"
+  integrity sha512-PKStM5q0n0T6LGXphVc5EcCvS9O0NzCG7MNsOXXbyYELoL/O5r8uJMkCFIZTnaoD9GRzxVe0RmUuhYiOzAk0Og==
+  dependencies:
+    "@algolia/client-common" "5.65.1"
+    "@algolia/requester-browser-xhr" "5.65.1"
+    "@algolia/requester-fetch" "5.65.1"
+    "@algolia/requester-node-http" "5.65.1"
 
 "@algolia/events@^4.0.1":
   version "4.0.1"
@@ -142,6 +253,16 @@
     "@algolia/requester-fetch" "5.41.0"
     "@algolia/requester-node-http" "5.41.0"
 
+"@algolia/ingestion@1.65.1":
+  version "1.65.1"
+  resolved "https://registry.yarnpkg.com/@algolia/ingestion/-/ingestion-1.65.1.tgz#1194874fc73813db936c7ab71098df5c8dc8a9ae"
+  integrity sha512-RsxIXOg+Ksoruwyv0jrrdAyHc/BKqBHQ31Dy/59o679h21upP3W4lyfUTSe6yJScpxLx2xnl9UMpZ62xDkQAjg==
+  dependencies:
+    "@algolia/client-common" "5.65.1"
+    "@algolia/requester-browser-xhr" "5.65.1"
+    "@algolia/requester-fetch" "5.65.1"
+    "@algolia/requester-node-http" "5.65.1"
+
 "@algolia/monitoring@1.41.0":
   version "1.41.0"
   resolved "https://registry.npmjs.org/@algolia/monitoring/-/monitoring-1.41.0.tgz"
@@ -151,6 +272,16 @@
     "@algolia/requester-browser-xhr" "5.41.0"
     "@algolia/requester-fetch" "5.41.0"
     "@algolia/requester-node-http" "5.41.0"
+
+"@algolia/monitoring@1.65.1":
+  version "1.65.1"
+  resolved "https://registry.yarnpkg.com/@algolia/monitoring/-/monitoring-1.65.1.tgz#69bf61d56b20a86e31f554875a163fc4327ff946"
+  integrity sha512-e4ejiqcaemXVJ9Mgp8jIi7GlpUWUhsHfA90svBHog02LLsKTdnPJl0ovMtAEY8soP2zb0Lo7dBFSoTVOYFQy9g==
+  dependencies:
+    "@algolia/client-common" "5.65.1"
+    "@algolia/requester-browser-xhr" "5.65.1"
+    "@algolia/requester-fetch" "5.65.1"
+    "@algolia/requester-node-http" "5.65.1"
 
 "@algolia/recommend@5.41.0":
   version "5.41.0"
@@ -162,12 +293,29 @@
     "@algolia/requester-fetch" "5.41.0"
     "@algolia/requester-node-http" "5.41.0"
 
+"@algolia/recommend@5.65.1":
+  version "5.65.1"
+  resolved "https://registry.yarnpkg.com/@algolia/recommend/-/recommend-5.65.1.tgz#bbab895bb2503e2e91eef80e93618395c57d8d70"
+  integrity sha512-QFolGXemnnrkgChyKSAoedM5B/sMYTMNN7+mJMb4+JMQq8C9WIic/iTqjS+JJhYEdr+zi9lUvYVm3lZIPx4ulw==
+  dependencies:
+    "@algolia/client-common" "5.65.1"
+    "@algolia/requester-browser-xhr" "5.65.1"
+    "@algolia/requester-fetch" "5.65.1"
+    "@algolia/requester-node-http" "5.65.1"
+
 "@algolia/requester-browser-xhr@5.41.0":
   version "5.41.0"
   resolved "https://registry.npmjs.org/@algolia/requester-browser-xhr/-/requester-browser-xhr-5.41.0.tgz"
   integrity sha512-C21J+LYkE48fDwtLX7YXZd2Fn7Fe0/DOEtvohSfr/ODP8dGDhy9faaYeWB0n1AvmZltugjkjAXT7xk0CYNIXsQ==
   dependencies:
     "@algolia/client-common" "5.41.0"
+
+"@algolia/requester-browser-xhr@5.65.1":
+  version "5.65.1"
+  resolved "https://registry.yarnpkg.com/@algolia/requester-browser-xhr/-/requester-browser-xhr-5.65.1.tgz#c6aecfebe05fd8d23083ee8100055989f5169a96"
+  integrity sha512-5tc0T71eJyZ2h+PLy5h9YkG42D0piH463OrWXd4cASuM/V/qTRtHZ+6YOFqpVS3O+BlW1ng/oTGseYTjvgI8iQ==
+  dependencies:
+    "@algolia/client-common" "5.65.1"
 
 "@algolia/requester-fetch@5.41.0":
   version "5.41.0"
@@ -176,12 +324,26 @@
   dependencies:
     "@algolia/client-common" "5.41.0"
 
+"@algolia/requester-fetch@5.65.1":
+  version "5.65.1"
+  resolved "https://registry.yarnpkg.com/@algolia/requester-fetch/-/requester-fetch-5.65.1.tgz#597fe66976097d09c4462a6fbfb0212eca1c2b2b"
+  integrity sha512-NFH3JpT2B4kgL283oxJShhkbtlHaZRiV/7PVnlmJVocPHLEEBjllJGGBjGZXCF8AmasGTmTpGGdo7Z/J3c1nCQ==
+  dependencies:
+    "@algolia/client-common" "5.65.1"
+
 "@algolia/requester-node-http@5.41.0":
   version "5.41.0"
   resolved "https://registry.npmjs.org/@algolia/requester-node-http/-/requester-node-http-5.41.0.tgz"
   integrity sha512-tYv3rGbhBS0eZ5D8oCgV88iuWILROiemk+tQ3YsAKZv2J4kKUNvKkrX/If/SreRy4MGP2uJzMlyKcfSfO2mrsQ==
   dependencies:
     "@algolia/client-common" "5.41.0"
+
+"@algolia/requester-node-http@5.65.1":
+  version "5.65.1"
+  resolved "https://registry.yarnpkg.com/@algolia/requester-node-http/-/requester-node-http-5.65.1.tgz#35539b4e70c68a3bdc26e2f57e7c5162ea93c993"
+  integrity sha512-B99OIGaCbvxRkr/fyadzXh/zsvqP/vulFeth/CemE4pRiigck/nS6IM7tnFBun0Y8JGjXhNFKFLMFEhJFc9iog==
+  dependencies:
+    "@algolia/client-common" "5.65.1"
 
 "@antfu/install-pkg@^1.1.0":
   version "1.1.0"
@@ -1055,6 +1217,11 @@
   resolved "https://registry.npmjs.org/@babel/runtime/-/runtime-7.28.4.tgz"
   integrity sha512-Q/N6JNWvIvPnLDvjlE1OUBLPQHH6l3CltCEsHIujp45zQUSSh8K+gHnaEX45yAT1nyngnINhvWtzN+Nb9D8RAQ==
 
+"@babel/runtime@^7.29.7 || ^8.0.0":
+  version "8.1.5"
+  resolved "https://registry.yarnpkg.com/@babel/runtime/-/runtime-8.1.5.tgz#f982d9d1c0105e7ecace0dedba07b8d7d039d943"
+  integrity sha512-XR0q8unX25uRjgbf0N34x/Tn8KCOkRnipHql9RNQZZ9pAgkmrps/C/sdnKPeNj9jIXQjE/cwQOBXRXB8b/LtRA==
+
 "@babel/template@^7.27.1", "@babel/template@^7.27.2":
   version "7.27.2"
   resolved "https://registry.npmjs.org/@babel/template/-/template-7.27.2.tgz"
@@ -1084,6 +1251,27 @@
   dependencies:
     "@babel/helper-string-parser" "^7.27.1"
     "@babel/helper-validator-identifier" "^7.28.5"
+
+"@base-ui/react@^1.5.0":
+  version "1.9.0"
+  resolved "https://registry.yarnpkg.com/@base-ui/react/-/react-1.9.0.tgz#950dbd8cd4fd6f8d8796fa6a227346115eca8204"
+  integrity sha512-S8CSYosASBKtpL8SWUfS78rFElfLijiCgA7oHOK22jCJ95FULsYyKwBNFOgudt0RA+/7yNc7F81bOvQnRgbBiQ==
+  dependencies:
+    "@babel/runtime" "^7.29.7 || ^8.0.0"
+    "@base-ui/utils" "0.5.0"
+    "@floating-ui/react-dom" "^2.1.9"
+    "@floating-ui/utils" "^0.2.12"
+    use-sync-external-store "^1.7.0"
+
+"@base-ui/utils@0.5.0":
+  version "0.5.0"
+  resolved "https://registry.yarnpkg.com/@base-ui/utils/-/utils-0.5.0.tgz#0d73b0b4f5bb53d0442b88597ec7f2fbf44ef7f4"
+  integrity sha512-dYGGcEttjkYiMoa5nHm8vLaJ2UcuTWxo3BFAwOYXeRg/q7UVVvA6cacEIXEs3FgBfK1CGtW1ptElqs7wsx+t9A==
+  dependencies:
+    "@babel/runtime" "^7.29.7 || ^8.0.0"
+    "@floating-ui/utils" "^0.2.12"
+    reselect "^5.3.0"
+    use-sync-external-store "^1.7.0"
 
 "@braintree/sanitize-url@^7.1.2":
   version "7.1.2"
@@ -1506,10 +1694,66 @@
   resolved "https://registry.yarnpkg.com/@docsearch/core/-/core-4.6.2.tgz#0a6fdc13b1eb12153cb19316f911479b67f7bd58"
   integrity sha512-/S0e6Dj7Zcm8m9Rru49YEX49dhU11be68c+S/BCyN8zQsTTgkKzXlhRbVL5mV6lOLC2+ZRRryaTdcm070Ug2oA==
 
+"@docsearch/core@5.2.0":
+  version "5.2.0"
+  resolved "https://registry.yarnpkg.com/@docsearch/core/-/core-5.2.0.tgz#b009f53fef42c5b254042f1ca6623afb1e530f13"
+  integrity sha512-vLFEkAnN+kt8C3P5XRKE7ZouMBgCbDT+ihLAI/uWbRU4A0xUJiAns/GSdKOLAnyxNKK3K2mt1WepINi+7AS2IQ==
+
 "@docsearch/css@4.6.2":
   version "4.6.2"
   resolved "https://registry.yarnpkg.com/@docsearch/css/-/css-4.6.2.tgz#986776619dccbf798176c75e858cc22f5e710bb4"
   integrity sha512-fH/cn8BjEEdM2nJdjNMHIvOVYupG6AIDtFVDgIZrNzdCSj4KXr9kd+hsehqsNGYjpUjObeKYKvgy/IwCb1jZYQ==
+
+"@docsearch/css@5.2.0":
+  version "5.2.0"
+  resolved "https://registry.yarnpkg.com/@docsearch/css/-/css-5.2.0.tgz#f269c92e6deb24d135b48cb6aa4362f2586daff8"
+  integrity sha512-KqJjLYMniiiKgZFdK+f7LTy3ZTL5r13buvxagNjDnYVGfa0NR+bb9BnjZq3FTl3VvsmkeW3aSr9AGIZsiQXY/A==
+
+"@docsearch/docusaurus-adapter@^5":
+  version "5.2.0"
+  resolved "https://registry.yarnpkg.com/@docsearch/docusaurus-adapter/-/docusaurus-adapter-5.2.0.tgz#1562261b1ec67064ca3e060a7201a2ebdf1cf1e4"
+  integrity sha512-YHc12MCVbioT9Az64cpzLNe9a4HlA5rMD913JPKq/anKffCGU1ZT8Y3XSQp7PRJTLErq3D0gxksytG/7hsXxDA==
+  dependencies:
+    "@algolia/autocomplete-core" "1.19.2"
+    "@docsearch/core" "5.2.0"
+    "@docsearch/modal" "5.2.0"
+    "@docsearch/react" "5.2.0"
+    "@docsearch/sidepanel" "5.2.0"
+    "@docusaurus/core" "^3.10.2"
+    "@docusaurus/plugin-content-docs" "^3.10.2"
+    "@docusaurus/theme-common" "^3.10.2"
+    "@docusaurus/theme-translations" "^3.10.2"
+    algoliasearch "^5.37.0"
+    algoliasearch-helper "^3.26.0"
+    clsx "^2.0.0"
+    eta "^2.2.0"
+    fs-extra "^11.1.1"
+    joi "^17.9.2"
+    search-insights "^2.17.3"
+    tslib "^2.6.0"
+
+"@docsearch/modal@5.2.0":
+  version "5.2.0"
+  resolved "https://registry.yarnpkg.com/@docsearch/modal/-/modal-5.2.0.tgz#9e1c08a9cfb74a68554bf1ff997b33dba7afe810"
+  integrity sha512-X6aiI2vjQPTvdqh7JVtuAnLWKcz4IWm7NoATUha/G+6JIuYpP72HPMyrsFKI6PT6Gms4cc9+nKtx60MEFKhGjw==
+  dependencies:
+    "@docsearch/core" "5.2.0"
+    "@docsearch/react" "5.2.0"
+
+"@docsearch/react@5.2.0":
+  version "5.2.0"
+  resolved "https://registry.yarnpkg.com/@docsearch/react/-/react-5.2.0.tgz#7fa6b40383f40c1db60c7a53fa7236de68ee534d"
+  integrity sha512-ZJrYePS2+UK7M3X5xWmKsm8VJ0GuslnAk8jcIcjPfd20GoCEjce9e+3X/8UH0lAtWokesAm2ERUJzlwr/9YCpg==
+  dependencies:
+    "@ai-sdk/react" "^3.0.259"
+    "@algolia/autocomplete-core" "1.19.2"
+    "@base-ui/react" "^1.5.0"
+    "@docsearch/core" "5.2.0"
+    "@docsearch/css" "5.2.0"
+    ai "^6.0.256"
+    algoliasearch "^5.28.0"
+    marked "^16.3.0"
+    zod "^4.1.8"
 
 "@docsearch/react@^3.9.0 || ^4.3.2":
   version "4.6.2"
@@ -1519,6 +1763,15 @@
     "@algolia/autocomplete-core" "1.19.2"
     "@docsearch/core" "4.6.2"
     "@docsearch/css" "4.6.2"
+
+"@docsearch/sidepanel@5.2.0":
+  version "5.2.0"
+  resolved "https://registry.yarnpkg.com/@docsearch/sidepanel/-/sidepanel-5.2.0.tgz#6399fca889a2855a082b361ef75769eecd969052"
+  integrity sha512-BhzwU0f/AgOKCO7H3P4Yi1ttxrjM+3aXP1rj/TH3SrP3REulWU8PXEvyeLAlbC117YBCyU5+UMaX6xRJQ5Kvcg==
+  dependencies:
+    "@docsearch/core" "5.2.0"
+    "@docsearch/css" "5.2.0"
+    "@docsearch/react" "5.2.0"
 
 "@docusaurus/babel@3.10.2":
   version "3.10.2"
@@ -1893,7 +2146,7 @@
     tslib "^2.6.0"
     utility-types "^3.10.0"
 
-"@docusaurus/theme-common@3.10.2":
+"@docusaurus/theme-common@3.10.2", "@docusaurus/theme-common@^3.10.2":
   version "3.10.2"
   resolved "https://registry.yarnpkg.com/@docusaurus/theme-common/-/theme-common-3.10.2.tgz#5cf2a8b76554b8b38c6afe8448470c411f683e5b"
   integrity sha512-R9b/vMpK1yye6hNZTA6x/ivRv+at6GhxnXcxkpzCGzO1R1RwiquqiFg2wMFh6aqlJTpWRFKpFD2TzCDQcyOU0A==
@@ -1924,7 +2177,7 @@
     mermaid ">=11.6.0"
     tslib "^2.6.0"
 
-"@docusaurus/theme-search-algolia@3.10.2", "@docusaurus/theme-search-algolia@^3.10.1":
+"@docusaurus/theme-search-algolia@3.10.2":
   version "3.10.2"
   resolved "https://registry.yarnpkg.com/@docusaurus/theme-search-algolia/-/theme-search-algolia-3.10.2.tgz#e7756d4088a7df4d11fd734bfe0e8fa28ceac1dd"
   integrity sha512-1msxllyhi/5m77JukXtp5UFnUAriwZIC1oJ7MTnpQpCwLTbclJi5BK5n28CTZuSXpQN2ewbbnqRgAhMM6c6ihg==
@@ -1947,7 +2200,7 @@
     tslib "^2.6.0"
     utility-types "^3.10.0"
 
-"@docusaurus/theme-translations@3.10.2":
+"@docusaurus/theme-translations@3.10.2", "@docusaurus/theme-translations@^3.10.2":
   version "3.10.2"
   resolved "https://registry.yarnpkg.com/@docusaurus/theme-translations/-/theme-translations-3.10.2.tgz#cd649083babd12df324e7129008aaccacd4cfb13"
   integrity sha512-iv20wrxnyXkY89LM3TzRlzGlt5fIGO5UnaR6UL1ZVfB9RRFjxQFQ6awDrwAc6Km8Y5gD8pInuwYPF+6/TiCxXA==
@@ -2041,6 +2294,33 @@
   integrity sha512-uTII7OYF+/Mes/MrcIOYp5yOtSMLBWSIoLPpcgwipoiKbli6k322tcoFsxoIIxPDqW01SQGAgko4EzZi2BNv2w==
   dependencies:
     tslib "^2.4.0"
+
+"@floating-ui/core@^1.8.0":
+  version "1.8.0"
+  resolved "https://registry.yarnpkg.com/@floating-ui/core/-/core-1.8.0.tgz#d01c0bbea02e4a57f6fd7d5de6fc2c5c7dca40e1"
+  integrity sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==
+  dependencies:
+    "@floating-ui/utils" "^0.2.12"
+
+"@floating-ui/dom@^1.8.0":
+  version "1.8.0"
+  resolved "https://registry.yarnpkg.com/@floating-ui/dom/-/dom-1.8.0.tgz#8a20e6facbe2456afdbeb6c8b968a72df689cf63"
+  integrity sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==
+  dependencies:
+    "@floating-ui/core" "^1.8.0"
+    "@floating-ui/utils" "^0.2.12"
+
+"@floating-ui/react-dom@^2.1.9":
+  version "2.1.9"
+  resolved "https://registry.yarnpkg.com/@floating-ui/react-dom/-/react-dom-2.1.9.tgz#f42a5f469ea56d6f2e2751efa1cf936243a87355"
+  integrity sha512-JDjEFGCpImxDCA7JJKviA0M9+RtmJdj0m/NVU5IMgBK+AmZouAQQ7/+2GLH0GXXY0YMw9oXPB8hKdbPYg5QLYg==
+  dependencies:
+    "@floating-ui/dom" "^1.8.0"
+
+"@floating-ui/utils@^0.2.12":
+  version "0.2.12"
+  resolved "https://registry.yarnpkg.com/@floating-ui/utils/-/utils-0.2.12.tgz#afefe785949f16ac4cdd1e695935a321572dd56a"
+  integrity sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==
 
 "@hapi/hoek@^9.0.0", "@hapi/hoek@^9.3.0":
   version "9.3.0"
@@ -2330,6 +2610,11 @@
     "@nodelib/fs.scandir" "2.1.5"
     fastq "^1.6.0"
 
+"@opentelemetry/api@^1.9.0":
+  version "1.10.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/api/-/api-1.10.0.tgz#31d2e3d36ffc6cdd5ce165251e7fa13bbad0fd8a"
+  integrity sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==
+
 "@pnpm/config.env-replace@^1.1.0":
   version "1.1.0"
   resolved "https://registry.npmjs.org/@pnpm/config.env-replace/-/config.env-replace-1.1.0.tgz"
@@ -2505,7 +2790,7 @@
     micromark-util-character "^1.1.0"
     micromark-util-symbol "^1.0.1"
 
-"@standard-schema/spec@^1.0.0":
+"@standard-schema/spec@^1.0.0", "@standard-schema/spec@^1.1.0":
   version "1.1.0"
   resolved "https://registry.yarnpkg.com/@standard-schema/spec/-/spec-1.1.0.tgz#a79b55dbaf8604812f52d140b2c9ab41bc150bb8"
   integrity sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==
@@ -3426,6 +3711,11 @@
     d3-selection "^3.0.0"
     d3-transition "^3.0.1"
 
+"@vercel/oidc@3.2.0":
+  version "3.2.0"
+  resolved "https://registry.yarnpkg.com/@vercel/oidc/-/oidc-3.2.0.tgz#5782a4d4904443f015808705b5537cf9c3b68528"
+  integrity sha512-UycprH3T6n3jH0k44NHMa7pnFHGu/N05MjojYr+Mc6I7obkoLIJujSWwin1pCvdy/eOxrI/l3uDLQsmcrOb4ug==
+
 "@webassemblyjs/ast@1.14.1", "@webassemblyjs/ast@^1.14.1":
   version "1.14.1"
   resolved "https://registry.npmjs.org/@webassemblyjs/ast/-/ast-1.14.1.tgz"
@@ -3610,6 +3900,16 @@ aggregate-error@^3.0.0:
     clean-stack "^2.0.0"
     indent-string "^4.0.0"
 
+ai@6.0.343, ai@^6.0.256:
+  version "6.0.343"
+  resolved "https://registry.yarnpkg.com/ai/-/ai-6.0.343.tgz#14a2476d12fbddc950b4607104ac360da3b0c28f"
+  integrity sha512-JRRgXD2qAkEdSNzRpbLaCdiJgTGhris+CKPq8AmAJzM9iHXyFXI2UkxrhiV7ASeBa4c3UpkcvhZHH9gAyBhvWA==
+  dependencies:
+    "@ai-sdk/gateway" "3.0.248"
+    "@ai-sdk/provider" "3.0.19"
+    "@ai-sdk/provider-utils" "4.0.69"
+    "@opentelemetry/api" "^1.9.0"
+
 ajv-formats@^2.1.1:
   version "2.1.1"
   resolved "https://registry.npmjs.org/ajv-formats/-/ajv-formats-2.1.1.tgz"
@@ -3655,6 +3955,26 @@ algoliasearch-helper@^3.26.0:
   integrity sha512-Rv2x3GXleQ3ygwhkhJubhhYGsICmShLAiqtUuJTUkr9uOCOXyF2E71LVT4XDnVffbknv8XgScP4U0Oxtgm+hIw==
   dependencies:
     "@algolia/events" "^4.0.1"
+
+algoliasearch@^5.28.0:
+  version "5.65.1"
+  resolved "https://registry.yarnpkg.com/algoliasearch/-/algoliasearch-5.65.1.tgz#e28668cf5bfd16ee7ea3b3f95af947d41e4f6268"
+  integrity sha512-2D0deW89wLYQE6nLosj/l9wgbda1ekFJKhy/PRmbwhD7lr6DQwJHLZiBjZQ6zsh/nzR2J0l3q2Bch7zFpHCeDg==
+  dependencies:
+    "@algolia/abtesting" "1.31.1"
+    "@algolia/client-abtesting" "5.65.1"
+    "@algolia/client-analytics" "5.65.1"
+    "@algolia/client-common" "5.65.1"
+    "@algolia/client-insights" "5.65.1"
+    "@algolia/client-personalization" "5.65.1"
+    "@algolia/client-query-suggestions" "5.65.1"
+    "@algolia/client-search" "5.65.1"
+    "@algolia/ingestion" "1.65.1"
+    "@algolia/monitoring" "1.65.1"
+    "@algolia/recommend" "5.65.1"
+    "@algolia/requester-browser-xhr" "5.65.1"
+    "@algolia/requester-fetch" "5.65.1"
+    "@algolia/requester-node-http" "5.65.1"
 
 algoliasearch@^5.37.0:
   version "5.41.0"
@@ -5120,7 +5440,7 @@ depd@~1.1.2:
   resolved "https://registry.npmjs.org/depd/-/depd-1.1.2.tgz"
   integrity sha512-7emPTl6Dpo6JRXOXjLRxck+FlLRX5847cLKEn00PLAgc3g2hTZZgr+e4c2v6QpSmLeFP3n5yUo7ft6avBK/5jQ==
 
-dequal@^2.0.0:
+dequal@^2.0.0, dequal@^2.0.3:
   version "2.0.3"
   resolved "https://registry.npmjs.org/dequal/-/dequal-2.0.3.tgz"
   integrity sha512-0je+qPKHEMohvfRTCEo3CrPG6cAzAYgmzKyxRiYSSDkS6eGJdyVJm7WaYA5ECaAD9wLB2T4EEeymA5aFVcYXCA==
@@ -5620,6 +5940,11 @@ events@^3.2.0:
   version "3.3.0"
   resolved "https://registry.npmjs.org/events/-/events-3.3.0.tgz"
   integrity sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q==
+
+eventsource-parser@^3.1.1:
+  version "3.1.1"
+  resolved "https://registry.yarnpkg.com/eventsource-parser/-/eventsource-parser-3.1.1.tgz#b96cbb7dace4f3774f58a9e3b1ae9a4a524872e2"
+  integrity sha512-EKN1vKAMcZ8MlYMpaNuxN6R9yakzH6uajHcHVTqWJzvu5pWw9DyhbP35HH8MVBQ+dZjAfDxk+A8NiR9KWaXiyQ==
 
 execa@^5.1.1:
   version "5.1.1"
@@ -6902,6 +7227,11 @@ json-schema-traverse@^1.0.0:
   version "1.0.0"
   resolved "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz"
   integrity sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==
+
+json-schema@^0.4.0:
+  version "0.4.0"
+  resolved "https://registry.yarnpkg.com/json-schema/-/json-schema-0.4.0.tgz#f7de4cf6efab838ebaeb3236474cbba5a1930ab5"
+  integrity sha512-es94M3nTIfsEPisRafak+HDLfHXnKBhV3vU5eqPcS3flIWqcxJWgXHXiey3YrpaNsanY5ei1VoYEbOzijuq9BA==
 
 json5@^2.1.2, json5@^2.2.3:
   version "2.2.3"
@@ -10058,6 +10388,11 @@ reselect@5.2.0, reselect@^5.1.0:
   resolved "https://registry.yarnpkg.com/reselect/-/reselect-5.2.0.tgz#f380ef7664332d26ea06c1cba04bdbbdcaa955f1"
   integrity sha512-AgZ3UOZm3YndfrJ4OYjgrT7bmCm/1iqkjvEfH/oYjzh6PD2qw4QuT3jjnXIrpdt4MTpMXclMT3lXbmRY+XRakw==
 
+reselect@^5.3.0:
+  version "5.3.0"
+  resolved "https://registry.yarnpkg.com/reselect/-/reselect-5.3.0.tgz#0a3e3ed4436bdf2ab7c5e0f392dab2c062595d61"
+  integrity sha512-XGoLeRAVzUTcJ1qkxPQhDJyIZ5d6zzZD9nT7AEZOaaU9UbWclhycElmhO+VD5bFeLuzhPBaOV2oXC8uG35ZSpg==
+
 resolve-alpn@^1.2.0:
   version "1.2.1"
   resolved "https://registry.npmjs.org/resolve-alpn/-/resolve-alpn-1.2.1.tgz"
@@ -10196,6 +10531,11 @@ schema-utils@^4.0.0, schema-utils@^4.0.1, schema-utils@^4.2.0, schema-utils@^4.3
     ajv "^8.9.0"
     ajv-formats "^2.1.1"
     ajv-keywords "^5.1.0"
+
+search-insights@^2.17.3:
+  version "2.17.3"
+  resolved "https://registry.yarnpkg.com/search-insights/-/search-insights-2.17.3.tgz#8faea5d20507bf348caba0724e5386862847b661"
+  integrity sha512-RQPdCYTa8A68uM2jwxoY842xDhvx3E5LFL1LxvxCNMev4o5mLuokczhzjAgGwUZBAmOKZknArSxLKmXtIi2AxQ==
 
 section-matter@^1.0.0:
   version "1.0.0"
@@ -10719,6 +11059,14 @@ swc-loader@^0.2.6:
   dependencies:
     "@swc/counter" "^0.1.3"
 
+swr@^2.2.5:
+  version "2.5.1"
+  resolved "https://registry.yarnpkg.com/swr/-/swr-2.5.1.tgz#3d1801fafe06d13b149bc52c62323dcd43ca570c"
+  integrity sha512-BRw55e8r0B7SpDN20CAzoQAHl7y1yP7/Zt7oqUjMv0vSt2u2Xnkm88Ws+VypbV9BXHQVuSuyVq7zMjO16wSExw==
+  dependencies:
+    dequal "^2.0.3"
+    use-sync-external-store "^1.6.0"
+
 tapable@^2.0.0, tapable@^2.2.0, tapable@^2.2.1, tapable@^2.3.0:
   version "2.3.0"
   resolved "https://registry.npmjs.org/tapable/-/tapable-2.3.0.tgz"
@@ -10776,6 +11124,11 @@ thingies@^2.5.0:
   version "2.5.0"
   resolved "https://registry.npmjs.org/thingies/-/thingies-2.5.0.tgz"
   integrity sha512-s+2Bwztg6PhWUD7XMfeYm5qliDdSiZm7M7n8KjTkIsm3l/2lgVRc2/Gx/v+ZX8lT4FMA+i8aQvhcWylldc+ZNw==
+
+throttleit@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/throttleit/-/throttleit-2.1.0.tgz#a7e4aa0bf4845a5bd10daa39ea0c783f631a07b4"
+  integrity sha512-nt6AMGKW1p/70DF/hGBdJB57B8Tspmbp5gfJ8ilhLnt7kkr2ye7hzD6NVG8GGErk2HWF34igrL2CXmNIkzKqKw==
 
 through@^2.3.8:
   version "2.3.8"
@@ -10896,6 +11249,11 @@ undici-types@~7.16.0:
   version "7.16.0"
   resolved "https://registry.npmjs.org/undici-types/-/undici-types-7.16.0.tgz"
   integrity sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==
+
+undici@^6.28.0:
+  version "6.29.2"
+  resolved "https://registry.yarnpkg.com/undici/-/undici-6.29.2.tgz#231467f3c8053147ed486b9724b28f142528fad2"
+  integrity sha512-C+UmjyhIX6k9Mtr3VtxoPU6FmxV44MSEX/y/TSJG67OkAAYdrCUyBf9V9WGGejinKm/x3vj9CYCTmF5NV0cq2w==
 
 unicode-canonical-property-names-ecmascript@^2.0.0:
   version "2.0.1"
@@ -11122,6 +11480,11 @@ use-sync-external-store@^1.2.2, use-sync-external-store@^1.4.0:
   version "1.6.0"
   resolved "https://registry.yarnpkg.com/use-sync-external-store/-/use-sync-external-store-1.6.0.tgz#b174bfa65cb2b526732d9f2ac0a408027876f32d"
   integrity sha512-Pp6GSwGP/NrPIrxVFAIkOQeyw8lFenOHijQWkUTrDvrF4ALqylP2C/KCkeS9dpUM3KvYRQhna5vt7IL95+ZQ9w==
+
+use-sync-external-store@^1.6.0, use-sync-external-store@^1.7.0:
+  version "1.7.0"
+  resolved "https://registry.yarnpkg.com/use-sync-external-store/-/use-sync-external-store-1.7.0.tgz#6dcb66ef569e02f186af6b3d575f414ce746e18f"
+  integrity sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A==
 
 util-deprecate@^1.0.1, util-deprecate@^1.0.2, util-deprecate@~1.0.1:
   version "1.0.2"
@@ -11526,6 +11889,11 @@ zod@3.23.8:
   version "3.23.8"
   resolved "https://registry.npmjs.org/zod/-/zod-3.23.8.tgz"
   integrity sha512-XBx9AXhXktjUqnepgTiE5flcKIYWi/rme0Eaj+5Y0lftuGBq+jyRu/md4WnuxqgP1ubdpNCsYEYPxrzVHD8d6g==
+
+zod@^4.1.8:
+  version "4.6.7"
+  resolved "https://registry.yarnpkg.com/zod/-/zod-4.6.7.tgz#e806cf64a7f4e37635ce9f2f52c04c3766f75e5b"
+  integrity sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==
 
 zwitch@^2.0.0:
   version "2.0.4"

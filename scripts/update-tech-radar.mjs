@@ -82,7 +82,7 @@ const skills = [
   // ── AI/ML ──
   { name: 'Mermaid', axis: 'AI/ML', current: depMajor('mermaid') >= 11 ? 9 : depMajor('mermaid') >= 10 ? 7 : 5 },
   { name: 'KaTeX', axis: 'AI/ML', current: hasDep('rehype-katex') ? 6 : 1 },
-  { name: 'Algolia', axis: 'AI/ML', current: hasDep('@docusaurus/theme-search-algolia') ? 8 : 1 },
+  { name: 'Algolia', axis: 'AI/ML', current: hasDep('@docsearch/docusaurus-adapter') ? 8 : 1 },
   { name: 'Prism', axis: 'AI/ML', current: hasDep('prism-react-renderer') ? 7 : 2 },
 
   // ── Data ──
