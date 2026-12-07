@@ -1,7 +1,7 @@
 ---
-title: "grill-with-ui"
+title: "grill-with-ui: Grilling Design Interview in the Browser"
 sidebar_label: "grill-with-ui"
-description: "grill-with-ui is an agent-agnostic skill that runs a grilling design interview on a local browser page: lettered options, a recommendation per question, discussion threads, a Send to Agent button and a design doc at the end."
+description: "A skill that moves a grilling design interview out of the terminal onto a local browser page, with lettered options, per-question threads and a design doc."
 tags: [agents, skills, productivity, ai]
 ---
 
@@ -12,20 +12,20 @@ import Step from '@site/src/components/Steps/Step';
 
 # grill-with-ui: Grilling Design Interview in the Browser
 
-grill-with-ui is a skill for coding agents that moves a grilling design interview out of the terminal and onto a local browser page. The agent asks its questions as cards, each with lettered options and a highlighted recommendation. You answer in any order, defer or reopen questions, discuss any single one in its own thread without losing the rest of the session, and press **Send to Agent** to ship everything you staged as one turn. When the interview ends, the agent writes an exhaustive design doc for the topic.
+grill-with-ui is a skill for coding agents that moves a grilling design interview out of the terminal and onto a local browser page. The agent asks its questions as cards, each with lettered options and a highlighted recommendation. When the interview ends, the agent writes an exhaustive design doc for the topic.
 
-It is a fork of Matt Pocock's [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me), the terminal grilling skill covered in [Matt Pocock's Skills](../Workflows/matpocock.md). The interview method is unchanged: walk the design tree one frontier at a time until every branch is settled. The fork changes where the decisions get made, how much a round tells you about your own attention, and what you keep afterwards:
+A turn is a loop. You answer in any order, defer or reopen questions, and discuss any single one in its own thread without losing the rest of the session. Then you press **Send to Agent** (the label reads **Send 3 to Agent** once three answers are staged) to ship everything you staged as one turn.
 
-- **Browser page instead of chat.** Cards hold the questions, state survives a reload, and one Send ships every staged answer as a single turn.
-- **Importance levels.** Skim, Check, Decide carefully or Your call, rated per question with a reason.
-- **Per-question threads.** A follow-up stays with its question instead of hijacking the rest of the session.
-- **Explore deeper and Visualize.** A pros and cons table for one question, and a prototype or diagram of the design so far.
+It is a fork of Matt Pocock's [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me), the terminal grilling skill covered in [Matt Pocock's Skills](../Workflows/matpocock.md). The interview method is unchanged: walk the design tree one undecided question at a time until every branch is settled. The fork changes where the decisions get made and what you keep afterwards:
+
+- **Browser page instead of chat.** State survives a reload, and one Send ships every staged answer as a single turn.
+- **Importance levels.** Every question is rated for how carefully it deserves to be read: Skim, Check, Decide carefully or Your call.
 - **A design doc, not a chat summary.** Terms, locked decisions, rejected options and open threads.
 - **Agent-agnostic packaging.** One `SKILL.md`, one Node script and one page.
 
 ## Why Move the Interview Out of the Terminal
 
-A grilling session is a long conversation with many short turns, and a terminal is a bad place to keep one:
+A grill (one interview session) is a long conversation with many short turns, and a terminal is a bad place to keep one:
 
 - **Scrollback is not a decision log.** Answers pile up in one wall of text, so recovering "what did we settle in question 4" means scrolling up and reading.
 - **One answer per turn is wasteful.** Answers to five questions cost five user turns and five agent replies, each re-reading the transcript.
@@ -55,7 +55,7 @@ flowchart TB
         Skill["SKILL.md<br/>interview method"]
     end
 
-    Page -->|"Send N to Agent"| Events
+    Page -->|"Send to Agent"| Events
     State -->|"polls"| Page
     Events -->|"Monitor event or wait"| Skill
     Skill -->|"node server.mjs patch<br/>merges, validates, swaps"| State
@@ -71,27 +71,29 @@ A turn of the loop looks like this: you answer or discuss some questions, press 
 ## What the Page Gives You
 
 <CardGroup cols={2}>
-  <Card title="Options With a Recommendation" icon="mdi:format-list-checks" href="https://github.com/jasonku09/grill-with-ui#use">
+  <Card title="Options With a Recommendation" icon="mdi:format-list-checks">
     Every question carries two to four lettered options and one highlighted recommendation with a paragraph explaining the trade-off and the weakest axis of the pick.
   </Card>
-  <Card title="Importance Levels" icon="mdi:signal" href="https://github.com/jasonku09/grill-with-ui#use">
+  <Card title="Importance Levels" icon="mdi:signal">
     Skim, Check, Decide carefully, or Your call, each with a one-line reason. Decide carefully and Your call sort to the top of the round.
   </Card>
-  <Card title="Trade-off Chips" icon="mdi:traffic-light" href="https://github.com/jasonku09/grill-with-ui#use">
+  <Card title="Trade-off Chips" icon="mdi:traffic-light">
     Each option is rated good, mixed or poor on user experience, technical correctness, risk and cost, so the table reads at a glance.
   </Card>
-  <Card title="Per-Question Threads" icon="mdi:comment-multiple" href="https://github.com/jasonku09/grill-with-ui#use">
+  <Card title="Per-Question Threads" icon="mdi:comment-multiple">
     Ask a follow-up on one card without hijacking the rest. The thread reply comes back with the next Send, not as a separate conversation.
   </Card>
-  <Card title="Explore Deeper" icon="mdi:table" href="https://github.com/jasonku09/grill-with-ui#use">
+  <Card title="Explore Deeper" icon="mdi:table">
     One click sends the request immediately and returns a pros and cons table for that question's options, including honest cons for the recommendation.
   </Card>
-  <Card title="Visualize" icon="mdi:palette" href="https://github.com/jasonku09/grill-with-ui#use">
+  <Card title="Visualize" icon="mdi:palette">
     Draws the design so far: an interactive HTML prototype for a UI topic, an architecture or flow diagram otherwise, redrawable on feedback.
   </Card>
 </CardGroup>
 
-The interview is also stateful in ways a chat is not. Answers and typed drafts survive a page reload, **Defer** and **Reopen** move a question out of the way without losing it, and a question marked "Pick one or more" accepts any number of options. **Send N to Agent** (Cmd+Enter) ships staged answers together with any text left in discussion boxes, including questions you navigated away from. A free-text answer must be staged first, and the page warns you in the footer when it is still sitting in its box.
+The interview is also stateful in ways a chat is not. Answers and typed drafts survive a page reload, **Defer** and **Reopen** move a question out of the way without losing it, and a question marked "Pick one or more" accepts any number of options.
+
+**Send to Agent** (⌘↩ on macOS) ships staged answers together with any text left in discussion boxes, including questions you navigated away from. A free-text answer must be staged first, and the page warns you in the footer while it is still sitting in its box.
 
 :::tip
 The importance level is the cheapest part of the design. Read the level and the reason first, and spend your attention on the Decide carefully questions. A Your call question is pure taste, so the page shows the agent's lean and no ratings.
@@ -103,11 +105,11 @@ The importance level is the cheapest part of the design. Read the level and the 
 
 The artifact is derived from the questions, never the other way round. A note in the visual's feedback thread redraws it and the redraw gets a version number and a one-line change note. A note that contradicts an answered question reopens that question instead of silently changing your answer. When later decisions change what the visual shows, it is marked **Out of date** and you click **Regenerate** yourself; ordinary turns never redraw it behind your back.
 
-By default a subagent draws the file, which keeps hundreds of lines of markup out of the interview context. The **Use subagent** checkbox is remembered per grill. Untick it when the interview is over: the agent then draws inline, which is faster and puts the markup in its context.
+By default a subagent draws the file, which keeps hundreds of lines of markup out of the interview context. The **Use subagent** checkbox is remembered per grill. Untick it once the grilling is done: inline drawing is faster, and with the interview over there is no context left to protect. The checkbox disappears when the grill is finished.
 
 ## Install
 
-The repository is a plain Agent Skills folder: `SKILL.md` plus one Node script and one page. Node 20 or newer is the only requirement, and there is nothing to build.
+The repository is a plain Agent Skills folder: `SKILL.md` plus one Node script and one page. Node 20 or newer and a shell tool are the only requirements, and there is nothing to build. A subagent tool is optional and only makes Visualize cleaner.
 
 <Steps>
   <Step title="Clone the repository">
@@ -117,7 +119,7 @@ The repository is a plain Agent Skills folder: `SKILL.md` plus one Node script a
   </Step>
   <Step title="Link it into your agent's skills folder">
     ```bash
-    ln -s ~/Projects/grill-with-ui ~/.claude/skills/grill-with-ui   # Claude Code, Cursor
+    ln -s ~/Projects/grill-with-ui ~/.claude/skills/grill-with-ui   # Claude Code (Cursor also reads this one)
     ln -s ~/Projects/grill-with-ui ~/.agents/skills/grill-with-ui   # Codex, Gemini CLI, Cursor, Copilot
     ```
     Copying the folder works too, at the cost of `git pull` as an update path.
@@ -141,7 +143,7 @@ Where each agent looks, and how to start a grill:
 Project-level folders (`.claude/skills/`, `.agents/skills/`, `.github/skills/`) work the same way when you want a grill available to a whole repository.
 
 :::warning
-The agent needs a shell tool and Node 20 or newer. With no persistent Monitor tool it falls back to **wait mode**, which keeps the agent turn alive in a foreground `wait` loop. A harness that kills background processes, or a sandbox with no browser on the same machine, will break the loop until you work around it.
+With no persistent Monitor tool, the skill falls back to **wait mode**, which keeps the agent turn alive in a foreground `wait` loop. A harness that kills background processes, or a sandbox with no browser on the same machine, will break the loop until you work around it.
 :::
 
 ## Use
@@ -157,7 +159,7 @@ The agent needs a shell tool and Node 20 or newer. With no persistent Monitor to
     Click an option (the recommendation is outlined), stage free text, or open a thread when the question needs a conversation. Use Defer on anything you cannot answer yet.
   </Step>
   <Step title="Send">
-    Press **Send N to Agent** or Cmd+Enter. Your staged answers, discussion notes and visual feedback all go as one turn, and the next round of questions arrives with the reply.
+    Press **Send to Agent**, or use its shortcut. Your staged answers, discussion notes and visual feedback all go as one turn, and the next round of questions arrives with the reply.
   </Step>
   <Step title="Explore or visualize when a decision needs it">
     Use **Explore deeper** for a pros and cons table, and **Visualize** when the decision is about how the thing looks or flows.
@@ -191,9 +193,9 @@ Importance levels stay out of the doc on purpose. They are about where your atte
 
 ## Under the Hood
 
-The whole thing is one Node script and one HTML file, with no dependencies and no build step, and it is deliberately small:
+The whole thing is one Node script and one HTML file, with no dependencies and no build step:
 
-- `state.json` belongs to the agent and is changed **only** through `node server.mjs patch`, a small JSON patch that the script merges, validates and writes atomically. A whole-file rewrite would pull the entire state, about 60 KB or some 15,000 tokens after twenty sends, back into the agent's context on every turn.
+- `state.json` belongs to the agent and is changed **only** through `node server.mjs patch`, a small JSON patch that the script merges, validates and writes atomically. A whole-file rewrite would pull the entire state, roughly 60 KB and 15,000 tokens after twenty sends, back into the agent's context on every turn.
 - `events.jsonl` belongs to the page, one line per Send. The server that serves the page is the same process whose output the agent listens to.
 - `visual.html` is the prototype or diagram, served at `/visual` and drawn by a subagent by default.
 - Sessions live outside your repo in `~/.grill-with-ui/sessions/<project-key>/<timestamp>/`, keyed by the git common root, so every worktree of a repo sees the same sessions and there is nothing to gitignore.
@@ -203,12 +205,14 @@ The server exposes a handful of commands, and the skill drives them for you:
 | Command | Does |
 | :--- | :--- |
 | `new --topic T [--doc P]` | Create a session, print its folder |
-| `serve --session DIR [--open] [--detach]` | Serve the page, print one line per Send |
+| `serve --session DIR [--open] [--detach] [--lan]` | Serve the page, print one line per Send |
 | `sessions [--all]` | List this project's sessions |
 | `pending --session DIR` | Print sends past the last handled one |
 | `wait --session DIR [--after N]` | Block until the next send, exit 3 on timeout |
-| `url --session DIR [--all]` | Print the running server's URL |
+| `url --session DIR [--all]` | Print the running server's URL; `--all` adds the LAN address |
 | `patch --session DIR [--file P]` | Apply a JSON patch to `state.json` |
+
+`serve` also accepts `--port N`, `--host ADDR` in place of `--lan`, and `--open-command P`; `wait` and `url` accept `--timeout S`.
 
 Listening depends on the harness, not the model. With a persistent Monitor tool, the agent publishes an update and ends its turn; the next Send wakes it. Without one, it starts the server detached and keeps a foreground `wait` loop in the same turn, which is why the skill warns that a page server alone cannot wake an ended turn.
 
