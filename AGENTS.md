@@ -234,7 +234,7 @@ The dark/light mode toggle uses the **View Transitions API** for a circular-mask
   - After adding/updating, run `task ai-dashboard:enrich` to regenerate `tools-enriched.json`.
 - **Docs Tags**: Every article under `docs/` carries 1 to 4 `tags:` frontmatter values, all drawn from `scripts/tags-vocabulary.json` (`topics` plus curated `tools`). Tags are lowercase, kebab-case, no spaces, no plurals, no version numbers. Adding a tag to the vocabulary is a deliberate PR. `task check-tags` (also run by `task check`) fails on a missing tag, more than 4 tags, or an unknown tag.
 - **Temp files**: All scripts must use `tmp/` at the repo root (not `/tmp`). Create with `mkdir -p "$REPO_ROOT/tmp"`. This directory is gitignored.
-- **Algolia Search**: See [ALGOLIA.md](file:///Users/sdelrio/github/sdelrio/golden-forest/ALGOLIA.md) for indexing configuration, record count analysis, and reduction strategies. Config: `.algolia.docsearch.json`.
+- **Algolia Search**: See [ALGOLIA.md](file:///Users/sdelrio/github/sdelrio/golden-forest/ALGOLIA.md) for the indexer, record shape, and record count analysis. Indexer: `scripts/algolia-index.mjs`.
 - **Git**: Use **Conventional Commits** (`feat(scope): desc`, `fix: desc`, `docs: desc`).
 - **PR Descriptions**: Do not wrap filenames or code in backticks inside bold markers — GitHub strips backticks inside `**`, leaving empty `****`. Use bold plain text filenames instead (e.g., `**.cursorrules**`, not `**`.cursorrules`**`).
 

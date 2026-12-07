@@ -3,7 +3,6 @@
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fwww.lorien.cloud&logo=docusaurus)](https://www.lorien.cloud)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Build Status](https://github.com/sdelrio/golden-forest/actions/workflows/master.yml/badge.svg)](https://github.com/sdelrio/golden-forest/actions)
-[![Algolia Indexing](https://github.com/sdelrio/golden-forest/actions/workflows/indexing.yml/badge.svg)](https://github.com/sdelrio/golden-forest/actions/workflows/indexing.yml)
 
 Welcome to **The Golden Forest**, a modern Digital Garden and Knowledge Base built with [Docusaurus 3](https://docusaurus.io/). This project serves as a centralized hub for technical documentation, AI development patterns, and digital assets, featuring deep integration with Fantasy Grounds character data.
 
@@ -138,7 +137,7 @@ This starts the development server at `http://localhost:3000`.
 
 | Task | Description |
 | :--- | :--- |
-| `task index:algolia` | Generate Algolia index using docsearch-scraper |
+| `task index:algolia` | Generate and push the Algolia index from `build/` |
 | `task index:typesense` | Generate Typesense index using docsearch-scraper |
 
 > [!TIP]
