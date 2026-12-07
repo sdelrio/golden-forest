@@ -87,17 +87,13 @@ tasks:
   ## --- Search Indexing ---
 
   index:algolia:
-    desc: Generate Algolia index using docsearch-scraper
+    desc: Generate and push the Algolia index from build/
     preconditions:
       - test -f $HOME/.algoliaenv
-    vars:
-      CONFIG:
-        sh: cat .algolia.docsearch.json | jq -r tostring
     cmds:
       - |
-        docker run --rm -it --env-file=$HOME/.algoliaenv \
-          -e "CONFIG={{.CONFIG}}" \
-          algolia/docsearch-scraper:latest -v
+        set -a; . $HOME/.algoliaenv; set +a
+        node scripts/algolia-index.mjs
 
   index:typesense:
     desc: Generate Typesense index using docsearch-scraper
@@ -226,3 +222,8 @@ tasks:
     desc: Test changed pages load without errors via lightpanda CDP
     cmds:
       - ./scripts/test-pages.sh {{.CLI_ARGS}}
+
+  test:algolia-index:
+    desc: Test the Algolia indexer record extraction
+    cmds:
+      - node --test scripts/algolia-index.test.mjs

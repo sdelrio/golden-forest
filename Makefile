@@ -63,12 +63,10 @@ check:  ## Docusaurus MDX checker (usefull on MDX version migrations)
 build: ## Build page
 	@DOCUSAURUS_IGNORE_SSG_WARNINGS=true yarn build
 
-# Algolia doesn't mantain this scraper anymore
-algolia:  ## Generate algolia index
+algolia:  ## Generate and push the algolia index from build/
 	@if [ -f $$HOME/.algoliaenv ]; then \
-		docker run --rm -it --env-file=$$HOME/.algoliaenv \
-		  -e "CONFIG=$$(cat $$(pwd)/.algolia.docsearch.json| jq -r tostring)" \
-		  algolia/docsearch-scraper:latest -v;\
+		set -a; . $$HOME/.algoliaenv; set +a; \
+		node scripts/algolia-index.mjs; \
 	else \
 		echo "[Error] Missing ~/.algoliaenv";\
 		echo "[Info] File format:";\

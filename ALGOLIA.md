@@ -1,165 +1,143 @@
-# Algolia Indexing - Comparison & Reference
+# Algolia Indexing
 
-## Config File
+The `loriencloud` index is built from the rendered site by
+`scripts/algolia-index.mjs` and pushed with `algoliasearch@5`. No crawler, no
+Docker, no third-party image.
 
-`/.algolia.docsearch.json`
+## Pipeline
+
+```text
+yarn build                -> build/docs/**/index.html
+node scripts/algolia-index.mjs --dry-run  -> tmp/algolia-records.json, no network
+node scripts/algolia-index.mjs            -> replaceAllObjects on loriencloud
+```
+
+- Scope: `build/docs/**/index.html` only. `build/docs/tags/**` and pages
+  without an `<article>` are skipped.
+- Credentials: `APPLICATION_ID` and `API_KEY` from the environment.
+- Push: `replaceAllObjects` with `batchSize: 1000`, so records that disappear
+  from the site disappear from the index.
+- Safety: `getSettings` runs before and after the push and the script fails if
+  `attributesForFaceting` or `customRanking` changed. Index settings, rules and
+  synonyms survive the replace.
+- `--dry-run` writes `tmp/algolia-records.json`, prints the count and three
+  samples, and makes no network call. Use it for review.
+
+## Record Shape
+
+One record per extracted element: the h1, every h2, every h3 and every
+non-empty paragraph. `objectID` is
+`sha1(url + '#' + anchor + ':' + type + ':' + position)`, where `position` is
+the record index inside the page. Every run starts from a full
+`replaceAllObjects`, so the ordinal only has to be stable for one build, and it
+keeps siblings apart: several paragraphs of one section, and the headings that
+a component renders without an `id` (card titles and the like, about 900 `h3`
+elements in the build), share the same anchor but never the same id.
 
 ```json
 {
-  "index_name": "loriencloud",
-  "sitemap_urls": ["https://www.lorien.cloud/sitemap.xml"],
-  "sitemap_alternate_links": true,
-  "start_urls": [{ "url": "https://www.lorien.cloud/docs" }],
-  "stop_urls": [
-    "/PR-.+/.*",
-    "/index.html$",
-    "/assets",
-    "/blog",
-    "/images",
-    "/markdown-page",
-    "/search",
-    "/tags/",
-    "/tutorial",
-    "/tools/mermaid-playground"
-  ],
-  "selectors": {
-    "default": {
-      "lvl0": {
-        "selector": "(//ul[contains(@class,'menu__list')]//a[contains(@class, 'menu__link menu__link--sublist menu__link--active')]/text() | //nav[contains(@class, 'navbar')]//a[contains(@class, 'navbar__link--active')]/text())[last()]",
-        "type": "xpath",
-        "global": true,
-        "default_value": "Documentation"
-      },
-      "lvl1": "header h1",
-      "lvl2": "article h2",
-      "lvl3": "article h3",
-      "text": "article p"
-    }
-  },
-  "strip_chars": " .,;:#",
-  "custom_settings": {
-    "separatorsToIndex": "_",
-    "attributesForFaceting": ["language", "version", "type", "docusaurus_tag"],
-    "attributesToRetrieve": ["hierarchy", "anchor", "url", "url_without_anchor", "type"]
-  },
-  "conversation_id": ["833762294"],
-  "nb_hits": 46250
+  "objectID": "5199a3ec8d6558255eda23e901c264fe8a632631",
+  "anchor": "basic-setup",
+  "content": null,
+  "hierarchy": { "lvl0": "Documents", "lvl1": "Corsair Overclock on Ryzen", "lvl2": "Basic Setup", "lvl3": null, "lvl4": null, "lvl5": null, "lvl6": null },
+  "hierarchy_radio": { "lvl0": null, "lvl1": null, "lvl2": "Basic Setup", "lvl3": null },
+  "hierarchy_camel": [{ "lvl0": "Documents", "lvl1": "Corsair Overclock on Ryzen", "lvl2": "Basic Setup", "lvl3": null, "lvl4": null, "lvl5": null, "lvl6": null }],
+  "hierarchy_radio_camel": { "lvl0": null, "lvl1": null, "lvl2": "Basic Setup", "lvl3": null },
+  "content_camel": null,
+  "type": "lvl2",
+  "tags": [],
+  "weight": { "page_rank": 0, "level": 80, "position": 1 },
+  "url": "https://www.lorien.cloud/docs/OS-and-Hardware/OS/GNU-Linux/Hardware/Overclock/oc-corsair/#basic-setup",
+  "url_without_anchor": "https://www.lorien.cloud/docs/OS-and-Hardware/OS/GNU-Linux/Hardware/Overclock/oc-corsair/",
+  "url_without_variables": "https://www.lorien.cloud/docs/OS-and-Hardware/OS/GNU-Linux/Hardware/Overclock/oc-corsair/#basic-setup",
+  "no_variables": true,
+  "language": "en",
+  "version": ["current"],
+  "docusaurus_tag": "docs-default-current"
 }
 ```
 
-### Field Reference
+| Field | Source |
+|-------|--------|
+| `lvl0` | Last active navbar link, `Documentation` when there is none |
+| `lvl1` | `header h1` |
+| `lvl2` / `lvl3` | `h2` / `h3` inside the page body |
+| `type` | `lvl1`, `lvl2`, `lvl3` or `content` |
+| `anchor` | Heading `id`, inherited by the paragraphs of that section and by headings that carry no `id`. `null` only before the first heading with an `id` |
+| `content` | Paragraph text, `null` for heading records |
+| `weight.level` | 90 / 80 / 70 for `lvl1` / `lvl2` / `lvl3`, 60 for `content` |
+| `weight.position` | Record index inside the page |
+| `url_without_anchor` | Page URL. `url_without_variables` keeps the anchor, it only drops query parameters |
+| `hierarchy_*_camel` | Camel duplicates of the snake_case fields, kept for the v5 UI |
 
-| Field | Purpose |
-|-------|---------|
-| `index_name` | Algolia index name (`loriencloud`) |
-| `sitemap_urls` | Sitemap to crawl for page discovery |
-| `start_urls` | Entry points for the crawler |
-| `stop_urls` | URL patterns to exclude from indexing |
-| `selectors.default.lvl0` | XPath for sidebar category (hierarchy level 0) |
-| `selectors.default.lvl1` | CSS selector for page title (h1) |
-| `selectors.default.lvl2` | CSS selector for section headings (h2) |
-| `selectors.default.lvl3` | CSS selector for sub-section headings (h3) |
-| `selectors.default.text` | CSS selector for content text (paragraphs) |
-| `strip_chars` | Characters stripped from indexed text |
-| `custom_settings.separatorsToIndex` | Word separators for tokenization |
-| `custom_settings.attributesForFaceting` | Fields available for faceted search |
-| `custom_settings.attributesToRetrieve` | Fields returned in search results |
-| `nb_hits` | Total records in index (update after reindex) |
+The camel duplicates are stored, not computed at query time, so the indexer
+writes them directly.
 
-## Change Applied (2026-07-08)
+## Selector Rationale
 
-### Selectors Modified
+Carried over from the old scraper config, they still explain the record count:
 
-```diff
-  "selectors": {
-    "default": {
-      "lvl0": { ... },
-      "lvl1": "header h1",
-      "lvl2": "article h2",
--     "lvl3": "article h3",
--     "lvl4": "article h4",
--     "lvl5": "article h5",
--     "lvl6": "article h6",
--     "text": "article li"
-+     "lvl3": "article h3",
-+     "text": "article p"
-    }
-  }
-```
+- `lvl0` is the category label from the active navigation item. Docusaurus only
+  wraps the h1 in `<header>`, so `lvl1` is `header h1`; using `header h2` would
+  match nothing.
+- `lvl2` and `lvl3` stop at h3. Every added heading level is another record per
+  heading, and h1 to h3 covers the search use cases.
+- Paragraphs are indexed, list items are not. `article li` produced one record
+  per bullet and inflated the index dramatically.
+- `lvl0` is the same on every docs page (`Documents`), which is what the old
+  last-active-link XPath resolved to.
 
-### What Changed
+## Record Count History
 
-1. Removed `lvl4`, `lvl5`, `lvl6` selectors (h4-h6 no longer generate individual records)
-2. Changed `text` from `article li` to `article p` (paragraphs instead of list items)
+| Metric | Records | Note |
+|--------|---------|------|
+| Original scraper config | 46,250 | `article li` as text selector |
+| After 2026-07-08 config change | 5,808 | `text` switched to `article p`, h4 to h6 dropped |
+| Live index, stored records | 8,507 | indexed by the last successful scrape |
+| Live index, query results | 3,269 | the index returns one hit per page, `distinct` is on |
+| Fresh local run | 8,577 | 1,787 `lvl2`, 1,914 `lvl3`, 4,491 `content`, 385 pages |
 
-### Why
+The 5,808 and 3,269 numbers only look small because those queries counted
+deduplicated hits. The index itself holds one record per element.
 
-- Each heading level (h1-h6) generates one Algolia record per matching element
-- `article li` generates one record per bullet point, inflating count dramatically
-- h1+h2+h3 hierarchy covers the vast majority of search use cases
-- Paragraphs are fewer and carry more meaningful content than individual list items
-
-## Record Count Comparison
-
-| Metric | Before | After | Change |
-|--------|--------|-------|--------|
-| **Total nb_hits** | 46,250 | 5,808 | **-87.4%** |
-
-### Page-Level Examples
-
-| Page | Before | After |
-|------|--------|-------|
-| `/docs/Apps-and-utilities/gws-cli-tool/` | 52 | 26 |
-| `/docs/OS-and-Hardware/Hardware/KVM/remote-screen/` | ~5 | 1 |
-
-### Highest-Record Pages (After)
-
-| Page | Records |
-|------|---------|
-| `/docs/Games/DnD/feats/` | 474 |
-| `/docs/Games/DnD/skills/` | 105 |
-| `/docs/Games/DnD/FantasyGrounds/fg-char-extract/development/contributing-guide/` | 69 |
-| `/docs/Games/DnD/FantasyGrounds/fg-char-extract/development/building-the-project/` | 48 |
-| `/docs/Develop-Code/AI-Development/Skills-and-Agents/html-anything/` | 77 |
-| `/docs/Develop-Code/AI-Development/Skills-and-Agents/cybersecurity-skills/` | 82 |
-
-## How the Scraper Creates Records
-
-The DocSearch scraper creates **one record per matched DOM element**:
-
-- `lvl0`: sidebar category (1/page)
-- `lvl1`: `header h1` (1/page, Docusaurus wraps only h1 in `<header>`)
-- `lvl2`: `article h2` (1 per h2 heading)
-- `lvl3`: `article h3` (1 per h3 heading)
-- `text`: `article p` (1 per paragraph)
-
-**Important**: In Docusaurus, `<header>` only wraps the h1. All h2+ headings live inside `<article>` but outside `<header>`. Using `header h2` as a selector would match zero elements.
-
-## Future Reduction Strategies
-
-If more reduction is needed:
-
-1. **Remove `lvl3`** — keeps only h1+h2 hierarchy (moderate reduction)
-2. **Add `stop_urls` patterns** — exclude entire sections (e.g., `/docs/Games/DnD/` has high-record pages like feats/skills)
-3. **Add `max_hierarchy_depth: 2`** in `custom_settings` — caps nesting depth
-4. **Switch `text` to empty** — removes all text records, keeps only heading hierarchy (aggressive)
-5. **Add `only_content` selectors** — restrict to specific content areas
-6. **Exclude tag pages** — add `/tags/` patterns (some tag pages still getting indexed despite stop_urls)
+If the count needs to come down again, reduce coverage in that order: drop
+`lvl3`, then exclude whole sections by path, then stop indexing paragraphs.
+Do not lower coverage blindly.
 
 ## Reindexing
 
-```bash
-# Local
-make algolia
+| Where | How |
+|-------|-----|
+| CI | Every push to `master`, right after the gh-pages deploy in `.github/workflows/master.yml`. Reuses the build folder, so there is no second build. |
+| Local | `make algolia` (or `task index:algolia`), which sources `~/.algoliaenv` and runs the script. Run `yarn build` first. |
 
-# CI (runs 1st and 15th of every month)
-# See .github/workflows/indexing.yml
-```
+The first CI run after a merge is the real test. Watch the workflow, then check
+the record count in the Algolia dashboard.
 
-**Note**: The Makefile uses `-it` flag which fails without TTY. Run Docker directly without `-it` if needed:
+## Free Plan Limits
 
-```bash
-docker run --rm --env-file=$HOME/.algoliaenv \
-  -e "CONFIG=$(cat .algolia.docsearch.json | jq -r tostring)" \
-  algolia/docsearch-scraper:latest -v
-```
+The index fits the Algolia free plan with room to spare:
+
+- 50,000 records (8,577 in use, about 17% of the quota)
+- 10,000 search requests per month
+- 5,000 Recommend requests per month
+- 10 KB per record
+- The Algolia Crawler is not part of the free plan, which is why the records are
+  built locally.
+
+## Dead Scraper History
+
+The previous pipeline ran `algolia/docsearch-scraper` from Docker Hub:
+
+- The Docker Hub repository and its tags return **404**. The image is gone, not
+  renamed.
+- The GitHub repository has had no push since **2024-04-24**, with the last
+  release at **v1.12.0 (2020)**. There is no npm package and no container
+  package under the `algolia` org.
+- The official replacement is the Algolia Crawler, which is paywalled on this
+  plan, and the site was rejected from the free DocSearch program.
+- The old `.algolia.docsearch.json` config was deleted with the scraper. Its
+  selector intent lives in `scripts/algolia-index.mjs`.
+
+The result was a frozen index, last built from an older version of the site.
+The first run of the new indexer replaces it with a full set of records.

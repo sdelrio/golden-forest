@@ -5,7 +5,6 @@ on:
     branches:
       - master
     paths-ignore:
-      - ".github/workflows/indexing.yml"
       - ".github/workflows/pr.yml"
       - ".github/dependabot.yml"
       - "README.md"
@@ -21,7 +20,7 @@ concurrency:
 jobs:
   gh-release:
     name: GitHub Pages Release
-    timeout-minutes: 5
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     env:
       NODE_VERSION: 23.x
@@ -120,4 +119,10 @@ jobs:
           folder: build # The folder the action should deploy.
           clean: true
           clean-exclude: ${{ steps.opened-prs.outputs.prs }}
+
+      - name: Index site in Algolia
+        env:
+          APPLICATION_ID: ${{ secrets.ALGOLIA_APPLICATION_ID }}
+          API_KEY: ${{ secrets.ALGOLIA_API_KEY }}
+        run: node scripts/algolia-index.mjs
 

@@ -10,7 +10,6 @@ on:
     branches:
       - master
     paths-ignore:
-      - ".github/workflows/indexing.yml"
       - ".github/workflows/master.yml"
       - ".github/dependabot.yml"
       - "README.md"
