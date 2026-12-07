@@ -625,6 +625,19 @@
     "docPath": "/docs/Develop-Code/AI-Development/Tools/graphify"
   },
   {
+    "id": "grill-with-ui",
+    "name": "grill-with-ui",
+    "description": "Agent-agnostic skill that runs a grilling design interview on a local browser page: lettered options with a recommendation, importance levels, trade-off chips, per-question threads, Send to Agent and an exhaustive design doc at the end.",
+    "category": "skills",
+    "site": "https://github.com/jasonku09/grill-with-ui",
+    "tags": [
+      "agents",
+      "skills",
+      "productivity"
+    ],
+    "docPath": "/docs/Develop-Code/AI-Development/Skills/grill-with-ui"
+  },
+  {
     "id": "harness-engineering",
     "name": "Harness Engineering: From 0 to 1",
     "description": "Beginner tutorial for building the instructions, state files, verification gates and session lifecycle that make a coding agent reliable inside a real repository.",
