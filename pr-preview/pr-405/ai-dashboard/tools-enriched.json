@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T11:23:40.498Z",
+  "generatedAt": "2026-12-07T11:33:11.607Z",
   "toolCount": 74,
   "tools": [
     {
@@ -100,13 +100,13 @@
         "cline"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/agentmemory",
-      "npmVersion": "0.9.35",
-      "npmLastPublished": "2026-12-06T22:48:22.008Z",
       "githubStars": 30804,
       "githubOpenIssues": 229,
       "githubArchived": false,
       "githubLastPush": "2026-12-07T10:03:50Z",
       "githubLanguage": "TypeScript",
+      "npmVersion": "0.9.35",
+      "npmLastPublished": "2026-12-06T22:48:22.008Z",
       "healthScore": 100
     },
     {
@@ -221,13 +221,13 @@
         "opencode"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/bla",
-      "npmVersion": "3.8.1",
-      "npmLastPublished": "2026-12-06T16:43:53.587Z",
       "githubStars": 8426,
       "githubOpenIssues": 1,
       "githubArchived": false,
       "githubLastPush": "2026-12-06T16:56:16Z",
       "githubLanguage": "TypeScript",
+      "npmVersion": "3.8.1",
+      "npmLastPublished": "2026-12-06T16:43:53.587Z",
       "healthScore": 100
     },
     {
@@ -401,13 +401,13 @@
         "codex"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/codegraph",
-      "npmVersion": "1.6.7",
-      "npmLastPublished": "2026-11-30T15:20:02.512Z",
       "githubStars": 79713,
       "githubOpenIssues": 172,
       "githubArchived": false,
       "githubLastPush": "2026-12-05T11:45:26Z",
       "githubLanguage": "TypeScript",
+      "npmVersion": "1.6.7",
+      "npmLastPublished": "2026-11-30T15:20:02.512Z",
       "healthScore": 100
     },
     {
@@ -529,13 +529,13 @@
         "gemini"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Agents/everything-claude-code",
-      "npmVersion": "2.2.3",
-      "npmLastPublished": "2026-10-02T01:56:16.379Z",
       "githubStars": 317955,
       "githubOpenIssues": 121,
       "githubArchived": false,
       "githubLastPush": "2026-12-07T04:56:18Z",
       "githubLanguage": "JavaScript",
+      "npmVersion": "2.2.3",
+      "npmLastPublished": "2026-10-02T01:56:16.379Z",
       "healthScore": 100
     },
     {
@@ -710,13 +710,13 @@
         "opencode"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/graft",
-      "npmVersion": "0.30.1",
-      "npmLastPublished": "2026-11-16T09:58:42.594Z",
       "githubStars": 11676,
       "githubOpenIssues": 160,
       "githubArchived": false,
       "githubLastPush": "2026-12-07T06:05:56Z",
       "githubLanguage": "TypeScript",
+      "npmVersion": "0.30.1",
+      "npmLastPublished": "2026-11-16T09:58:42.594Z",
       "healthScore": 100
     },
     {
@@ -762,7 +762,7 @@
         "skills",
         "productivity"
       ],
-      "docPath": "/docs/Develop-Code/AI-Development/Tools/grill-with-ui",
+      "docPath": "/docs/Develop-Code/AI-Development/Skills/grill-with-ui",
       "healthScore": 20
     },
     {
@@ -974,13 +974,13 @@
       ],
       "supportedBy": [],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/lightpanda",
-      "npmVersion": "2.0.0",
-      "npmLastPublished": "2026-12-04T08:49:22.332Z",
       "githubStars": 42937,
       "githubOpenIssues": 64,
       "githubArchived": false,
       "githubLastPush": "2026-12-07T11:01:22Z",
       "githubLanguage": "Zig",
+      "npmVersion": "2.0.0",
+      "npmLastPublished": "2026-12-04T08:49:22.332Z",
       "healthScore": 100
     },
     {
@@ -1095,13 +1095,13 @@
         "cursor"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Prompt-Library/modern-web-guidance",
-      "npmVersion": "1.0.3",
-      "npmLastPublished": "2026-11-30T14:59:24.941Z",
       "githubStars": 12728,
       "githubOpenIssues": 313,
       "githubArchived": false,
       "githubLastPush": "2026-12-07T10:53:20Z",
       "githubLanguage": "TypeScript",
+      "npmVersion": "1.0.3",
+      "npmLastPublished": "2026-11-30T14:59:24.941Z",
       "healthScore": 100
     },
     {
@@ -1217,13 +1217,13 @@
         "opencode"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Agents/oh-my-openagent",
-      "npmVersion": "5.1.99",
-      "npmLastPublished": "2026-12-05T05:48:23.500Z",
       "githubStars": 71354,
       "githubOpenIssues": 1981,
       "githubArchived": false,
       "githubLastPush": "2026-12-07T11:16:30Z",
       "githubLanguage": "TypeScript",
+      "npmVersion": "5.1.99",
+      "npmLastPublished": "2026-12-05T05:48:23.500Z",
       "healthScore": 100
     },
     {
@@ -1248,13 +1248,13 @@
         "opencode"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Workflows/oh-my-opencode-slim",
-      "npmVersion": "3.0.9",
-      "npmLastPublished": "2026-12-03T19:49:15.795Z",
       "githubStars": 10468,
       "githubOpenIssues": 29,
       "githubArchived": false,
       "githubLastPush": "2026-12-07T08:03:45Z",
       "githubLanguage": "TypeScript",
+      "npmVersion": "3.0.9",
+      "npmLastPublished": "2026-12-03T19:49:15.795Z",
       "healthScore": 100
     },
     {
@@ -1288,13 +1288,13 @@
         "copilot"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Proxy/omniroute",
-      "npmVersion": "3.8.55",
-      "npmLastPublished": "2026-12-06T15:18:58.601Z",
       "githubStars": 92716,
       "githubOpenIssues": 413,
       "githubArchived": false,
       "githubLastPush": "2026-12-07T11:20:53Z",
       "githubLanguage": "TypeScript",
+      "npmVersion": "3.8.55",
+      "npmLastPublished": "2026-12-06T15:18:58.601Z",
       "healthScore": 100
     },
     {
@@ -1405,13 +1405,13 @@
       ],
       "supportedBy": [],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/openui",
-      "npmVersion": "1.2.1",
-      "npmLastPublished": "2026-12-04T08:59:05.056Z",
       "githubStars": 19969,
       "githubOpenIssues": 87,
       "githubArchived": false,
       "githubLastPush": "2026-12-07T11:23:06Z",
       "githubLanguage": "TypeScript",
+      "npmVersion": "1.2.1",
+      "npmLastPublished": "2026-12-04T08:59:05.056Z",
       "healthScore": 100
     },
     {
@@ -1438,13 +1438,13 @@
         "gemini-cli"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Tools/ponytail",
-      "npmVersion": "5.3.3",
-      "npmLastPublished": "2026-10-29T03:08:20.518Z",
       "githubStars": 206283,
       "githubOpenIssues": 170,
       "githubArchived": false,
       "githubLastPush": "2026-11-22T02:31:58Z",
       "githubLanguage": "JavaScript",
+      "npmVersion": "5.3.3",
+      "npmLastPublished": "2026-10-29T03:08:20.518Z",
       "healthScore": 100
     },
     {
@@ -1550,13 +1550,13 @@
         "cline"
       ],
       "docPath": "/docs/Develop-Code/AI-Development/Skills/remotion-skills",
-      "npmVersion": "4.0.549",
-      "npmLastPublished": "2026-12-07T10:31:10.024Z",
       "githubStars": 78143,
       "githubOpenIssues": 148,
       "githubArchived": false,
       "githubLastPush": "2026-12-07T11:22:48Z",
       "githubLanguage": "TypeScript",
+      "npmVersion": "4.0.549",
+      "npmLastPublished": "2026-12-07T10:31:10.024Z",
       "healthScore": 100
     },
     {
