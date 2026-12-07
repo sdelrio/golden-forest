@@ -79,6 +79,11 @@ When I correct you, or you catch yourself making a mistake: before continuing, a
 - **Why it matters**: `nbHits` is post-dedup, so any before/after comparison of a `replaceAllObjects` run is wrong by a factor of two if it uses a plain query.
 - **Rule**: Compare index contents with `"distinct": false` in the query, and never infer storage or add dedupe from `nbHits` alone.
 
+### `replaceAllObjects` returns before the index swap finishes
+- **When**: 2026-12-07 - the indexer printed "Push done, 8577 records" and the live index still answered with the old 8,507 records; a `<index>_tmp_*` copy existed, and the swap completed about 30 s later.
+- **Why it matters**: a green CI step does not mean the index is live, so checking the count immediately after a run reports a false failure, or hides a real one.
+- **Rule**: After `replaceAllObjects`, re-check `entries` with `"distinct": false` until the temporary index is gone before concluding anything, and never treat the printed success line as proof the swap landed.
+
 ## Build/Lint/Test Commands
 
 ### Core Operations
