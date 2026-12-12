@@ -61,62 +61,62 @@ Use your orbs and tier upgraders already, from level 1 to 30. Hoarding currency 
 Take these in order. Each step is the reward worth detouring for.
 
 <Steps>
-<Step title="Clearfell">
+<Step title="Clearfell" interactive>
 
 +1 skill gem and +10% cold resistance.
 
 </Step>
-<Step title="The Grelwood">
+<Step title="The Grelwood" interactive>
 
 Medium flask.
 
 </Step>
-<Step title="The Red Vale">
+<Step title="The Red Vale" interactive>
 
 Weapon Racks.
 
 </Step>
-<Step title="The Grim Tangle">
+<Step title="The Grim Tangle" interactive>
 
 Clear it on the way through.
 
 </Step>
-<Step title="Cemetery of the Eternals">
+<Step title="Cemetery of the Eternals" interactive>
 
 The Hooded One gives a free ring.
 
 </Step>
-<Step title="Hunting Grounds">
+<Step title="Hunting Grounds" interactive>
 
 +2 passive points.
 
 </Step>
-<Step title="Freythorn">
+<Step title="Freythorn" interactive>
 
 +30 spirit and a sapphire charm.
 
 </Step>
-<Step title="Ogham Farmlands">
+<Step title="Ogham Farmlands" interactive>
 
 +2 passive points.
 
 </Step>
-<Step title="Ogham Village">
+<Step title="Ogham Village" interactive>
 
 Salvage Bench, an Artificer's Orb, and a rune.
 
 </Step>
-<Step title="The Manor Ramparts">
+<Step title="The Manor Ramparts" interactive>
 
 Support gem, and the level 14 farm spot.
 
 </Step>
-<Step title="Ogham Manor">
+<Step title="Ogham Manor" interactive>
 
 +20 maximum life.
 
 </Step>
-<Step title="Count Geonor">
+<Step title="Count Geonor" interactive>
 
 Three counters:
 
@@ -132,67 +132,67 @@ Three counters:
 Same idea: follow the order, take the permanent reward, and keep moving.
 
 <Steps>
-<Step title="Ardura Caravan">
+<Step title="Ardura Caravan" interactive>
 
 Speed boots, flasks, and a level 16 weapon from the vendors.
 
 </Step>
-<Step title="Vastiri Outskirts">
+<Step title="Vastiri Outskirts" interactive>
 
 Tier 2 support gem.
 
 </Step>
-<Step title="Mawdun Quarry">
+<Step title="Mawdun Quarry" interactive>
 
 Artificer's Orb.
 
 </Step>
-<Step title="Mawdun Mine">
+<Step title="Mawdun Mine" interactive>
 
 Clear it on the way through.
 
 </Step>
-<Step title="Traitor's Passage">
+<Step title="Traitor's Passage" interactive>
 
 Balbala: fight or skip.
 
 </Step>
-<Step title="Deshar">
+<Step title="Deshar" interactive>
 
 The Watchful Twins, with a level 28 Djinn Barya.
 
 </Step>
-<Step title="Trial of the Sekhemas">
+<Step title="Trial of the Sekhemas" interactive>
 
 Free spirit gem.
 
 </Step>
-<Step title="Mastodon Badlands">
+<Step title="Mastodon Badlands" interactive>
 
 Sun clan relic.
 
 </Step>
-<Step title="Keth">
+<Step title="Keth" interactive>
 
 +2 passive points and a level 7 gem.
 
 </Step>
-<Step title="Buried Shrines">
+<Step title="Buried Shrines" interactive>
 
 Topaz ring and a storm rune.
 
 </Step>
-<Step title="Valley of the Titans">
+<Step title="Valley of the Titans" interactive>
 
 +1 charm slot.
 
 </Step>
-<Step title="Deshar and the Spires">
+<Step title="Deshar and the Spires" interactive>
 
 +2 passive points and +10% lightning resistance.
 
 </Step>
-<Step title="Jamanra">
+<Step title="Jamanra" interactive>
 
 Three counters:
 
