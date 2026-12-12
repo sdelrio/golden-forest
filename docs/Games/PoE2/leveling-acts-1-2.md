@@ -219,10 +219,10 @@ Fighting monsters well below your level loses about 45% XP, which turns a fast r
 
 These are the reliable farm and reset locations by act:
 
-- **Gallows** - Act 1
-- **Dreadnought** - Act 2
-- **Azak Bog** - Act 3
-- **Isle of Kin** - Act 4
+- **Act 1 (to level 14)** - The Manor Ramparts, Gallows pack.
+- **Act 2 (to level 28-30)** - The Dreadnought, before Jamanra.
+- **Act 3 (fastest XP in the game)** - Azak Bog, the central ritual room.
+- **Act 4** - Isle of Kin.
 
 ### Sprint cancel
 
