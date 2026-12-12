@@ -217,7 +217,7 @@ Fighting monsters well below your level loses about 45% XP, which turns a fast r
 
 ### Reset spots
 
-These are the reliable farm and reset locations by act:
+These are the reliable farm and reset locations by act. At all of them, clear the pack, hit Escape to respawn at the checkpoint, and repeat.
 
 - **Act 1 (to level 14)** - The Manor Ramparts, Gallows pack.
 - **Act 2 (to level 28-30)** - The Dreadnought, before Jamanra.
