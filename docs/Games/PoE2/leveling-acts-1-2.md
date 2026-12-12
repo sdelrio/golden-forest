@@ -12,7 +12,7 @@ import Step from '@site/src/components/Steps/Step';
 # Act 1 and 2
 
 :::note
-Last updated for Path of Exile 2 v1.0.
+Last updated for Path of Exile 2 v1.0 on 2026-12-12.
 :::
 
 This is the opening route through the first two acts, condensed into the decisions that actually speed up the campaign. The idea is simple: keep your weapon ahead of the zone, keep your resists above the floor, and never fight mobs far below your level.

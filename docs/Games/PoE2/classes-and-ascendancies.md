@@ -9,7 +9,7 @@ last_update:
 # Classes and Ascendancies
 
 :::note
-Last updated for Path of Exile 2 v1.0.
+Last updated for Path of Exile 2 v1.0 on 2026-12-12.
 :::
 
 Path of Exile 2 sells itself as a classless system inside a class framework, and the launch roster makes that concrete. The class you pick decides where you start on the passive tree and what your base attributes look like; the ascendancy you commit to decides what the build actually does.
