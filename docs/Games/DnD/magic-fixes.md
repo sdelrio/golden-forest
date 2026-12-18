@@ -66,8 +66,9 @@ The difficulty of the resurrection depends on the spell used:
 Characters killed by the Instant Death rule cannot be restored to life using the *Revivify* spell. Higher-level resurrection magic is required to return them to life.
 
 ### Resurrection weakness
-
+:::danger
 If a character dies while still suffering the penalties of a resurrection spell, their Constitution score is permanently reduced by 1.
+:::
 
 ## Spellcasting Services  
 
