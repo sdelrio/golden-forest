@@ -49,6 +49,9 @@ Casting *Revivify* requires the caster to sacrifice a portion of their life forc
 ### Three strikes and you are out
 
 Upon a character's third resurrection attempt, the restoration is no longer automatic. The target must immediately make Death Saving Throws to determine if the soul successfully returns. On a failure, the spell is consumed without effect and the character remains dead.
+:::danger
+Even if the attempt is successful, their Constitution score is permanently reduced by 1
+:::
 
 The difficulty of the resurrection depends on the spell used:
 
