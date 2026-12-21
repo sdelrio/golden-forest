@@ -197,7 +197,7 @@ Deployah generates Deployment, StatefulSet, Service, headless Service, Ingress, 
 ## Current limitations
 
 - **Deployah does not build images.** Provide an image that already exists in a registry your cluster can pull from.
-- **Stateful with persistence needs Kubernetes 1.32 or newer.** Identity-only stateful components have no such floor.
+- **Stateful with persistence needs Kubernetes 1.32 or newer.** Not because StatefulSets with PVCs are new (they have existed since Kubernetes 1.9), but because Deployah relies on the StatefulSet PVC retention policy (`persistentVolumeClaimRetentionPolicy`), which reached GA in 1.32, plus stable `ReadWriteOncePod` support. Deployah checks the API version before deploy and fails fast on older clusters. Identity-only stateful components have no such floor.
 - **Alpha schemas.** Manifest and platform schemas may break between releases.
 - **Generated shapes are fixed.** Deployment, StatefulSet, Service, Ingress, HPA, PVC and the Prometheus monitor CRDs are built in; everything else is custom YAML.
 
