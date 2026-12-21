@@ -7,12 +7,12 @@ sidebar_label: "Deployah"
 
 # Deployah: Spec-to-Release for Kubernetes
 
-Deployah is an Apache-2.0 CLI that turns a short app spec into a running Helm release. It follows the same idea as Source-to-Image, but for the deploy step: S2I builds your image, Deployah runs your release. The binary embeds the Helm and Kubernetes clients (and Kind, for the local cluster), so there is no separate `helm` or `kubectl` to install and nothing to install inside the cluster.
+Deployah is an Apache-2.0 CLI that turns a short app spec into a standard Helm release. It applies the Source-to-Image idea to deployment: you bring an existing image, Deployah handles the release. The binary embeds Helm, the Kubernetes client and Kind, so there is no separate `helm` or `kubectl` to install and nothing to install in the cluster.
 
-The design draws a clear ownership boundary: the app team owns `deployah.yaml` (image, port, resources, expose intent, scaling, persistence, workers) and never writes a chart, while the platform team owns `deployah.platform.yaml` (cluster contexts, domains, TLS, profiles) and can change policy without touching every app. Deployah generates the common Kubernetes shapes, then installs or upgrades a real Helm release under the hood.
+Ownership is split across two files. Developers write `deployah.yaml` (what to run); platform teams write `deployah.platform.yaml` (where it runs: contexts, domains, TLS, policy). The output is a normal Helm release, so `helm history` and `helm get manifest` still work when debugging.
 
 :::info
-The headline claim on the project site is 20x less YAML than a Helm chart for an nginx service with public HTTPS: 17 lines of Deployah spec against 340 lines of chart. For that nginx example, the generated objects are the same Deployment, Service, Ingress and probes.
+The project site claims 20x less YAML than a maintained Helm chart for an nginx service with public HTTPS: 17 lines of spec against 340 lines of chart. For that example the generated Deployment, Service, Ingress and probes are equivalent.
 :::
 
 ## How it works
@@ -40,11 +40,9 @@ flowchart TB
     Kubeconfig["kubeconfig"] --> Release
 ```
 
-1. **Read the spec.** Deployah parses `deployah.yaml` and checks it against a JSON Schema.
-2. **Resolve config.** It selects the environment, substitutes variables, merges the platform file and profiles, and fills defaults.
-3. **Deploy.** It builds Helm values and runs a Helm install or upgrade against your cluster.
+Deployah parses the spec and validates it against a JSON Schema, resolves the chosen environment with variables, platform file and profiles, then renders Helm values and installs or upgrades the release.
 
-`deployah plan <environment>` renders the chart and compares it with the previous release baseline before anything is applied. `deployah resolve <environment>` shows hostname, TLS and resolved runtime configuration offline, without cluster access.
+`deployah plan <environment>` renders the chart and, when a previous release exists, diffs it against that baseline and live cluster state. `deployah resolve <environment>` previews hostname, TLS and runtime configuration offline.
 
 :::warning
 `deployah resolve` prints resolved runtime values and is not a secret store. Do not publish its output in CI logs.
@@ -52,7 +50,7 @@ flowchart TB
 
 ## The two files
 
-The app team writes what to run:
+The application side:
 
 ```yaml
 apiVersion: v1-alpha.5
@@ -64,7 +62,7 @@ components:
     expose: true
 ```
 
-The platform team writes where it runs:
+The platform side:
 
 ```yaml
 apiVersion: platform/v1-alpha.3
@@ -79,134 +77,84 @@ environments:
           issuer: letsencrypt-prod
 ```
 
-Both schemas are still alpha (`v1-alpha.5` for manifests, `platform/v1-alpha.3` for platform files), so expect breaking changes between releases.
+Both schemas are alpha (`v1-alpha.5` for manifests, `platform/v1-alpha.3` for platform files), so expect breaking changes between releases.
 
-## Features
+## Capabilities
 
-- **Spec-to-Release:** a short `deployah.yaml` becomes a Helm release with no chart to maintain.
-- **Ownership split:** app spec and platform map are separate files with separate owners.
-- **Any reachable cluster:** uses your kubeconfig; installs nothing in the cluster.
-- **One binary:** embeds Helm, the Kubernetes client and Kind. You only need Docker or Podman for the optional local cluster.
-- **Services and workers:** HTTP services with Ingress, or `role: worker` with no Service or Ingress.
-- **Stateless and stateful:** Deployments or StatefulSets, optional PVCs and volume resize.
-- **Environment model:** arbitrary names such as `local`, `staging`, `prod`, plus prefix-matched targets like `review/pr-123`, each mapped to a cluster, domains and TLS.
-- **Profiles:** platform policy for placement, security, resources and scrape labels.
-- **Health and autoscaling:** HPA, plus HTTP/TCP probes for services and exec probes for workers.
-- **Metrics:** ServiceMonitor and PodMonitor when the Prometheus Operator is present.
-- **Extras:** plain Kubernetes manifests and CRDs under `.deployah/`.
+- Services or `role: worker` components, as stateless Deployments or StatefulSets with optional per-pod PVCs.
+- Multiple environments with variables and prefix-matched targets such as `review/pr-123`, each mapped to a context, domains and TLS.
+- Platform profiles for placement, security, resource ceilings and scrape labels.
+- HPA on CPU or memory, automatic TCP/HTTP probes for services, optional exec liveness probes for workers, and opt-in ServiceMonitor/PodMonitor (Prometheus Operator API required).
+- Custom Kubernetes manifests and CRDs under `.deployah/`.
 
-## Installation
+## Try it locally
 
-```bash
-# Homebrew
-brew install deployah-dev/tap/deployah
+`deployah cluster up` creates a Kind cluster and a `deployah.platform.yaml` with a `local` environment. Save this as `deployah.yaml`:
 
-# Nix
-nix run github:deployah-dev/deployah
-
-# Go
-go install deployah.dev/deployah@latest
+```yaml
+apiVersion: v1-alpha.5
+project: my-first-app
+components:
+  web:
+    image: nginx:latest
+    port: 80
+    environments: [local]
+    expose: true
 ```
 
-You need access to a cluster via kubeconfig. If you use the built-in local cluster (`deployah cluster up`), you also need a container runtime, Docker or Podman.
+Then deploy and inspect:
 
-## Quick start
+```bash
+deployah cluster up
+deployah deploy local
+deployah cluster status
+deployah logs my-first-app
+deployah delete my-first-app local
+deployah cluster down
+```
 
-<Steps>
-  <Step title="Start a local cluster">
-    ```bash
-    deployah cluster up
-    ```
+The platform file decides the hostname (`web.127.0.0.1.nip.io`) and TLS. You need a kubeconfig for a remote cluster, or Docker/Podman for the local cluster.
 
-    This creates a Kind cluster with the context `kind-deployah` and writes `deployah.platform.yaml` with a `local` environment.
-  </Step>
-  <Step title="Create a spec">
-    Save this as `deployah.yaml` in an empty folder:
+:::note
+The local cluster's Ingress path uses `cloud-provider-kind`, which needs a rootful Docker daemon. Rootless Docker cannot mount the Docker socket and cannot expose local apps through Ingress.
+:::
 
-    ```yaml
-    apiVersion: v1-alpha.5
-    project: my-first-app
-    components:
-      web:
-        image: nginx:latest
-        port: 80
-        environments: [local]
-        expose: true
-    ```
+## Defaults and caveats
 
-    The platform file decides the hostname (here `web.127.0.0.1.nip.io`) and HTTPS.
-  </Step>
-  <Step title="Deploy">
-    ```bash
-    deployah deploy local
-    ```
-  </Step>
-  <Step title="Inspect the release">
-    ```bash
-    deployah status my-first-app
-    deployah cluster status
-    deployah logs my-first-app
-    ```
-  </Step>
-  <Step title="Clean up">
-    ```bash
-    deployah delete my-first-app local
-    deployah cluster down
-    ```
-  </Step>
-</Steps>
+Without configuration, services run as a Deployment on port `8080` with one replica and automatic TCP startup, readiness and liveness probes. Workers get no traffic Service or Ingress and default to a 60s graceful stop (30s for services). `kind: stateful` adds a StatefulSet and headless Service. Stateful PVCs are fixed to `ReadWriteOncePod`, which requires CSI support or the PVC stays Pending; stateless persistence uses a shared `ReadWriteOnce` PVC and forces the `Recreate` strategy. PVCs are retained on delete and scale-down by default, but profiles can override retention via `pvcRetentionPolicy`.
 
-## What Deployah decides for you
+CPU and memory requests are only applied when you ask for them, and only requests are applied today: limits on `resources` and presets are ignored. Profiles can cap requests with `maxResources`.
 
-Default behaviour is filled in during config resolution and is mostly overridable:
-
-| Decision | Default |
-| :--- | :--- |
-| Workload kind | Deployment; `kind: stateful` gives a StatefulSet plus headless Service |
-| Port | `8080` for services; workers get no port, Service or Ingress |
-| Replicas | `1`, unless autoscaling is enabled |
-| Probes | Services with a port get TCP startup, readiness and liveness checks |
-| Graceful stop | 30s for services, 60s for workers |
-| Persistence | Access mode fixed at `ReadWriteOncePod` for stateful and `ReadWriteOnce` for stateless; PVCs retained on delete and scale-down |
-| Hostname and TLS | Set by the platform file when `expose: true` |
-| Placement and security | Merged profiles, including the platform `default` profile |
-
-CPU and memory are left unset unless you ask for them, and only requests are applied today: limits on `resources` and presets are ignored.
-
-Deployah generates Deployment, StatefulSet, Service, headless Service, Ingress, HPA, PVC, ServiceMonitor and PodMonitor. With `tls.mode: selfSigned` it also emits a TLS Secret. Anything outside that set goes in as plain YAML under `.deployah/manifests/` or `.deployah/crds/`.
+Deployah generates Deployments, StatefulSets, Services, headless Services, Ingresses, HPAs, PVCs, ServiceMonitors, PodMonitors and, for `tls.mode: selfSigned`, a TLS Secret. Other resources go under `.deployah/manifests/` as raw YAML; CRDs go under `.deployah/crds/` and follow Helm's chart CRD lifecycle: installed on a fresh release only, not updated or newly installed by later deploys, and left behind on uninstall. Extra manifests do not support Helm hook annotations; use `preDeploy`/`postDeploy` tasks instead.
 
 ## Commands
 
-| Command | What it does |
+| Command | Purpose |
 | :--- | :--- |
-| `deployah init` | Interactive wizard (requires a terminal) that creates the spec, platform file and `.deployah/` folders |
-| `deployah validate [environment]` | Check the spec offline; with a platform file, also cross-check environments and domains. With an environment, also validate resolution |
-| `deployah resolve <environment>` | Preview hostname, TLS, context and runtime environment offline (`--output json` supported) |
-| `deployah plan <environment>` | Read-only diff against the previous release baseline and, for existing releases, live cluster state; needs cluster access |
-| `deployah deploy <environment>` | Validate, run deploy guards, then Helm install or upgrade |
+| `deployah init` | Interactive wizard for the spec and platform file (requires a terminal) |
+| `deployah validate [environment]` | Offline schema check, plus platform cross-check and optional resolution |
+| `deployah resolve <environment>` | Offline preview of hostname, TLS, context and runtime environment |
+| `deployah plan <environment>` | Read-only diff against the release baseline and live state; needs cluster access |
+| `deployah deploy <environment>` | Validate, run guards, then Helm install or upgrade |
+| `deployah status`, `logs`, `shell`, `delete` | Day-2 operations scoped to a project |
 | `deployah run <task> <environment>` | Run a spec task as a one-off Job |
-| `deployah status <project>` | Show deployed status; `--detailed` adds pod details |
-| `deployah list` | List deployed projects; filter with `-p` and `-e` |
-| `deployah logs <project>` | Stream logs across pods, filter with `--component` |
-| `deployah shell <project>` | Open a shell in a running container |
-| `deployah delete <project> <environment>` | Remove the release; use `--dry-run` first |
 | `deployah cluster up/status/down` | Manage the optional local Kind cluster |
 
-`deployah plan` shows resource changes as YAML, hook tasks, and a Chart CRDs section. `--detailed-exitcode` exits 2 when something would change (drift alone exits 0), `-o json` is machine-readable, and `--show-secrets` reveals Secret values. `deployah deploy` always upgrades an existing release, even when nothing changed, so Helm creates a new revision and runs upgrade hooks. `--skip-crds` skips CRD installation on a fresh install, `--force-hostname-change` bypasses the hostname guard, and `--resize-volumes` allows growing PVCs.
+`plan` supports `--detailed-exitcode` (2 on changes, drift alone exits 0), `-o json` and `--show-secrets`. `deploy` always upgrades an existing release, even when nothing changed, creating a new Helm revision and running upgrade hooks. It also supports `--skip-crds`, `--force-hostname-change` and `--resize-volumes`. Volume resize requires a StorageClass with `allowVolumeExpansion: true`; for stateful components Deployah orphan-deletes the StatefulSet so `volumeClaimTemplates` can be rewritten while pods and PVCs keep running.
 
-## Current limitations
+## Limitations
 
-- **Deployah does not build images.** Provide an image that already exists in a registry your cluster can pull from.
-- **Stateful with persistence needs Kubernetes 1.32 or newer.** Not because StatefulSets with PVCs are new (they have existed since Kubernetes 1.9), but because Deployah relies on the StatefulSet PVC retention policy (`persistentVolumeClaimRetentionPolicy`), which reached GA in 1.32, plus stable `ReadWriteOncePod` support. Deployah checks the API version before deploy and fails fast on older clusters. Identity-only stateful components have no such floor.
+- **No image builds.** You provide an image in a registry the cluster can pull from.
+- **Stateful persistence requires Kubernetes 1.32 or newer.** Not because StatefulSets with PVCs are new (they have existed since 1.9), but because Deployah relies on the StatefulSet PVC retention policy (`persistentVolumeClaimRetentionPolicy`), GA in 1.32, plus stable `ReadWriteOncePod` support. Deployah checks the API version and fails fast; identity-only stateful components have no floor.
 - **Alpha schemas.** Manifest and platform schemas may break between releases.
-- **Generated shapes are fixed.** Deployment, StatefulSet, Service, Ingress, HPA, PVC and the Prometheus monitor CRDs are built in; everything else is custom YAML.
+- **Existing workloads cannot change kind or persistence shape.** Switching between `stateless` and `stateful`, or adding/removing `persistence` on an existing StatefulSet, is rejected; delete and redeploy.
 
 ## When not to use it
 
-- You already have a Helm chart and release process you trust for that app.
-- You only need a one-shot `kubectl create deployment` or `helm install` of a third-party chart.
-- You need an operator-managed database or other specialized controllers.
-- You want a Helm release of a vendor chart that you configure and version yourself; Deployah is for apps you deploy, not for distributing charts.
+- You already have a Helm chart and release process you trust.
+- You only need a one-shot `kubectl create deployment` or a third-party chart.
+- You need an operator-managed database or specialized controllers.
+- You want to distribute or version a reusable chart for other teams.
 
 ## References
 
@@ -214,6 +162,8 @@ Deployah generates Deployment, StatefulSet, Service, headless Service, Ingress, 
 - [GitHub repository](https://github.com/deployah-dev/deployah)
 - [Spec reference](https://github.com/deployah-dev/deployah/blob/main/docs/spec-reference.md)
 - [Platform file guide](https://github.com/deployah-dev/deployah/blob/main/docs/platform.md)
+- [Workloads and persistence](https://github.com/deployah-dev/deployah/blob/main/docs/workloads.md)
+- [Custom manifests and CRDs](https://github.com/deployah-dev/deployah/blob/main/docs/custom-manifests-and-crds.md)
 - [CLI reference](https://github.com/deployah-dev/deployah/blob/main/docs/cli/deployah.md)
 - [Comparison with DevSpace, Werf, Score, Epinio and Kubero](https://github.com/deployah-dev/deployah/blob/main/docs/comparison.md)
 - [Helm plugins](helm-tools.md)
