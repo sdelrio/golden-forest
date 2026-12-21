@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkgolden_forest_website=self.webpackChunkgolden_forest_website||[]).push([["99598"],{82380(e){e.exports=JSON.parse('{"tags":[{"label":"hola","permalink":"/pr-preview/pr-420/blog/tags/hola","count":1},{"label":"docusaurus","permalink":"/pr-preview/pr-420/blog/tags/docusaurus","count":1}]}')}}]);
