@@ -84,6 +84,11 @@ When I correct you, or you catch yourself making a mistake: before continuing, a
 - **Why it matters**: a green CI step does not mean the index is live, so checking the count immediately after a run reports a false failure, or hides a real one.
 - **Rule**: After `replaceAllObjects`, re-check `entries` with `"distinct": false` until the temporary index is gone before concluding anything, and never treat the printed success line as proof the swap landed.
 
+### Summarize source docs instead of copying the README
+- **When**: 2026-12-21 - the Deployah article mirrored the project README's feature list, defaults table and command table almost verbatim.
+- **Why it matters**: copied docs are long, go stale, and duplicate the upstream README instead of explaining the tool.
+- **Rule**: Write articles in original prose, condense features, defaults and commands, cut anything that does not help explain the tool, and finish with both a technical writer pass and an SME pass against primary sources.
+
 ## Build/Lint/Test Commands
 
 ### Core Operations
