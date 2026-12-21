@@ -759,6 +759,22 @@
     "docPath": "/docs/Develop-Code/AI-Development/Models-LLMs/jev-decision-model"
   },
   {
+    "id": "kagent",
+    "name": "kagent",
+    "description": "Kubernetes-native platform for running AI agents as custom resources, with sandboxed sessions, suspend-on-idle and documented CPU/RAM sizing per agent size.",
+    "category": "tools",
+    "github": "https://github.com/kagent-dev/kagent",
+    "site": "https://kagent.dev/",
+    "license": "Apache-2.0",
+    "tags": [
+      "kubernetes",
+      "agents",
+      "devops",
+      "cloud"
+    ],
+    "docPath": "/docs/Develop-Code/AI-Development/Tools/kagent"
+  },
+  {
     "id": "karpathy-llm-wiki",
     "name": "Karpathy's LLM Wiki",
     "description": "A pattern where an AI agent compiles raw sources into a persistent, interlinked Markdown wiki and answers questions from it instead of re-retrieving documents on every query.",

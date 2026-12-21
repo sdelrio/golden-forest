@@ -338,3 +338,4 @@ The checks are not limited to Kubernetes. Because each `HealthCheck` is just a q
 - [Environment Variables Reference](https://holmesgpt.dev/latest/reference/environment-variables/) - Every supported variable, default and side effect.
 - [Holmes Operator](https://holmesgpt.dev/latest/operator/) - Background health checks and alert destinations.
 - [Related Article: OpenSRE](../Workflows/opensre.md) - A framework-first approach to building AI SRE agents.
+- [Related Article: KAgent](kagent.md) - A Kubernetes-native platform for running sandboxed agents, if you want HolmesGPT as one agent among many.
