@@ -28,7 +28,7 @@
     "@mdx-js/react": "^3.1.0",
     "@mermaid-js/layout-elk": "^1.0.2",
     "@svgr/webpack": "^8.1.0",
-    "algoliasearch": "5.66.0",
+    "algoliasearch": "5.67.0",
     "baseline-browser-mapping": "^2.11.44",
     "boneyard-js": "^1.10.0",
     "caniuse-lite": "^1.0.30001833",
