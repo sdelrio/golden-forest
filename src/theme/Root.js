@@ -49,6 +49,7 @@ export default function Root({ children }) {
         </defs>
       </svg>
       {children}
+      <div className="reading-progress" aria-hidden="true" />
     </>
   );
 }

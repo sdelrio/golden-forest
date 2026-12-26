@@ -37,7 +37,7 @@ Browser-local reading tracker. No backend needed.
 - **Storage:** `localStorage` (primary) — cookies limited to ~4KB, insufficient for growing reading lists
 - **Features:**
   - Bookmark articles from any page (star icon in doc footer or sidebar)
-  - Scroll-based progress bar (auto-saves reading position per article)
+  - Scroll-based progress bar (display only; position is no longer auto-saved)
   - Mark as "Read" / "Unread"
   - Filter/sort: All, Unread, Read, Bookmarked
   - Export/Import JSON (backup/restore across devices)
@@ -45,7 +45,7 @@ Browser-local reading tracker. No backend needed.
   - `readingList` — `{ [slug]: { bookmarked: bool, read: bool, progress: 0-100, lastRead: timestamp } }`
 - **Components:**
   - `src/components/ReadingList/` — panel/page showing saved articles with filters
-  - `src/client/reading-progress.js` — thin progress bar at top of doc pages (clientModule)
+  - `src/theme/Root.js` + `src/css/custom.css` — pure-CSS scroll-driven progress bar at top of doc/blog pages (no JS)
   - `src/client/bookmark-button.js` — star toggle in doc footer (clientModule)
 - **Pattern:** Reuses CharSearch client-side filtering pattern
 - **Complexity:** Medium
