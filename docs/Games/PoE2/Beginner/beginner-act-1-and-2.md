@@ -1,6 +1,6 @@
 ---
-title: "Act 1 and 2"
-description: "A practical route through Act 1 and Act 2 of Path of Exile 2, covering weapon upgrade spikes, resist checks, boss answers, and the XP band rule."
+title: "Beginner Act 1 and 2"
+description: "A practical beginner route through Act 1 and Act 2 of Path of Exile 2, covering weapon upgrade spikes, resist checks, boss answers, and the XP band rule."
 tags: [gaming]
 last_update:
   date: 2026-12-12
@@ -9,7 +9,7 @@ last_update:
 import Steps from '@site/src/components/Steps/Steps';
 import Step from '@site/src/components/Steps/Step';
 
-# Act 1 and 2
+# Beginner Act 1 and 2
 
 :::note
 Last updated for Path of Exile 2 v1.0 on 2026-12-12.

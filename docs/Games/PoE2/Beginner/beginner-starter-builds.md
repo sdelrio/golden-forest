@@ -1,12 +1,12 @@
 ---
-title: "12 Starter Builds"
+title: "Beginner Starter Builds"
 description: "Twelve Path of Exile 2 1.0 starter builds, from bulletproof Essence Drain and totem starts to the Shadow and Duelist wildcards, plus the old-guide traps to avoid."
 tags: [gaming]
 last_update:
   date: 2026-12-12
 ---
 
-# 12 Starter Builds
+# Beginner Starter Builds
 
 :::note
 Last updated for Path of Exile 2 v1.0 on 2026-12-12.
@@ -14,7 +14,7 @@ Last updated for Path of Exile 2 v1.0 on 2026-12-12.
 
 Launch day is the worst time to experiment. A starter has to work on the gear you find in the first four acts, before the market exists and before anyone knows which skills survived the patch. This list separates the builds that cannot really fail from the comfortable ones and the wildcards that might be great and might be a wasted weekend.
 
-It follows the 1.0 build roundup from Nova Gaming and the patch changes it cites. For what each ascendancy actually changes, see [classes and ascendancies](classes-and-ascendancies.md).
+It follows the 1.0 build roundup from Nova Gaming and the patch changes it cites. For what each ascendancy actually changes, see [classes and ascendancies](../classes-and-ascendancies.md).
 
 ## Starter Matchmaker
 

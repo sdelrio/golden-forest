@@ -1,12 +1,12 @@
 ---
-title: "20 Hidden Tricks"
-description: "Twenty shortcuts and hidden mechanics for Path of Exile 2, from passive tree build guides and weapon lock to currency exchange spreads and stash affinities."
+title: "Beginner Tricks"
+description: "Beginner shortcuts and hidden mechanics for Path of Exile 2, from passive tree build guides and weapon lock to currency exchange spreads and stash affinities."
 tags: [gaming]
 last_update:
   date: 2026-12-12
 ---
 
-# 20 Hidden Tricks
+# Beginner Tricks
 
 :::note
 Last updated for Path of Exile 2 v1.0 on 2026-12-12.
@@ -14,7 +14,7 @@ Last updated for Path of Exile 2 v1.0 on 2026-12-12.
 
 Path of Exile 2 hides most of its quality of life behind keys nobody explains: a build guide browser inside the passive tree, a weapon lock that gives you two trees, gem recuts, price checks, fresh instances. None of them are required to finish the campaign, and all of them save hours once you know they exist.
 
-These are the 20 worth learning first, followed by the mechanics behind the ones a key combo cannot explain on its own.
+These are the 20 beginner tricks worth learning first, followed by the mechanics behind the ones a key combo cannot explain on its own.
 
 ## Cheat Sheet
 
