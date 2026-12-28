@@ -21,6 +21,10 @@ When subjected to an effect that allows a Dexterity saving throw to take only ha
 
 ## Spells
 
+### Banishment
+
+The target doesn't have the incapacited condition and it returns to an unoccupied place of its choice it has seen before that's within 300 feet from where it left.
+
 ### Blade Ward
 
 The penalty to the attack roll is changed from `-1d4` to a flat `-1`.
