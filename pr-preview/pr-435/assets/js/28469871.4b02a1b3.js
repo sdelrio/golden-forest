@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkgolden_forest_website=self.webpackChunkgolden_forest_website||[]).push([["54793"],{52549(e){e.exports=JSON.parse('{"name":"docsearch-docusaurus-algolia-search","id":"default"}')}}]);
