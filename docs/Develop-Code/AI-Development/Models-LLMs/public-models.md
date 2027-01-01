@@ -78,7 +78,7 @@ For maximum privacy and zero cost (if you have the hardware).
     High-performance GGUF inference engine supporting CUDA, ROCm, Metal, and Vulkan.
     Compile with GPU acceleration for maximum token throughput on local hardware.
     <br/><br/>
-    **Setup Guide:** [ai.manz.dev/setup](https://ai.manz.dev/setup/) — full walkthrough from install to optimized serving.
+    **Setup Guide:** ai.manz.dev/setup - full walkthrough from install to optimized serving.
   </Card>
 </CardGroup>
 
