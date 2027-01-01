@@ -1,491 +1,384 @@
 ---
 name: The Golden Forest
-description: A golden-hour digital garden, printed on warm paper and bound like a field manual.
+description: A clear reading clearing inside a dark, misty autumn wood - bark frame, mist paper and one golden leaf.
 colors:
-  amber: "#e99700"
-  amber-dark: "#d28800"
-  amber-darker: "#c68000"
-  amber-darkest: "#a36a00"
-  amber-light: "#ffa601"
-  amber-lighter: "#ffaa0d"
-  amber-lightest: "#ffb630"
-  amber-link: "#8f5d00"
-  amber-link-hover: "#7a4f00"
-  amber-link-dark: "#ffb630"
-  amber-link-hover-dark: "#ffc45c"
-  oxblood: "#58180d"
-  oxblood-rule: "#9c2b1b"
-  gold-rule: "#c9ad6a"
-  honey-wax: "rgba(247, 231, 194, 0.96)"
-  honey-wax-dark: "rgba(52, 34, 4, 0.94)"
-  honey-frame-dark: "rgba(255, 182, 48, 0.3)"
-  syntax-function-dark: "#ffe0a3"
-  syntax-comment-dark: "#9a8f7a"
-  parchment-page: "#fffaeb"
-  parchment-shade: "#f8e9c8"
-  parchment-edge: "#fae5b6"
-  ink: "#2a2010"
-  garden-muted: "#6b6152"
-  garden-muted-dark: "#a89b82"
+  wood-950: "#17100c"
+  wood-900: "#221911"
+  wood-800: "#2b1f16"
+  wood-700: "#3a2b20"
+  wood-600: "#5a3e2a"
+  wood-500: "#7a5a40"
+  mist-50: "#f6f3ec"
+  mist-100: "#f0ece3"
+  mist-200: "#e8e3d8"
+  mist-300: "#d8d1c3"
+  mist-400: "#c1b6a4"
+  gold-300: "#f0c56e"
+  gold-400: "#e0a83e"
+  gold-500: "#d79a32"
+  gold-600: "#c88f2c"
+  gold-700: "#9b6b1b"
+  gold-800: "#7e5714"
+  rust-600: "#8b4a23"
+  rust-700: "#6f3c15"
+  rust-800: "#4d290d"
+  ink: "#241b14"
+  heading-ink: "#2b1e13"
+  muted-ink: "#5e4c3b"
+  card-surface: "#f2eee5"
+  panel-bg: "#1f1711"
+  panel-ink: "#e8dfd0"
   dusk-page: "#170f00"
-  parchment-text: "#d4c4a8"
-  forest-floor: "#2b2b2b"
-  surface-light: "#ffffff"
-  surface-dark: "#242526"
-  table-odd: "#f8f9fa"
-  table-even: "#e9ecef"
-  table-odd-dark: "#242526"
-  table-even-dark: "#2c2e30"
+  dusk-surface: "#1e1508"
+  dusk-card: "#211810"
+  dusk-body: "#d4c4a8"
+  dusk-heading: "#c68000"
+  dusk-link: "#ffb630"
+  dusk-muted: "#b3a386"
+  focus-ring: "#7a4512"
+  focus-ring-dark: "#ffb630"
+  status-fresh: "#146c34"
+  status-stale: "#96450a"
+  status-outdated: "#b91c1c"
+  status-fresh-dark: "#86efac"
+  status-stale-dark: "#fcd34d"
+  status-outdated-dark: "#fca5a5"
   dnd-parchment: "#fcf5e5"
   dnd-input: "#fdf1dc"
   dnd-gold: "#c9a84c"
   dnd-brown: "#8b6f47"
-  dnd-parchment-dark: "#1a1612"
-  dnd-gold-dark: "#7a5c30"
-  dnd-brown-dark: "#5a4a2a"
-  dnd-accent: "#e69a28"
-  dnd-text-primary: "#3a2a1a"
-  dnd-text-secondary: "#5a4a2a"
-  dnd-text-muted: "#8b6d52"
-  dnd-text-muted-dark: "#a89968"
-  leaf-red: "#d32f2f"
-  leaf-green: "#388e3c"
-  error-red: "#b43c28"
-  error-ink: "#8b2520"
-  error-ink-dark: "#e0a090"
-  heading-dark: "#c68000"
-  footer-dark: "#1b2127"
-  navbar-edge-light: "#fcefd4"
-  navbar-edge-dark: "#533800"
+  dnd-heading: "#58180d"
   hb-parchment: "#eee5ce"
-  hb-accent: "#e0e5c1"
-  hb-header-underline: "#c0ad6a"
-  hb-caption: "#766649"
-  status-fresh: "#22c55e"
-  status-fresh-ink: "#146c34"
-  status-stale: "#f59e0b"
-  status-stale-ink: "#96450a"
-  status-outdated: "#ef4444"
-  status-outdated-ink: "#b91c1c"
-  status-fresh-dark: "#4ade80"
-  status-stale-dark: "#fbbf24"
-  status-outdated-dark: "#f87171"
-  status-fresh-ink-dark: "#86efac"
-  status-stale-ink-dark: "#fcd34d"
-  status-outdated-ink-dark: "#fca5a5"
+  hb-rule: "#c0ad6a"
 typography:
   display:
-    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-    fontSize: "32px"
+    fontFamily: "'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    fontSize: "clamp(2rem, 4vw, 2.75rem)"
     fontWeight: 700
-    lineHeight: "40px"
+    lineHeight: 1.06
+    letterSpacing: "-0.03em"
+  hero:
+    fontFamily: "'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    fontSize: "clamp(2.9rem, 5.6vw, 4.85rem)"
+    fontWeight: 700
+    lineHeight: 0.98
+    letterSpacing: "-0.035em"
   headline:
-    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-    fontSize: "24px"
-    fontWeight: 600
-    lineHeight: "32px"
+    fontFamily: "'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    fontSize: "1.55rem"
+    fontWeight: 650
+    lineHeight: 1.16
+    letterSpacing: "-0.02em"
   title:
-    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-    fontSize: "18px"
+    fontFamily: "'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    fontSize: "1.18rem"
     fontWeight: 600
-    lineHeight: "26px"
+    lineHeight: 1.28
+    letterSpacing: "-0.01em"
   body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'"
     fontSize: "16px"
     fontWeight: 400
-    lineHeight: "1.625"
+    lineHeight: 1.625
   label:
-    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
     fontSize: "0.85rem"
     fontWeight: 700
-    lineHeight: "1.3"
+    lineHeight: 1.3
+    letterSpacing: "0em"
   mono:
-    fontFamily: "Source Code Pro, Consolas, Ubuntu Mono, Menlo, DejaVu Sans Mono, monospace"
+    fontFamily: "'Source Code Pro', Consolas, 'Ubuntu Mono', Menlo, 'DejaVu Sans Mono', monospace"
     fontSize: "16px"
     fontWeight: 350
-    lineHeight: "1.5"
-  handbook-body:
-    fontFamily: "BookInstanity, Georgia, serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: "1.25"
-  handbook-heading:
-    fontFamily: "MrEavesRemake, Georgia, serif"
-    fontSize: "42px"
-    fontWeight: 700
-    lineHeight: "1"
-  handbook-quote:
-    fontFamily: "ScalySans, BookInstanity, Georgia, serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: "1.25"
-  handbook-small-caps:
-    fontFamily: "ScalySansSmallCaps, ScalySans, Georgia, serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: "1.25"
-  handbook-drop-cap:
-    fontFamily: "SolberaImitationRemake, Georgia, serif"
-    fontSize: "calc(2 * var(--ifm-h1-font-size))"
-    fontWeight: 400
-    lineHeight: "1"
+    lineHeight: 1.5
   table:
-    fontFamily: "Roboto, system-ui, sans-serif"
-    fontSize: "16px"
+    fontFamily: "Roboto, sans-serif"
     fontWeight: 300
-    lineHeight: "1.625"
   toc:
-    fontFamily: "Roboto, system-ui, sans-serif"
-    fontSize: "16px"
+    fontFamily: "Roboto, sans-serif"
     fontWeight: 325
-    lineHeight: "1.625"
+  handbook-body:
+    fontFamily: "'BookInstanity', Georgia, serif"
+    fontWeight: 400
+  handbook-heading:
+    fontFamily: "'MrEavesRemake', Georgia, serif"
+    fontWeight: 400
+  handbook-quote:
+    fontFamily: "'ScalySans', Georgia, serif"
+    fontWeight: 400
+  handbook-small-caps:
+    fontFamily: "'ScalySansSmallCaps', Georgia, serif"
+    fontWeight: 400
+  handbook-drop-cap:
+    fontFamily: "'SolberaImitationRemake', Georgia, serif"
+    fontWeight: 400
 rounded:
   hairline: "3px"
-  code: "4px"
+  chip: "4px"
   control: "6px"
-  card: "0.4rem"
-  input: "8px"
-  widget: "12px"
+  slab: "8px"
   pill: "9999px"
-  organic: "28px 12px 35px 15px"
 spacing:
-  xs: "0.25rem"
-  sm: "0.5rem"
-  md: "0.75rem"
-  lg: "1rem"
-  xl: "1.5rem"
-  2xl: "2rem"
-  section: "4rem"
+  xs: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "24px"
+  xl: "40px"
 components:
-  link:
-    textColor: "{colors.amber-link}"
-  link-hover:
-    textColor: "{colors.amber-link-hover}"
-  pill-filter:
+  masthead:
+    backgroundColor: "{colors.wood-900}"
+    textColor: "#f3ead9"
+    height: "64px"
+    padding: "0 1.5rem"
+  masthead-link:
+    textColor: "#d9cebd"
+    typography: "{typography.body}"
+  masthead-link-hover:
+    textColor: "{colors.gold-300}"
+  masthead-link-active:
+    textColor: "{colors.gold-300}"
+  trunk-rail:
+    backgroundColor: "{colors.wood-800}"
+    textColor: "#d9cebd"
+    width: "280px"
+  leaf-marked-h2:
+    textColor: "{colors.heading-ink}"
+    typography: "{typography.headline}"
+  clearing-card:
+    backgroundColor: "{colors.card-surface}"
     textColor: "{colors.ink}"
+    rounded: "{rounded.slab}"
+    padding: "1rem"
+  mist-toggle:
+    backgroundColor: "rgba(224, 168, 62, 0.1)"
+    textColor: "{colors.gold-300}"
     rounded: "{rounded.pill}"
-    padding: "0.375rem 0.75rem"
-  pill-filter-active:
-    backgroundColor: "{colors.amber}"
+    height: "34px"
+    padding: "0 0.8rem"
+  mist-toggle-off:
+    backgroundColor: "transparent"
+    textColor: "#cbbda6"
+  search-field:
+    backgroundColor: "{colors.mist-100}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "0.375rem 0.75rem"
-  card-surface:
-    backgroundColor: "{colors.surface-light}"
-    rounded: "{rounded.organic}"
-    padding: "2rem 1.5rem"
-  input-search:
-    backgroundColor: "{colors.surface-light}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.input}"
+    rounded: "{rounded.slab}"
     padding: "0.625rem 1rem"
-  code-block:
-    backgroundColor: "{colors.honey-wax}"
-    rounded: "{rounded.organic}"
-    padding: "2.85rem 0.9rem 0.95rem"
-  tag:
-    backgroundColor: "rgba(233, 151, 0, 0.12)"
+  search-field-masthead:
+    backgroundColor: "#2e2219"
+    textColor: "#cbbda6"
+    rounded: "{rounded.slab}"
+    height: "38px"
+    width: "220px"
+  code-slab:
+    backgroundColor: "{colors.panel-bg}"
+    textColor: "{colors.panel-ink}"
+    rounded: "{rounded.slab}"
+    padding: "2.7rem 0.9rem 0.95rem"
+  filter-pill:
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "{rounded.code}"
-    padding: "0.0625rem 0.375rem"
-  dnd-input:
-    backgroundColor: "{colors.dnd-input}"
-    textColor: "{colors.oxblood}"
+    rounded: "{rounded.pill}"
+    padding: "0.375rem 0.75rem"
+  filter-pill-active:
+    backgroundColor: "{colors.gold-500}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+  bookmark-button:
+    backgroundColor: "transparent"
+    textColor: "{colors.muted-ink}"
+    rounded: "{rounded.pill}"
+    padding: "6px 12px"
+  bookmark-button-active:
+    backgroundColor: "{colors.gold-500}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+  handbook-container:
+    backgroundColor: "{colors.dnd-parchment}"
+    textColor: "{colors.dnd-heading}"
     rounded: "{rounded.hairline}"
-    padding: "0.5rem 0.75rem"
-  badge-fresh:
-    backgroundColor: "rgba(34, 197, 94, 0.12)"
-    textColor: "{colors.status-fresh-ink}"
-    rounded: "{rounded.pill}"
-    padding: "2px 10px 2px 8px"
-  badge-stale:
-    backgroundColor: "rgba(245, 158, 11, 0.12)"
-    textColor: "{colors.status-stale-ink}"
-    rounded: "{rounded.pill}"
-    padding: "2px 10px 2px 8px"
-  badge-outdated:
-    backgroundColor: "rgba(239, 68, 68, 0.12)"
-    textColor: "{colors.status-outdated-ink}"
-    rounded: "{rounded.pill}"
-    padding: "2px 10px 2px 8px"
-  bookmark-pill:
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "6px 12px"
-  bookmark-pill-active:
-    backgroundColor: "{colors.amber}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "6px 12px"
 ---
 
 # Design System: The Golden Forest
 
 ## Overview
 
-**Creative North Star: "The Gilded Grove"**
+**Creative North Star: "The Mistwood Clearing"**
 
-The site reads as a clearing at golden hour. Amber is the light that falls through the canopy; cream parchment is the page it lands on; oxblood is the ink. Everything else is paper, bark, and leaf. The system is warm before it is modern, and hand-bound before it is systematic: a reader should feel that a person cut the page edges, ruled the headings, and drew the dividers, not that a framework defaulted them.
+The Golden Forest is a clear reading clearing inside a dark, misty autumn wood: a bark-brown frame, morning-mist paper and one golden-leaf accent. It refuses the category default of a white docs shell with a soft seasonal skin. The frame is deep bark, the reading field is mist-pale, and the cycle of the year enters as one leaf mark, never as decoration spread across every surface.
 
-There is one page material and two inks. Light mode is a single sheet of pale cream paper lit from above: one soft amber light enters at the top edge and falls through the page before the first screen ends. Dark mode is the same room after sunset: near-black sepia with the same amber light from above. Body copy is ink on paper in both modes; amber never becomes text colour, because amber here is light, and light does not carry meaning.
+Light enters the system as the golden leaf: the same small leaf mark opens every h2, sits before the active nav, sidebar, breadcrumb and table-of-contents item, and closes the section divider between two warm hairlines. Bark holds the masthead, the trunk rail, the code slab and the home threshold; the mist field carries the prose. The author's own forest photograph (`sdr-forest-01.jpg`) is held as a dark threshold on the home page and as a masked canopy in the right margin, with fog gradients confined to the frame and margins so the reading column itself stays flat.
 
-The system runs two registers. The default register is the garden: calm, reading-first, one column, with craft concentrated in four recurring artifacts (the ruled h2, the SVG page divider, the honey-wax code panel, and the grove tile). The second register is the tabletop handbook, activated only under the D&D route classes: parchment texture, drop caps, small-caps first lines, and the ScalySans/MrEavesRemake faces. These two registers share the same amber and the same paper instinct, which is why the site feels coherent rather than assembled.
+The system runs two registers. The default register is the clearing: calm, reading-first density with Bricolage Grotesque headings and a system reading face at 16px on a 26px line. The second register is the tabletop handbook, activated only under the D&D route classes: parchment, drop caps, small caps and the ScalySans/MrEavesRemake faces. It is intentionally quarantined and retained unchanged so its own material rules never leak into the clearing.
 
 **Key Characteristics:**
 
-- Amber primary with a seven-step ramp plus darker link inks; oxblood heading ink in light mode, amber heading ink in dark mode.
-- Warm, low-opacity shadows tinted amber (never neutral grey) on paper sheets.
-- Irregular compound corner radii for anything that reads as a cut sheet, a plaque, or a grove tile.
-- Reading-first density: 16px body at 1.625 line height, 280px sidebar, one content column.
-- Craft artifacts over ornament: SVG divider, ruled h2, lit honey-wax code panel, grove tile with a fading gold foot.
-- Motion is a sheet being handled, never a flourish: 0.15s state shifts, 0.2s lifts (tiles rise 2px), and one 1s circular clip-path reveal when the room goes dark; the reading bar is scroll-linked, not timed.
-- Handbook sub-theme that is explicitly scoped to a route and never leaks.
+- Deep-bark structural frame (`--wood-950` through `--wood-500`) around a morning-mist reading field (`--mist-50` through `--mist-400`), with one golden-leaf accent (`--gold-300` through `--gold-800`); links use rust ink (`--rust-700`), not the accent fill.
+- Bricolage Grotesque (self-hosted, weights 500-800) for h1/h2/h3 and display; system UI for body at 16px/26px (1.625); Source Code Pro 350 for code; Roboto 300/325 for tables and TOC.
+- Layout: 64px masthead, 280px trunk rail, 660px docs column capped at 33rem for direct prose, and a right-hand reading rail; the home threshold is a full-bleed misty canopy photograph (`sdr-forest-01.jpg`) with dark bark gradient overlays.
+- Matte 8px slabs and hairlines with warm umber shadows, never glass and never backdrop blur; radii stay at 3px hairline, 4px chip, 6px control, 8px clearing, 9999px pill.
+- Signature silhouettes: golden leaf mask `/img/mistwood-leaf.svg`, section divider `/img/mistwood-divider-light.svg` (dark variant `/img/mistwood-divider-dark.svg`), and matte 8px clearing cards.
+- Motion is calm and short: 0.15s state shifts, 0.2s ease-in-out lifts, 0.2s sidebar, a 1s circular clip-path view transition for the theme toggle, and 0.35s mist opacity changes; the reading-progress bar is a CSS scroll timeline.
+- The D&D handbook register is scoped to `html[class*="-doc-id-DnD/"]` and `html[class*="docs-doc-id-Games/DnD/"]`, and never leaks into the clearing.
 
 ## Colors
 
-A two-hue system, amber light and oxblood ink, resting on warm paper and a sepia dusk.
+One palette, two fields: deep woody bark for structure, morning mist for reading, and golden leaf as the single interactive accent. Rust ink carries links; status hues only ever express freshness.
 
 ### Primary
 
-- **Autumn Amber** (#e99700): the site's `--ifm-color-primary`. It is the light of the place: active states, focus borders, the lantern dot on the code panel, the reading-progress bar, and the accent on hover. It is the only hue allowed to mean "interactive", and it is never a heading or body colour.
-- **Lit Amber** (#ffa601, #ffaa0d, #ffb630): the light steps. Inline code in dark mode (#ffa601), dark-mode links, focus rings and hover (#ffb630). It is the light that lands on a dark surface, so it is never a fill carrying text. It also colours syntax numbers (#ffa601) and keys (#ffb630) in dark code blocks.
-- **Heading Amber** (#c68000): `--ifm-heading-color-dark`, the only heading colour in dark mode. It is a Bark Amber step rather than a Lit Amber one: at h2 size 5.87:1 is comfortably enough, and the quieter step keeps headings from out-shouting the links beneath them.
-- **Bark Amber** (#d28800, #c68000, #a36a00): the dark steps. Grove tile hover border (#d28800), plaque gradient top (#c68000), plaque frame and Mermaid node and edge ink in light mode (#a36a00). #c68000 does double duty as Heading Amber.
-- **Link Ink** (#8f5d00, hover #7a4f00; dark #ffb630, hover #ffc45c): the dedicated link family, darker than the amber ramp so links clear AA on paper (the light link is 5.39:1). It is ink for interaction, never a fill.
+- **Golden Leaf** (`--gold-500` #d79a32; Infima primary `--ifm-color-primary` #c88f2c, which is `--gold-600`): active leaf marks, the reading-progress gradient end, active filter and bookmark fills, mobile drawer accents, the one highlighted Mermaid node.
+- **Lit Leaf** (`--gold-300` #f0c56e): active and hover text on bark, panel title ink, footer links, Mermaid-lit text on bark.
+- **Leaf Ramp** (`--gold-400` #e0a83e, `--gold-600` #c88f2c, `--gold-700` #9b6b1b, `--gold-800` #7e5714): leaf marks on the rail, hover borders, progress start, primary hover states.
 
 ### Secondary
 
-- **Oxblood Ink** (#58180d): the light-mode heading colour and the handbook's header text; inside the handbook route links also follow it. It is the system's second voice: authoritative, printed, never a hover or focus colour outside that register.
-- **Oxblood Rule** (#9c2b1b): the handbook's horizontal-rule accent. Decorative only, and scoped to the handbook register.
-
-### Tertiary
-
-- **Leaf Trio** (#d32f2f, #e99700, #388e3c): red, amber and green leaves standing in for window controls on full-width terminal frames (`.terminal-window`). These three appear nowhere else as a triad. The red and green are not semantic.
+- **Rust Link** (`--rust-700` #6f3c15): light-mode links and inline code ink, 7.17:1 on the mist field. Hover deepens to **Rust Hover** (`--rust-800` #4d290d); `--rust-600` #8b4a23 is the Mermaid chart rust and stronger warm border.
 
 ### Neutral
 
-- **Parchment Page** (#fffaeb): the light-mode page field.
-- **Parchment Shade** (#f8e9c8): the sidebar collapse hover, the active breadcrumb chip, and Mermaid node fills.
-- **Parchment Edge** (#fae5b6): the lightest parchment step. Retired from the page field when the edge gradient became the canopy glow; it survives as the Mermaid activation fill.
-- **Reading Ink** (#2a2010): light-mode body copy. Near-black with a brown bias so it sits in the paper rather than on top of it.
-- **Garden Muted** (#6b6152 light, #a89b82 dark): secondary copy on the homepage (tagline, garden blurb, entry counts, workbench blurbs).
-- **Gold Rule** (#c9ad6a): the h2 underline, the handbook's footnote and TOC rules, the honey-wax panel frame, and the Mermaid cluster frame in light mode. Structural, 2px, full width.
-- **Sepia Dusk** (#170f00) and **Night Parchment** (#d4c4a8): the dark-mode page field and body copy, and the Mermaid plate field and labels in dark mode.
-- **Forest Floor** (#2b2b2b): the terminal-window body in dark mode and a dark step in the Mermaid chart scale; the code panel is honey wax, not forest floor.
-- **Infima Surface** (#ffffff light, #242526 dark): the card, navbar and dashboard fill used across tiles and widgets; it sits above the parchment page field.
-- **Ledger Stripes** (#f8f9fa / #e9ecef light, #242526 / #2c2e30 dark): alternating table rows.
-- **Tambour Edge** (#fcefd4 in light, #533800 in dark): the navbar's own 1% edge stop, kept after the page's edge gradient retired, because the navbar sits one plane above the sheet. The light stop also serves as the Mermaid note chip.
-- **Footer Slate** (#1b2127): the footer's dark-register surface, wired to `footer--dark`. The footer style is currently unset in config, so the live footer renders on Infima's emphasis surface with a 10% `#404040` gradient stop at the top.
-- **D&D Parchment** (#fcf5e5), **D&D Input** (#fdf1dc), **D&D Gold** (#c9a84c), **D&D Brown** (#8b6f47), **D&D Accent** (#e69a28): the handbook register's paper, field, border and accent colours in light mode. Its ink is not invented either: **Oxblood Ink** is the heading colour, and the trio #3a2a1a / #5a4a2a / #8b6d52 carries body, secondary and muted text. Dark mode swaps the paper to #1a1612, the field to #2a2010, the gold border to #7a5c30, the brown to #5a4a2a, and lifts muted text to #a89968.
-- **Handbook Vellum** (#eee5ce), **Handbook Wash** (#e0e5c1), **Handbook Rule** (#c0ad6a), **Handbook Caption** (#766649): the print-source colours the handbook register inherits. Handbook Rule is a separate, slightly greener gold than Gold Rule (#c9ad6a): it edges inline code and holds handbook header underlines, while the h2 rule and the footnote rule stay on Gold Rule.
-
-### Status Hues
-
-A closed, separate family. These exist only to encode freshness, never to decorate:
-
-- **Fresh Green** (#22c55e at a 12% tint, label #146c34): used by the freshness badge, the stale-content dashboard and the copy-success state.
-- **Stale Amber** (#f59e0b, label #96450a) and **Outdated Red** (#ef4444, label #b91c1c): the same treatment in the other two statuses.
-- The hue is a fill and a dot colour only. Labels read from `--status-*-ink`, which is dark enough to clear 4.5:1 against the badge's own tint (5.32 to 5.86); the bright hue manages 3.97 to 4.42 on the same surface and is never label text.
-- Dark mode lightens every one of them (#4ade80 / #fbbf24 / #f87171 at a 15% tint over the sepia field, labels #86efac / #fcd34d / #fca5a5).
+- **Deep Bark** (`--wood-950` #17100c, `--wood-900` #221911, `--wood-800` #2b1f16, `--wood-700` #3a2b20, `--wood-600` #5a3e2a, `--wood-500` #7a5a40): masthead `#221911` (`--wood-900`), trunk rail and mobile drawer `#2b1f16` (`--wood-800`), footer `#1a130e`, terminal header `--wood-700` to `--wood-800`, text on bark `#d9cebd` and brand `#f3ead9`. Frame hairlines are `rgba(224, 168, 62, 0.18)` to `0.28`.
+- **Morning Mist** (`--mist-50` #f6f3ec, `--mist-100` #f0ece3 surface, `--mist-200` #e8e3d8 page, `--mist-300` #d8d1c3, `--mist-400` #c1b6a4): page field `#e8e3d8` with warm fog gradients that stay in the frame, surface `#f0ece3`, card `#f2eee5`.
+- **Ink and Hairlines**: reading ink `#241b14`, heading ink `#2b1e13`, muted ink `#5e4c3b`; hairlines `rgba(90, 65, 47, 0.22)` and strong `rgba(90, 65, 47, 0.34)`; table stripes `rgba(90, 65, 47, 0.055)`.
+- **Bark Panel**: code slab `#1f1711` with ink `#e8dfd0` and the Mistwood syntax ramp: plain `#e8dfd0`, key `#f0c56e`, string `#d9ad7a`, number `#b9c48f`, function `#f4d59a`, comment `#9f917e`.
+- **Sepia Dusk (dark mode)**: page `#170f00`, surface `#1e1508`, card `#211810`, body `#d4c4a8`, headings `#c68000`, links and focus `#ffb630` (hover `#ffc45c`), muted `#b3a386`, panel `#241a0a` with ink `#d4c4a8`; dark hairlines `rgba(134, 115, 71, 0.35)` / `0.55`.
+- **Status inks**: fresh `#146c34`, stale `#96450a`, outdated `#b91c1c` in light mode; `#86efac`, `#fcd34d`, `#fca5a5` in dark mode. Tints are 12% behind the label in light mode and 15% in dark mode.
+- **Focus**: light `--focus-ring` `#7a4512`; dark `--focus-ring` `#ffb630`. Masthead and trunk rail focus rings use `--gold-300`.
+- **D&D Handbook (quarantined)**: `--HB_Color_*` (#EEE5CE, #E0E5C1, #C0AD6A, #9C2B1B, #58180D, #F2E5B5, #766649) and `--dnd-*` (#fcf5e5 parchment, #fdf1dc input, #e69a28 accent, #c9a84c gold border, #58180d heading, #3a2a1a primary ink, #5a4a2a secondary, #8b6d52 muted, #8b6f47 border brown), with dark overrides (#1a1612, #2a2010, #a36a00, #7a5c30, #ffb630, #d4c4a8, #c9ad6a, #a89968, #5a4a2a). Retained unchanged and scoped to `html[class*="-doc-id-DnD/"]` and `html[class*="docs-doc-id-Games/DnD/"]`.
 
 ### Named Rules
 
-**The Two Inks Rule.** Amber is light; ink is text. Body copy is never amber and never a link colour. If a passage needs emphasis, it gets weight or oxblood, not the accent.
+**The One Accent Rule.** Golden leaf is the only interactive hue. Links use rust ink, active states use the golden leaf as a mark or a warm tint, and hover shifts to rust ink or a warm gold. Adding a fourth accent hue breaks the world.
 
-**The Canopy Light Rule.** Amber enters the page once, as a single radial at the top edge that has faded out before the first screen ends. No page-scale gradient is painted on a surface; the honey-wax code panel's inset light wash is the one sanctioned exception, because it is a lamp inside the field.
+**The Frame-and-Field Rule.** Bark is structure and mist is paper: bark never becomes a reading surface, and mist never becomes a frame. The single reading field stays flat; fog gradients and the canopy photograph are confined to the frame, the margins and the home threshold.
 
-**The One Accent Rule.** Amber is the only interactive hue. Oxblood, the leaf trio, and the ledger greys never become hover or focus colours. Adding a fourth accent hue breaks the world.
-
-**The Status-Only Green Rule.** Green appears in this system only as a freshness signal, always as a 12% tint in light mode (15% in dark) behind an ink label. It never becomes a bullet, a highlight, an illustration fill, or a success message elsewhere.
+**The Status-Only Rule.** Fresh, stale and outdated hues only express freshness, always as a tinted label with dark ink. They never become decoration, alerts or selection colours elsewhere.
 
 ## Typography
 
-**Body Font:** system UI stack (`-apple-system`, `Segoe UI`, `Roboto`, `Helvetica`, `Arial`)
-**Mono Font:** Source Code Pro (with Consolas, Ubuntu Mono, Menlo, DejaVu Sans Mono)
-**Table / TOC Font:** Roboto, declared through `@font-face` in `custom.css`, at 300 for table cells and 325 for the table of contents
-**Handbook Fonts:** BookInstanity (body), MrEavesRemake (headings), ScalySans (quotes, tables), ScalySansSmallCaps (admonition heads), SolberaImitationRemake (drop caps)
-
-**Character:** The default register is deliberately unglamorous. A system UI face at 16px carries the reading load so the paper, the rules and the amber can do the styling; a 350-weight mono makes code feel etched rather than typed. The handbook register supplies the only genuinely decorative type in the system, and it earns that by being quarantined behind a route.
-
-Roboto is the one quiet exception to the system stack, and it is a deliberate one: the table and the right-hand contents list are dense reference furniture rather than prose, so they get a real drawn face at a lighter weight instead of the OS default. Everything read as a sentence stays on the system stack.
-
-Antialiasing is on site-wide: `html` and `body` carry `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale`, so the system stack sits as ink on the paper rather than blur.
+**Display / Body / Label-Mono Fonts:** Bricolage Grotesque (self-hosted from `/fonts/mistwood/`, weights 500-800) for h1, h2, h3 and display; a system UI stack for body copy at 16px/26px; Source Code Pro at weight 350 for code; Roboto at 300/325 for tables and the table of contents. Bricolage gives the masthead and headings a compact, slightly narrow grotesque voice; the reading face stays neutral and platform-native so a deep article reads like a plain document.
 
 ### Hierarchy
 
-- **Display** (700, 32px/40px; home title clamp(2rem, 3.6vw, 2.9rem)/1.04, -0.025em): the page h1 and the home title. Light mode oxblood, dark mode `#c68000`.
-- **Headline** (600, 24px/32px): section h2. Always paired with a full-width 2px gold rule underneath. It is the single most repeated visual signature in the whole site.
-- **Title** (600, 18px/26px): h3. Tight margins, no rule, no case change.
-- **Body** (400, 16px/1.625): all prose and lists. Line height is the point: 26px against a 16px face. Tables inherit the size but not the face.
-- **Label** (700, 0.85rem, uppercase): h4 only. The one place the system shouts quietly.
-- **Mono** (350, 16px/1.5): code blocks and inline code. Weights stay under 450 even for emphasis, because a bold mono breaks the etched feel.
-- **Table / TOC** (300 and 325, 16px): dense reference furniture. Roboto rather than the system stack, and never above 325 so it reads as annotation beside the prose.
-- **Handbook Quote / Table** (400, ScalySans): blockquotes and stat tables inside the D&D route.
-- **Handbook Small Caps** (400, ScalySansSmallCaps): admonition heads; `::first-line` on a handbook opening paragraph uses the small-caps variant.
-- **Handbook Drop Cap** (400, SolberaImitationRemake at twice the h1 size): the floated first letter of the first paragraph after a header, filled with a -45deg three-stop `#322814` -> `#998250` -> `#322814` gradient through `background-clip: text`.
+- **Hero** (Bricolage Grotesque, 700, `clamp(2.9rem, 5.6vw, 4.85rem)`, 0.98, -0.035em): only the home threshold title.
+- **Display / h1** (Bricolage Grotesque, 700, `clamp(2rem, 4vw, 2.75rem)`, 1.06, -0.03em): page titles; balanced wrapping.
+- **Headline / h2** (Bricolage Grotesque, 650, 1.55rem/1.16, -0.02em): section headings, preceded by the golden leaf mark (`0.62em` by `0.78em`) in the clearing; D&D pages keep their ruled handbook heading.
+- **Title / h3** (Bricolage Grotesque, 600, 1.18rem/1.28, -0.01em): subsections, no rule and no case change.
+- **Body** (system UI, 400, 16px/26px, 1.625): prose, lists and cells; direct paragraphs, lists and blockquotes cap at 33rem (~74 characters) while tables, cards and code keep the 660px column.
+- **Label / h4** (system UI, 700, 0.85rem, uppercase): small labels. Table headers are 0.68rem, 700, tracking 0.09em, muted ink; breadcrumb and tag labels use 0.68rem-0.7rem, 700, tracking 0.06em-0.1em.
+- **Mono** (Source Code Pro, 350, 16px/1.5): code panels and inline code; inline code uses the 90% `--ifm-code-font-size`; strong code is 450, never above.
+- **Table** (Roboto, 300): table cells only, never prose; strong table text is 450.
+- **TOC** (Roboto, 325): right-hand table of contents only.
+- **Handbook** (quarantined): BookInstanity body, MrEavesRemake headings, ScalySans blockquotes, ScalySansSmallCaps admonition heads and first lines, SolberaImitationRemake drop cap; all only inside the D&D route classes.
 
 ### Named Rules
 
-**The 16/26 Rule.** Body copy is 16px on a 26px line (1.625). A 110% base was tried and replaced; do not reintroduce it. Long-form reading quality is the site's most load-bearing visual decision. Note the mechanism: `--ifm-font-size-base` is declared twice, as `110%` in `custom.css` and as `16px` in `custom-narrow-styles.css`, and the second wins only because that file is imported last. The same applies to the system UI stack, which shadows an unused `"Open Sans"` declaration a few lines earlier. The computed value is the only one that counts; the earlier declarations are dead weight, not a second opinion.
+**The 16/26 Rule.** Body copy is 16px on a 26px line (1.625). Direct paragraphs, lists and blockquotes are capped at 33rem (~74 characters) so the reading measure never stretches to the full 660px column; tables, cards and code keep the full column.
 
-**The Handbook Quarantine Rule.** BookInstanity, MrEavesRemake, ScalySans, the drop cap and the small-caps first line apply only inside `html[class*="-doc-id-DnD/"]` (and its `docs-doc-id-Games/DnD/` twin). They never appear on a dashboard, a landing page, or a general article.
+**The Display-and-Reading Rule.** Bricolage Grotesque (500-800) is the display voice for h1-h3 and the masthead wordmark; system UI is the reading voice for prose at 16/26; Source Code Pro 350 is code; Roboto 300/325 is tables and TOC. Do not set prose in Bricolage or headings in Roboto.
 
-**The Two-Weight Rule.** Reading text uses 400, emphasis 450 to 700, and mono never exceeds 450. Weight is the system's emphasis tool; colour is not.
+**The Handbook Quarantine Rule.** BookInstanity, MrEavesRemake, ScalySans, ScalySansSmallCaps, SolberaImitationRemake, the drop cap and the small-caps first line apply only inside `html[class*="-doc-id-DnD/"]` (and its `docs-doc-id-Games/DnD/` twin). They never appear on a dashboard, a landing page, a search result or a general article.
 
 ## Layout
 
-One content column inside Infima's docs frame: a 280px sidebar (hideable, 0.2s cubic-bezier(0.08, 0.52, 0.52, 1) width transition), a right-hand table of contents on a 2px gold rail (#c9ad6a light, rgb(134, 115, 71) dark) with hanging-indent entries, and a single measure in between. The page reads as a printed sheet, so there is no multi-column prose, no cards-in-a-grid inside an article, and no side-bleed illustrations in body flow.
+Docs pages sit in a three-part frame: a 64px deep-bark masthead, a collapsible 280px trunk rail on the left, and a fluid content area with a 660px maximum docs column plus a right-hand table-of-contents rail. The content column is capped at 660px (`.theme-doc-markdown`); direct prose paragraphs, lists and blockquotes cap at 33rem, while tables, cards and code keep the full 660px. The masthead holds the cream tree logo and Bricolage wordmark at left, Documents / Tags / Add content with a golden leaf before the active item, and the Mist control, GitHub link, theme toggle and DocSearch button at right. On docs pages the breadcrumb, tag row (`.mist-tags`), h1, opening prose, leaf-marked h2s and two-column clearing cards fill the first viewport; the right rail marks the active section with a golden leaf.
 
-Vertical rhythm is generated rather than declared: h2 and h3 top margins are computed from Infima's rhythm variables divided by 3, which keeps section breaks tight enough that a long technical article does not feel like a series of pages. Paragraph bottom margin is halved (0.5em) and list paragraph margin reduced to 0.25em, so dense reference material stays scannable.
+The home page opens with a full-bleed threshold: the author's own canopy photograph (`sdr-forest-01.jpg`) under dark bark gradient overlays, a 660px copy block and three trail links (Docs, Tutorial, Journal). Below it, the clearing holds a ruled "Start here" three-column row, a two-column ledger "Index", and "Workbenches" as a three-across ruled link grid. The margin canopy (`.mist-margin`) is fixed at the lower right at `min(31vw, 470px)` by `min(62vh, 560px)` and fades out when the mist is cleared.
 
-Section separators are a full-width 20px-tall SVG (`/img/divider-02.svg`) on `hr`, never a border line. Tables are full-width, borderless, zebra-striped through `--bg-table-row-odd` / `--bg-table-row-even`, with 0.5em horizontal cell padding and no outer frame.
-
-The homepage is a herbarium sheet, not a hero banner. A two-column masthead splits a photograph plate on the left (`minmax(0, 1.05fr)` against `minmax(0, 1fr)`, `3rem 3.5rem` gap): the plate is `min-height: 27rem`, the forest photograph at `background-position: 50% 45%`, and a stacked cool-brown plate shadow; the copy column carries the title, a muted tagline, three quick pills (Docs, Tutorial, Journal), a garden blurb capped at 66ch, and a "Start here" list ruled by 1px hairlines (`rgba(201, 173, 106, .5)` light, `rgba(134, 115, 71, .45)` dark). Below it, the Index is a two-column ledger (CSS columns, `3rem` gap) of ruled entries with a heading-ink title, tabular count and muted blurb; the Workbenches are a three-across `auto-fit minmax(min(19rem, 100%), 1fr)` grid of ruled links. The page uses `--muted` (#6b6152 light, #a89b82 dark) for secondary copy and tints text selection amber at 35%. Below 996px the masthead collapses to one column with a 20rem plate; below 768px the page padding tightens, the plate drops to 15rem and the ledger becomes one column.
-
-The docs introduction uses the "canopy glow" layout: a split hero (`minmax(0, 1fr) 260px`, `2.5rem` gap) with a sepia-washed tree illustration (`opacity: .55`, `sepia(1) saturate(2.2) hue-rotate(-12deg)`), followed by a two-column grove of grove-tile cards. Below 860px the hero stacks and the illustration caps at 220px; below 640px the grove cards go single column.
-
-Motion runs on a small set of speeds and no more. State changes (pill borders, tag tints, focus) are 0.15s ease. Shadow lifts, border shifts and the tile's 2px rise are 0.2s ease-in-out (dashboard widget cards use 0.15s). Tab panels slide over 0.3s ease-in-out. The sidebar is 0.2s `cubic-bezier(0.08, 0.52, 0.52, 1)`. The only long move in the system is the dark-mode toggle, which wraps the theme swap in a View Transition and reveals the new sheet with a 1s circular clip-path growing from the centre to 150%, on a hand-tuned exponential-out curve (`--expo-out`).
-
-A 3px amber reading-progress bar is pinned to the very top of the viewport on docs and blog post pages, growing with scroll position. It is pure CSS: `animation-timeline: scroll(root block)` inside an `@supports` guard, with no JS, and stays hidden on browsers without scroll-driven animations. It is a position indicator, so it is kept under `prefers-reduced-motion`.
-
-## Elevation & Depth
-
-This is a paper system. Surfaces are sheets lying on a desk, so depth is expressed as a warm shadow under the sheet rather than as glass, glassmorphism, or layered tonal planes. Paper sheets - grove tiles, pagination links, notes - cast amber-tinted shadows: grove tiles rest at `0 1px 4px rgba(163, 106, 0, .12)` and lift to `0 5px 14px rgba(163, 106, 0, .7)` with a 2px rise; pagination links rest at `0 2px 14px rgba(163, 106, 0, .4)` and lift to the same hover value. Neutral black is reserved for the handbook container, the homepage photograph plate, the legacy generic Card hover, and small dashboard widget lifts, where amber would read as a glow instead of a lift.
-
-Two artifacts go further than a drop shadow. Admonitions and pagination links cast a pair of skewed pseudo-element shadows (a page peeling at both bottom corners) that contract on hover, so the sheet appears to settle rather than float. The handbook container instead draws inset gold hairlines at top and bottom, using shadow as bookbinding rather than as lift.
-
-### Shadow Vocabulary
-
-- **Paper rest** (`0 2px 14px rgba(163, 106, 0, .4)`): the default floating state for pagination links and notes.
-- **Grove tile rest** (`0 1px 4px rgba(163, 106, 0, .12)`): doc cards and tiles at rest, inside their 1px gold hairline.
-- **Grove tile hover / Paper hover** (`0 5px 14px rgba(163, 106, 0, .7)`): lifted tile or pagination link, 0.2s ease-in-out, paired with a 2px rise on tiles.
-- **Card hover, light** (`0 3px 6px #0003`) and **Card hover, dark** (`0 3px 6px #AAA3`): the legacy generic Card component hover outside the grove-tile override.
-- **Dashboard card hover** (`0 4px 16px rgba(0, 0, 0, .08)`; dark `0 4px 20px rgba(0, 0, 0, .3)`): dashboard widget cards such as tool cards, on a 0.15s ease.
-- **Handbook binding** (`0 6px 12px rgba(0, 0, 0, .3)` plus inset 4px/5px gold and oxblood hairlines): the D&D parchment container. Dark mode deepens the outer shadow to .5.
-- **Home plate** (`0 1px 2px rgba(23, 15, 0, .2), 0 18px 34px -22px rgba(23, 15, 0, .55)`): the homepage forest photograph plate.
-- **Admonition curl** (`0 5px 14px rgba(163, 106, 0, .7)` at rest, contracting to `0 2px 14px rgba(163, 106, 0, .4)` on hover): skewed pseudo-element pair under admonitions.
+Breakpoints: 996px compacts the masthead (icon-only Mist and search, GitHub hidden) and shortens the home threshold and margin canopy; 768px collapses the home rows to one column and tightens the title clamp; 860px collapses the intro hero; 640px makes the intro grove full width; 520px handles the reading-list grid. Spacing follows a 4 / 8 / 16 / 24 / 40 px rhythm, with 1.5rem block margins for code, admonitions and dividers.
 
 ### Named Rules
 
-**The Warm Shadow Rule.** If a shadow falls on a paper sheet, it is `rgba(163, 106, 0, ...)`. Neutral black shadows are the exception for the handbook container, the homepage photograph plate, the legacy Card hover, and small dashboard widget lifts; they are never the default.
+**The Two-Measure Rule.** The structural column is 660px for tables, cards and code; direct prose is 33rem (~74 characters). Never narrow the column to fix line length and never widen prose to fill it.
 
-**The Settle Rule.** Hover does not scale, bounce or glow. It lifts a tile at most 2px and swaps the shadow from rest to lifted over 0.2s ease-in-out (0.15s on dashboard widgets). Motion in this system is a sheet being picked up, nothing faster.
+## Elevation & Depth
+
+The system is matte and flat-framed: no glass, no `backdrop-filter`, no glowing borders. Depth comes from tonal layering (bark frame over mist field, card surface over mist page) and a small set of warm umber shadows. Resting clearing cards and pagination links sit on `0 2px 10px rgba(46, 32, 18, 0.14)`; hover lifts them to `0 8px 22px rgba(46, 32, 18, 0.26)` with a 2px rise (1px on pagination). The bark code slab and terminal window use `0 16px 30px -24px rgba(20, 14, 9, 0.8)` plus a top inset highlight; the code slab also carries one inset golden glow from the top-left. Dark mode swaps the paper shadows to black (`0 2px 10px rgba(0, 0, 0, 0.35)` rest, `0 8px 22px rgba(0, 0, 0, 0.55)` hover). The home threshold gets its depth from the photograph and gradient overlays, never from text shadows. The D&D handbook container keeps its own binding shadow, quarantined.
+
+**Shadow Vocabulary:**
+
+- **Paper Rest** (`--shadow-paper-rest`: `0 2px 10px rgba(46, 32, 18, 0.14)`): clearing cards, doc cards, pagination links at rest.
+- **Paper Hover** (`--shadow-paper-hover`: `0 8px 22px rgba(46, 32, 18, 0.26)`): clearing cards, doc cards and pagination on hover or focus-within.
+- **Bark Slab** (`0 16px 30px -24px rgba(20, 14, 9, 0.8)`, inset `0 1px 0 rgba(255, 240, 210, 0.06)`): code blocks and terminal windows; dark mode `0 20px 36px -28px rgba(0, 0, 0, 0.9)`.
+- **Paper Rest Dark** (`0 2px 10px rgba(0, 0, 0, 0.35)`): dark-mode rest shadow.
+- **Paper Hover Dark** (`0 8px 22px rgba(0, 0, 0, 0.55)`): dark-mode hover shadow.
+- **Handbook Binding** (`0 6px 12px rgba(0, 0, 0, 0.3)` plus inset accent and heading bands; dark `0.5`): D&D handbook container only, quarantined.
+
+### Named Rules
+
+**The Matte Shadow Rule.** Shadows on the clearing are matte warm umber (`rgba(46, 32, 18, ...)`) and never glassy. Dark mode swaps them to black. The only exceptions are the quarantined D&D handbook binding, which keeps its own shadow.
+
+**The Settle Rule.** Hover does not scale, bounce or glow. It lifts a card at most 2px (pagination 1px) and swaps the shadow from rest to hover over 0.2s ease-in-out; state colour changes run 0.15s ease. Motion is a slab being set down, nothing faster.
 
 ## Shapes
 
-Form language is irregular by intent. The signature radius is the compound `28px 12px 35px 15px`: four deliberately different corners that make a rectangle look cut by hand. It belongs to the code panel, admonitions, terminal frames, and the grove tiles (doc cards, DocCardList cards and intro grove cards alike), and it is what most distinguishes the site from a stock Docusaurus theme.
+Radii are few and matte: 3px for hairlines, inline code, the code title tab and shared tags; 4px for chips, breadcrumb links and keycaps; 6px for trunk-rail menu links and the mobile drawer Mist row; 8px for clearing cards, panels, code slabs, admonitions, pagination links, search fields, mobile TOC and Mermaid node corners; 9999px for pills (Mist control, filter pill, bookmark button, status badge). No organic compound radius remains anywhere in the clearing. Borders are 1px hairlines in warm brown or gold; the navbar and footer carry a gold hairline, cards rest on `--hairline`, and the trunk rail and sidebar separate on `rgba(224, 168, 62, 0.18)`.
 
-Everything else is a hairline, a small control radius, or a pill. Handbook inputs use a 3px radius, inline code and tags 4px, standalone buttons and copy controls 6px, Infima surfaces 0.4rem, standalone search fields and accordions 8px, dashboard widget cards 12px, and filters and badges are fully round at 9999px. The 12px dashboard step is the one middle-radius exception; reading artifacts never use it. Borders are almost always 1px or 2px and amber- or gold-derived; heavy frames are replaced by the honey-wax panel's floating caption pill and its lit top edge.
+Signature silhouettes: the golden leaf mask (`/img/mistwood-leaf.svg`) precedes every clearing h2 and marks active navigation, the active sidebar page, the active breadcrumb and the active TOC item; the section divider (`/img/mistwood-divider-light.svg`, dark `/img/mistwood-divider-dark.svg`) replaces `hr` with two fading hairlines and a central leaf; the terminal window wears a bark header bar with three golden leaf marks; Mermaid diagrams use 8px rounded nodes with hairline edges. The D&D handbook container retains its own square-bound parchment geometry and red rule, quarantined to its routes.
 
-Recurring silhouettes: the three-leaf control cluster on terminal frames (18px leaves, 20px apart), the full-width gold rule under every h2, the hand-drawn divider on `hr`, the handbook's four small circles at the corners of a blockquote, the fading gold foot hairline on grove tiles, and the 7px lantern dot on the honey-wax caption pill. A new artifact should reuse one of these before inventing a new shape.
+### Named Rules
+
+**The Slab-and-Hairline Rule.** Shapes are matte 8px slabs, 3-6px controls, 9999px pills and 1px hairlines. Never reintroduce organic compound radii, parchment cut edges or glass panels in the clearing.
+
+**The Golden Leaf Rule.** The leaf mark is the one recurring ornament: it opens h2s and marks the active state in navigation, sidebar, breadcrumb and TOC, and it sits at the centre of the section divider. Do not replace it with emoji, generic icons or a full-width underline.
 
 ## Components
 
-Components here are quiet: they are mostly a hairline, a pill, or a sheet. The personality lives in the signature artifacts.
+**Masthead.** A 64px deep-bark bar (`#221911`) with a 1px gold hairline bottom, the cream tree logo (30px, filtered to cream) and Bricolage wordmark at left, and Documents / Tags / Add content at left-centre. Active nav link turns `--gold-300` with a golden leaf before it; hover turns `--gold-300`; focus rings use `--gold-300`. The right side holds the pill Mist control, GitHub mark, theme toggle (circular view-transition reveal) and a 38px x 220px DocSearch button in `#2e2219` with `#cbbda6` ink, an 8px radius and a 1px gold-tinted border. At 996px and below the bar compacts to a 26px logo, icon-only Mist (36px round) and search, and moves GitHub into the drawer.
 
-### Buttons
+**Search Field.** Two forms. The standalone field (`.shared-search-input`) fills with card surface, 1px strong hairline, 8px radius, `0.625rem 1rem` padding, 16px text; focus switches the border to `--focus-ring` with no glow; placeholder is `--muted-ink`. The masthead DocSearch button uses the dark bark treatment above: 38px height, 220px minimum width, `0 10px 0 13px` padding, `#2e2219` fill, hover `#37291d` and a brighter gold border, keycaps 20px in a 4px radius.
 
-- **Shape:** Infima defaults, 0.4rem radius. The system barely uses buttons; primary actions are links and pills.
-- **Primary:** there is no dedicated primary button component. Calls to action are amber-family links (`--ifm-link-color` = Link Ink, hover Link Ink hover) or filter and bookmark pills. The one stock Infima primary button (`button--primary button--lg`) appears on the D&D ability roller as a tool control inside the handbook route.
-- **Hover / Focus:** colour and shadow transitions run 0.15s to 0.2s ease. Focus-visible uses a 2px `--focus-ring` outline with 2px offset. The ring is `#8f5d00` (5.39:1) on paper and `#ffb630` (10.85:1) in dark mode; amber at #e99700 is only 2.26:1 and is never a focus colour.
+**Mist Control.** A pill button in the masthead (`button.mist-toggle`) with an inline fog icon and the label "Mist": 34px height, `0 0.8rem` padding, 1px `rgba(233, 196, 116, 0.35)` border, `rgba(224, 168, 62, 0.1)` fill and `--gold-300` ink. Hover deepens the fill and brightens to `#f8d996`; focus-visible is a 2px `--gold-300` ring; `aria-pressed="false"` drops the fill and uses `#cbbda6` ink. Clicking toggles `html.mist-cleared`, which removes the mist gradients and margin canopy, and persists in `localStorage` under `mist-cleared`. At 996px and below it is icon-only in the bar and a labelled row inside the mobile drawer.
 
-### Chips
+**Trunk Rail.** The docs sidebar is a 280px deep-bark column (`#2b1f16`) with a 1px gold-tinted right border. Menu links sit in 6px-radius rows with `0.36rem 0.6rem` padding, `#d9cebd` ink, hover `rgba(224, 168, 62, 0.1)` fill and `#f0d08a` ink; category labels are `#efe5d4`. The active page (`aria-current='page'`) turns `--gold-300`, gets the golden leaf before its label and a `rgba(224, 168, 62, 0.16)` row wash; other active ancestors stay labelled in `--gold-300`. The collapse button is a ruled row (gold hairline top, uppercase 0.85rem label, 44px height) with gold chevrons and a 2px focus ring inset; hover takes a gold wash. Sidebar width transitions run 0.2s cubic-bezier(0.08, 0.52, 0.52, 1) and are disabled under reduced motion.
 
-- **Style:** filter pills are fully round, transparent at rest with a 1px emphasis-300 border, 0.8125rem label at weight 500, 0.375rem by 0.75rem padding. Active pills invert to an amber fill with ink text (6.77:1) and lighten their count badge with a white-alpha fill. Ink is used rather than white because `#fff` on #e99700 is only 2.36:1. Hover shifts the border and label to amber.
-- **Badges:** freshness badges are round at 9999px with an 8px status dot and a 12% tinted background in light mode (15% in dark). The label is the dark shade of the same hue in the light theme and the light shade in dark mode (`--status-*-ink`); a stale or outdated badge also carries a dotted-underline "Suggest update" link at 0.65rem. Tags are the opposite: 4px radius, 0.625rem weight-500 meta text on a 12% amber tint over the page field, ink text. Category badges share a 12% amber tint and ink text, either as a 9999px pill or a 6px chip; there is no per-category hue.
+**Breadcrumb and Page Tags.** Breadcrumbs are muted-ink links in 4px-radius chips with `rgba(224, 168, 62, 0.12)` hover fill and rust link ink. The active crumb is ink text with the golden leaf before it and no box. The top tag row (`.mist-tags`, rendered under the breadcrumb by the swizzled DocItem layout) has a 0.68rem uppercase "Tags" label and 3px-radius `.mist-tag` chips with `rgba(224, 168, 62, 0.08)` fill, 1px warm border and `--rust-700` ink; hover shifts the border to `--gold-600`, the fill to 0.16 and the ink to `--rust-800`; dark mode uses `--gold-300` ink. D&D pages hide this row and keep their footnote tags.
 
-### Cards
+**Leaf-Marked Heading.** Every clearing h2 is flex-aligned with a `0.62em` by `0.78em` golden leaf mask (`--gold-500`) before the label; it has 2.15rem top margin and 0.85rem bottom margin, no underline, and balanced wrapping. h3 and h4 carry no rule. D&D routes keep their 2px `rgb(201, 173, 106)` (dark `rgb(134, 115, 71)`) ruled heading.
 
-- **Corner Style:** the grove tile uses the compound `28px 12px 35px 15px` radius.
-- **Background:** the Infima surface (`#ffffff` light, `#242526` dark), distinct from the parchment page field.
-- **Shadow Strategy:** rest `0 1px 4px rgba(163, 106, 0, .12)`; hover `0 5px 14px rgba(163, 106, 0, .7)` with `translateY(-2px)`, 0.2s ease-in-out.
-- **Border:** a 1px gold hairline (`rgba(201, 173, 106, .5)`) at rest that shifts to amber-dark on hover; a fading gold foot hairline (`#c9ad6a` to transparent) sits at the bottom via `::after`.
-- **Internal Padding:** 2rem vertical by 1.5rem horizontal. Copy line-height is tightened to 1.5 with `text-wrap: pretty`; DocCardList emoji icons are hidden and descriptions are tinted to 81% ink.
-- **Dashboard cards:** tool and widget cards use a 12px radius, 1.25rem padding, 1px emphasis-200 border (emphasis-300 dark), surface fill, and the neutral hover lift from Elevation, with tags bottom-aligned via `margin-top: auto`.
-- **Reading list cards:** 8px radius, 1rem padding, emphasis-200 border (emphasis-300 dark), two-column grid from 520px up.
-- **Handbook container:** the `.dnd-container` uses the dark-register paper fill, top and bottom heading borders, inset 4px/5px accent and ink hairlines, and the handbook binding shadow; dark mode deepens the outer shadow to .5.
+**Clearing Cards.** `.grove-tile.card`, `.theme-doc-card-container` and `.markdown .card` share one look: full width, 8px radius, 1px `--hairline` border, `--ifm-card-background-color` (#f2eee5) fill, `0.55rem` gap and `--shadow-paper-rest`. Hover or focus-within switches the border to `--gold-600`, the shadow to `--shadow-paper-hover` and lifts the card 2px over 0.2s ease-in-out; focus-visible is a 2px `--focus-ring` ring. Doc-card emoji markers are hidden; descriptions read in ink mixed to 81% and wrap pretty.
 
-### Inputs / Fields
+**Bark Code Slab.** `.theme-code-block` is an opaque 8px slab in `#1f1711` with a 1px `rgba(224, 168, 62, 0.32)` frame, `0.9rem` padding, an inset top highlight, the bark shadow and one top-left golden glow (`radial-gradient(60% 100% at 18% 0%, rgba(224,168,62,0.16), transparent 72%)`). A floating 3px title tab sits at top 11px / left 14px with a golden leaf before the filename; the Prism palette is overridden to the Mistwood syntax ramp. Highlighted lines get a soft `rgba(224, 168, 62, 0.16)` wash, never a side stripe. Dark mode deepens to `#241a0a` with `#ffb630` keys and `rgba(255, 182, 48, 0.13)` highlighted lines. Never add backdrop blur; the slab is solid.
 
-- **Standalone search fields:** 8px radius, 1px emphasis-300 border, Infima surface background, 0.625rem by 1rem padding, 0.9375rem text; focus shifts the border to `--focus-ring` (`#8f5d00` light, `#ffb630` dark) with no glow. Dashboard selects and filter inputs use a 6px radius.
-- **Handbook fields:** 3px radius, 2px D&D-gold border, D&D-input fill, oxblood text, 0.5rem by 0.75rem padding. Focus shifts the border to the handbook heading ink (#58180d light, #ffb630 dark) and adds a faint inset shadow, rather than turning amber.
-- **Error / Disabled:** handbook errors swap to a 10% red wash (30% in dark) with a 3px left rule in #b43c28 and error ink (#8b2520 light, #e0a090 dark). Disabled controls are simple opacity dims (0.3 to 0.4), with no dedicated disabled token.
+**Admonitions.** Full 1px-bordered 8px notes with no texture, no skewed shadow and no one-sided stripe: note `#efeae0` / `#c6b7a2`, tip `#edefe2` / `#b9bfa2`, info `#eaece6` / `#b8c0b4`, warning `#f5ebd8` / `#d8b06a`, danger `#f3e4de` / `#c9998c`; dark mode maps to `#221a10`, `#1f2418`, `#1c211f`, `#2a1f0c`, `#2b1914` with darkened borders. Links inside use rust ink; inline code takes a translucent white wash.
 
-### Navigation
+**Filter Pill.** `.shared-pill` is a 9999px pill with transparent fill, 1px emphasis border, `0.375rem 0.75rem` padding and 0.8125rem ink text. Hover switches the border to `--gold-600` and text to rust ink; active fills with `--gold-500`, borders `--gold-600` and sets ink text; the count chip is a translucent white badge. Focus-visible is a 2px `--focus-ring` ring. Used across dashboards and galleries.
 
-- **Style:** a navbar with the tree logo and site title, hide-on-scroll, two left links (Documents, Tags, Add content), and a GitHub icon on the right.
-- **Surface:** the navbar sits on the Infima surface (`#ffffff` light, `#242526` dark) with warm 1% edge stops (#fcefd4 light, #533800 dark) that read as tambour edging. The footer sits on Infima's footer surface with a 10% `#404040` top gradient stop; the slate #1b2127 is wired only to `footer--dark` and is not active in the current config.
-- **Typography and states:** navbar labels are base body size, no letter-spacing, no uppercase. The active navbar link keeps ink text on a 22% amber wash in a 9999px pill; hover keeps ink. In the sidebar the active entry keeps ink text at weight 600 on a 14% amber wash (24% on hover; dark mode uses #ffb630 at the same alphas), and sidebar labels clamp to two lines with a 1em hanging indent.
-- **Sidebar controls:** the collapse control is a 44px ruled tab at the foot of the menu: uppercase 0.85rem weight 700 with 0.06em tracking on a 1px gold top border, an amber chevron, and a "Collapse sidebar" label. Hover fills it with Parchment Shade (#f8e9c8; dark mode uses a 12% amber wash) and a warm upward shadow.
-- **TOC and breadcrumbs:** the right-hand contents list sits on the 2px gold rail, with Roboto 325 entries and an active entry in ink at weight 600 (never amber text). The active breadcrumb is a stamped chip: Parchment Shade fill, 1px gold border, oxblood text in light mode; 12% amber fill, dark-gold border and heading amber in dark mode.
-- **Mobile:** Infima's sidebar drawer, with the same hide/show transition re-enabled explicitly at 0.2s `cubic-bezier(0.08, 0.52, 0.52, 1)`.
+**Bookmark Button.** A pill toggle in the reading list: 9999px, 1px emphasis border, `6px 12px` padding, `#544434`-range ink; hover switches the border to `--gold-600` and ink to `--ifm-link-color`; the active (saved) state fills `--gold-500` with ink text and a 0.9 hover opacity; focus-visible is a 2px `--focus-ring` ring. Dark mode uses `--hairline-strong` border and `--muted-ink` ink, hover `--gold-300`.
 
-### Signature: Honey Wax
+**Reading Progress.** A 3px golden thread fixed at the top of docs and blog pages, `linear-gradient(90deg, var(--gold-800), var(--gold-400))`, scaled from 0 to 1 by `animation-timeline: scroll(root block)` under `@supports (animation-timeline: scroll())`. It is a position indicator, not decoration, so it stays under reduced motion.
 
-A code block is a warm opaque panel with the compound organic radius, a 1px gold frame, and an amber wash falling from the top-left. There is no lid, no leaves and no gradient bar: the only ornament is the light itself. In light mode the panel is `rgba(247, 231, 194, 0.96)`: a cut piece of waxed parchment, dense enough that the page grain does not show through. In dark mode it is a solid smoked amber, `rgba(52, 34, 4, 0.94)` on Sepia Dusk, with the frame lifted to `rgba(255, 182, 48, 0.3)`. The panel rests on an inset top highlight and a low warm shadow, with no backdrop blur ever: the wax surface is painted, not filtered.
+**Mist Margin and Threshold.** `.mist-margin` is the author's forest photograph fixed at the lower right, masked with a radial gradient so it lives only in the margin, filtered `sepia(0.35) saturate(0.85) contrast(1.04)` at 16% opacity (dark: sepia 0.2, brightness 0.6, 20%); it fades to 0 over 0.35s when the mist is cleared. The home threshold uses the same photograph full-bleed with two dark bark gradient overlays and a golden radial glow, settling from blur and scale on load and flattening when the mist is cleared.
 
-The title is a floating pill at the top-left, with a single 7px amber lantern dot and a 1px gold border, at 0.7rem weight 700 with 0.04em tracking. The copy and word-wrap controls stay exactly where they are, top right, unchanged: same icons, same chip, same 0.65 scale, same hover fade. When a block has no title the pill is absent and the panel top padding collapses to 0.95rem, with the controls falling back to the top-right corner. Inline code inside prose keeps the handbook wash; highlighted lines inside a panel are an amber wash with a 2px amber left rule, never the stock grey strip.
+**Pagination.** Two ruled cards with 8px radius, 1px `--hairline` border, card surface fill and rest shadow; hover swaps the border to `--gold-600`, lifts 1px and takes the hover shadow; sublabels are 0.7rem uppercase 700 muted ink and labels are Bricolage 600.
 
-Syntax is painted in the garden's own inks rather than the stock Prism theme: light mode uses ink `#2a2010` plain, Link Ink `#8f5d00` keys, Oxblood `#58180d` strings, `#7a4f00` numbers and functions, and Handbook Caption `#766649` comments; dark mode uses Night Parchment `#d4c4a8` plain, `#ffb630` keys, Gold Rule `#c9ad6a` strings, `#ffa601` numbers, `#ffe0a3` functions and `#9a8f7a` comments.
-
-The terminal frame (`.terminal-window`) keeps the older plaque treatment with the leaf trio. Do not apply the leaf trio to code panels or to ordinary cards.
-
-### Signature: Ruled Heading
-
-Every h2 gets `border-bottom: 2px solid` gold-rule (#c9ad6a in light, rgb(134, 115, 71) in dark) at full column width, with a deliberately small bottom margin (0.25rem via `--ifm-heading-margin-bottom`). Combined with the halved top rhythm, this makes an article read as a series of ruled paper sections. It is the cheapest and most repeated signal of the world; keep it on every h2 and on none of h3.
-
-### Signature: Ink Plate (Mermaid)
-
-A Mermaid diagram is not a chart; it is a plate pasted into the field manual. It floats on the paper with no frame, no wash and no shadow, and the only colours in it are the ones already on the page: parchment, ink, gold, and one lit amber node.
-
-The palette lives in `src/theme/mermaidTheme.js` and is swapped per colour mode by the swizzled `src/theme/Mermaid` (keyed on the colour mode); layout and the three hooks live in `src/css/mermaid.css`. Articles never carry colours.
-
-| Role | Light | Dark | Token |
-|---|---|---|---|
-| Field | `#fffaeb` | `#170f00` | Parchment Page / Sepia Dusk |
-| Node fill | `#f8e9c8` | `#241a0a` | Parchment Shade / dusk lifted by ink |
-| Node and edge ink | `#a36a00` | `#c68000` | Amber-darkest / Heading Amber |
-| Label ink | `#2a2010` | `#d4c4a8` | Reading Ink / Night Parchment |
-| Cluster frame | `#c9ad6a` | `#5a4a2a` | Gold Rule / D&D Brown dark |
-| Cluster title | `#58180d` | `#c68000` | Oxblood Ink / Heading Amber |
-| Note chip | `#fcefd4` | `#2a2010` | Tambour Edge (light) / Reading Ink |
-| Lit node | `#e99700` fill, ink label | `#c68000` fill, ink label | the active-pill rule |
-
-- **Edges** are 2.5px strokes with rounded caps. Direction carries the meaning; an edge is never coloured to encode good or bad. A subgraph is a ruled region with a transparent fill and a gold hairline frame, and its title carries weight 600.
-- **Type** is the body system stack at 14px. No mono, no Roboto, no emoji in labels.
-- **Furniture follows the frame.** Arrow markers, mindmap branches and the mindmap node underline are painted from `--mermaid-frame` / `--mermaid-rule`, because Mermaid hardcodes some of them black or derives them by inverting the series ramp (amber inverts to blue). A mindmap is paper and ink: parchment nodes, a lit root, gold branches, ink labels.
-- **Charts** use the amber-oxblood ramp (`#e99700`, `#c9ad6a`, `#a36a00`, `#9c2b1b`, `#58180d`, `#d28800`) and 12-step scales drawn from the amber ramp, oxblood and warm neutrals; never the freshness greens.
-- **Hooks.** Articles opt into exactly three class names and nothing else: `plain` (a layout-spacer subgraph: no frame, no fill), `external` (users and outside systems: dashed gold hairline, no fill), `highlight` (the one node that carries the article's point: amber fill, ink label). `class users external` is the whole syntax; `classDef` with properties is banned.
-- **Mode** is not optional: a new diagram token must be added for both light and dark in `mermaidTheme.js`, never borrowed from Mermaid's stock themes.
+**D&D Handbook Container (quarantined).** `.dnd-container` keeps its parchment fill (`--dnd-parchment-bg`), heading-colour top and bottom borders, and the five-part binding shadow (outer `0 6px 12px rgba(0,0,0,0.3)`, inset 4-5px accent and heading bands). Inputs keep the 2px D&D gold border, 3px radius and heading-colour focus. Handbook fonts and drop caps stay inside the route scope and are intentionally unchanged.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** keep body copy at 16px on a 26px line (1.625), and keep paragraph margins tight (0.5em bottom).
-- **Do** give every h2 the full-width 2px gold rule, and give h3 nothing.
-- **Do** use the compound radius `28px 12px 35px 15px` for anything that reads as a cut sheet: code blocks, admonitions, terminal frames, and grove tiles.
-- **Do** tint paper shadows amber (`rgba(163, 106, 0, .4)` on pagination, `.7` on hover, `.12` at rest on tiles) and animate them over 0.2s ease-in-out.
-- **Do** reach for `--ifm-color-primary` and its seven-step family instead of writing new amber hex values, and use Link Ink (#8f5d00) for links on paper.
-- **Do** use the SVG divider on `hr`, the leaf trio on full-width terminal frames only, and the fading gold foot hairline on grove tiles.
-- **Do** scope handbook typography and the parchment texture to the `-doc-id-DnD/` route classes, and give those components their own `--dnd-*` tokens.
-- **Do** route every focus indicator through `--focus-ring` (#8f5d00 light, #ffb630 dark). Amber at #e99700 is 2.26:1 on paper and is never a focus colour.
-- **Do** keep green, stale-amber and outdated-red inside the freshness family, always as a 12% tint in light mode (15% in dark) with an ink label, never as a bare fill.
-- **Do** prefer a 9999px pill, a 3px-8px control radius, or the compound radius; dashboard widgets may use 10px-12px, but reading artifacts stay away from mid-range radii.
-- **Do** dress every Mermaid diagram from `src/theme/mermaidTheme.js`, and use only the `plain`, `external` and `highlight` hooks in the article.
-- **Do** swap theme-dependent tokens for both colour modes, including the honey-wax panel, status hues, tables and handbook fields.
+- **Do** keep body copy at 16px on a 26px line (1.625), and keep direct prose capped at 33rem (~74 characters) while tables, cards and code keep the 660px column.
+- **Do** open every clearing h2 with the golden leaf mask (`/img/mistwood-leaf.svg`, `--gold-500`), and mark active nav, sidebar, breadcrumb and TOC items with the same leaf.
+- **Do** use the bark frame (`#221911` masthead, `#2b1f16` trunk rail) for structure and the mist field (`#e8e3d8` page, `#f0ece3` surface, `#f2eee5` card) for reading, with `--rust-700` (#6f3c15) links and hover `--rust-800` (#4d290d).
+- **Do** keep shadows matte and warm: `--shadow-paper-rest` `0 2px 10px rgba(46, 32, 18, 0.14)` and `--shadow-paper-hover` `0 8px 22px rgba(46, 32, 18, 0.26)`, with dark-mode black equivalents.
+- **Do** use the radius ladder: 3px hairline / inline code, 4px chip / breadcrumb, 6px control / menu link, 8px clearing slab, 9999px pill.
+- **Do** use `/img/mistwood-divider-light.svg` (dark `/img/mistwood-divider-dark.svg`) on `hr`, and the bark slab with its top-left golden glow and leaf title tab for code.
+- **Do** route every focus indicator through `--focus-ring` (#7a4512 light, #ffb630 dark), and use `--gold-300` on the masthead and trunk rail where the ground is bark.
+- **Do** keep freshness hues inside the freshness family, always as a 12% tint in light mode (15% in dark) behind a dark status ink (#146c34, #96450a, #b91c1c light; #86efac, #fcd34d, #fca5a5 dark).
+- **Do** confine fog gradients, the canopy photograph and the margin mask to the frame, margins and home threshold, and let the Mist control remove them via `html.mist-cleared`.
+- **Do** keep the D&D handbook register, its parchment tokens, its faces and its binding shadow scoped to `html[class*="-doc-id-DnD/"]` and `html[class*="docs-doc-id-Games/DnD/"]`.
+- **Do** swap theme-dependent tokens for both colour modes, including panels, status inks, tables, hairlines, shadows and the margin canopy.
 
 ### Don't:
 
-- **Don't** set body copy in amber, and don't make amber a heading colour in light mode. Headings are oxblood there.
-- **Don't** put the warm navbar edge gradient anywhere except the first and last 1% of the viewport edges, and don't paint a new page-scale gradient on a surface.
-- **Don't** introduce a fourth accent hue. Amber, oxblood and the decorative leaf trio are the whole palette.
-- **Don't** use neutral grey shadows on paper sheets; the handbook container, homepage photograph plate, legacy Card hover and dashboard widget lifts are the only exceptions.
-- **Don't** reuse the handbook's red rule (#9c2b1b) as an error colour, or the leaf red as a danger state.
-- **Don't** ship white-on-amber text. `#fff` on #e99700 is 2.36:1. Amber fills carry ink (`--ink`, 6.77:1) or use amber-darkest as the fill with white text (4.55:1).
-- **Don't** apply the organic radius, the leaf trio or the drop cap outside their artifacts (cut-sheet panels and tiles, terminal frames, handbook route). They are signatures, and repeating them everywhere spends them.
-- **Don't** set Roboto outside table cells and the table of contents; prose is the system UI stack.
-- **Don't** animate anything on scroll except the reading-progress bar's scroll-linked scale; no scroll reveals or parallax.
-- **Don't** put a hardcoded type size in a component CSS module when an Infima variable already carries it; the two-register type system depends on those variables being the single source.
-- **Don't** author colours inside a Mermaid block - no `classDef` fills, no `style` statements, no `linkStyle` strokes, no `%%{init}%%` theme override. A diagram uses the palette and the three hooks; it never redefines it.
-- **Don't** add backdrop blur to the honey-wax code panel; the wax plate is opaque by design.
+- **Don't** use the golden leaf as text colour in long prose, or make links gold; links are rust ink (#6f3c15), and gold only carries marks, tints and accents.
+- **Don't** ship white-on-gold text. Gold fills carry ink (#241b14), and gold text sits on bark (#221911 / #2b1f16).
+- **Don't** reintroduce retired craft devices (warm paper washes, organic compound radii, candlelit panels) as house styles; they belong to retired systems or the quarantined handbook routes.
+- **Don't** add backdrop blur or glass to the code slab, masthead, cards or panels; the bark slab is solid and the clearing is matte.
+- **Don't** paint fog gradients or the canopy photograph under the reading column; they stay in the frame, the right margin and the home threshold.
+- **Don't** use neutral grey shadows on the clearing; warm umber is the default and black is the dark-mode equivalent. The D&D binding shadow is the only other exception.
+- **Don't** use green, stale amber or outdated red as decoration, bullets or selection colours; they are freshness signals only.
+- **Don't** set Roboto outside table cells and the table of contents, or Bricolage on body prose; prose is the system UI stack.
+- **Don't** add scroll-triggered reveals or parallax beyond the CSS reading-progress scroll timeline, and respect `prefers-reduced-motion` for sidebar and home-threshold motion.
+- **Don't** author colours inside a Mermaid block: no `classDef` fills, no `style` statements, no `linkStyle` strokes, no `%%{init}%%` theme overrides. Diagrams use the palette from `src/theme/mermaidTheme.js` and the `plain`, `external` and `highlight` hooks.
+- **Don't** let D&D fonts, drop caps, small caps, parchment fills or handbook shadows leak outside the D&D route classes.
