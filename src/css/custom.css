@@ -60,7 +60,7 @@
   --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --shadow-paper-rest: 0 2px 10px rgba(46, 32, 18, 0.14);
   --shadow-paper-hover: 0 8px 22px rgba(46, 32, 18, 0.26);
-  --leaf-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M20.6 3.4C12 4 6.1 8.4 4.4 15c-.4 1.5-.5 3-.4 4.4 1.4.1 2.9 0 4.4-.4 6.6-1.7 11-7.6 12.2-15.6ZM18.3 4.8l.9.9L5.8 19.5l-.9-.9ZM4.4 19.6l.8.8L3.2 22l-.8-.8Z'/%3E%3C/svg%3E");
+  --leaf-mask: url('/img/mistwood-leaf.svg');
 
   /* Infima primary ramp: golden leaf, carried from the Mistwood palette. */
   --ifm-color-primary: #c88f2c;
@@ -530,22 +530,6 @@ html[data-theme='dark'] .header-github-link:before {
   --ifm-footer-background-color: #1b2127;
 }
 
-.hero .hero__title {
-  text-shadow: 1px 3px 0 #c68000, -1px -3px 0 #ffb630, 1px 13px 15px #a36a00;
-}
-
-.hero .hero__subtitle {
-  text-shadow: 1px 2px 0 #c68000, -1px -1px 0 #ffb630, 1px 3px 7px #a36a00;
-}
-
-.hero .button--lg {
-  box-shadow: 1px 3px 0 #c68000, -1px -1px 0 #ffaa0d, 1px 5px 7px #a36a00;
-}
-
-.hero .button--lg {
-  background-color: var(--ifm-color-primary-darker);
-  border-color: var(--ifm-color-primary-lightest);
-}
 
 /*
  * Headings: Bricolage Grotesque for the display voice. D&D pages carry their
@@ -638,13 +622,14 @@ html[class*="-doc-id-DnD/"][data-theme='dark'] h2 {
 
 /* Mistwood section break: two warm hairlines holding a single golden leaf. */
 html:not([class*="-doc-id-DnD/"]) .markdown hr {
-  height: 22px;
+  height: 40px;
   border: 0;
-  margin: 2.2rem 0;
-  background:
-    linear-gradient(90deg, transparent, var(--hairline-strong)) left center / calc(50% - 24px) 1px no-repeat,
-    linear-gradient(90deg, var(--hairline-strong), transparent) right center / calc(50% - 24px) 1px no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b97c1f' d='M12 2.2c4.7 3.8 7.8 7.7 7.8 11.6 0 4.2-3.3 7.2-7.8 7.2s-7.8-3-7.8-7.2C4.2 9.9 7.3 6 12 2.2ZM12 20.6V23'/%3E%3C/svg%3E") center / 14px 17px no-repeat;
+  margin: 1.4rem 0;
+  background: url('/img/mistwood-divider-light.svg') center / 100% auto no-repeat;
+}
+
+html[data-theme='dark']:not([class*="-doc-id-DnD/"]) .markdown hr {
+  background-image: url('/img/mistwood-divider-dark.svg');
 }
 
 @import './table.css';
@@ -1510,7 +1495,12 @@ html[data-theme] .breadcrumbs__item--active .breadcrumbs__link {
 /* ---------- Clearing: reading layout, links and tables ---------- */
 
 .theme-doc-markdown {
-  max-width: 700px;
+  max-width: 660px;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
 }
 
 .markdown a {
@@ -1686,4 +1676,23 @@ html:not([class*="-doc-id-DnD/"]) summary:focus-visible {
   width: 18px;
   height: 15px;
   color: var(--gold-400);
+}
+
+/* Mobile table-of-contents disclosure: a quiet clearing card. */
+nav[class*='tocCollapsible'] {
+  margin: 1rem 0;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--ifm-card-background-color);
+}
+
+nav[class*='tocCollapsible'] button[class*='tocCollapsibleButton'] {
+  color: var(--ifm-heading-color);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+nav[class*='tocCollapsible'] [class*='tocCollapsibleContent'] > ul {
+  border-top-color: var(--hairline);
 }
