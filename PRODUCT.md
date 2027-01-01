@@ -52,9 +52,9 @@ Terminology in use: digital garden, seeds vs. grown notes, forest/tree metaphor 
 
 ## Evidence on Hand
 
-- 379 MDX/Markdown documents across `docs/`, `tutorial/`, and `blog/`.
+- 410 MDX/Markdown documents across `docs/`, `tutorial/`, and `blog/`.
 - 111 real Fantasy Grounds character XML files in `static/fg/chars/` plus generated `index.json`.
-- `static/ai-dashboard/tools.json` (~1250 lines) with an enriched cache and JSON schema, the data behind the AI dashboard.
+- `static/ai-dashboard/tools.json` (~1675 lines) with an enriched cache and JSON schema, the data behind the AI dashboard.
 - Tech radar stack data generated from the project itself.
 - No testimonials, no customers, no pricing, no traffic or benchmark claims. Future work must not invent them.
 
