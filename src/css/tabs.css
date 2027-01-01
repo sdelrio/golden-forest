@@ -1,8 +1,8 @@
 :root {
-    --tab-accent-color: var(--ifm-color-primary-darker);
-    --tab-inactive-color: var(--ifm-color-secondary-darkest);
+    --tab-accent-color: var(--ifm-link-color);
+    --tab-inactive-color: var(--hairline-strong);
     --tab-font-color: var(--ifm-font-color-base);
-    --tab-transition: all 0.3s ease-in-out;
+    --tab-transition: all 0.2s ease-in-out;
 }
 
 /* Container */
@@ -29,12 +29,17 @@
     transition: var(--tab-transition);
 }
 
-/* Active Tab */
+/* Active Tab: rust ink label with a golden leaf rule. */
 .tabs__item--active {
-    font-weight: 800;
+    font-weight: 650;
     color: var(--tab-accent-color);
-    border-bottom: 4px solid var(--tab-accent-color);
+    border-bottom: 3px solid var(--gold-500);
     transition: var(--tab-transition);
+}
+
+.tabs__item:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
 }
 
 /* Tab Panels Sliding Animation */

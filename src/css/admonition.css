@@ -1,78 +1,85 @@
 /*
-  ESTILOS PARA LA ADMONICIÓN "NOTE"
-  https://devsnap.me/css-paper-effect
-*/
+ * Mistwood callouts: tinted clearing notes with a full hairline border.
+ * No paper texture, no skewed shadow, no one-sided stripe.
+ */
 
 .theme-admonition {
-    position: relative;
-    border-radius: 1em;
-    border-radius: 28px 12px 35px 15px;
+  --admonition-bg: #efeae0;
+  --admonition-border: var(--hairline-strong);
+  position: relative;
+  margin: 1.5rem 0;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--admonition-border);
+  border-radius: 8px;
+  background: var(--admonition-bg);
+  box-shadow: none;
+  color: var(--ifm-font-color-base);
 }
 
 .theme-admonition-note {
-    background-image: linear-gradient(90deg, color-mix(in srgb, var(--ifm-color-secondary-lightest), transparent 25%) 0%, color-mix(in srgb, var(--ifm-color-secondary-lightest), transparent 10%) 50%, color-mix(in srgb, var(--ifm-color-secondary-lighter), transparent 35%) 100%), url('/img/paper-no-color.svg');
+  --admonition-bg: #efeae0;
+  --admonition-border: #c6b7a2;
 }
 
 .theme-admonition-tip {
-    background-image: linear-gradient(90deg, color-mix(in srgb, var(--ifm-color-success-lightest), transparent 30%) 0%, color-mix(in srgb, var(--ifm-color-success-lightest), transparent 10%) 50%, color-mix(in srgb, var(--ifm-color-success-lighter), transparent 40%) 100%), url('/img/paper-no-color.svg');
+  --admonition-bg: #edefe2;
+  --admonition-border: #b9bfa2;
 }
 
 .theme-admonition-info {
-    background-image: linear-gradient(90deg, color-mix(in srgb, var(--ifm-color-info-lightest), transparent 30%) 0%, color-mix(in srgb, var(--ifm-color-info-lightest), transparent 10%) 50%, color-mix(in srgb, var(--ifm-color-info-lighter), transparent 40%) 100%), url('/img/paper-no-color.svg');
-}
-
-.theme-admonition-danger {
-    background-image: linear-gradient(90deg, color-mix(in srgb, var(--ifm-color-danger-lightest), transparent 30%) 0%, color-mix(in srgb, var(--ifm-color-danger-lightest), transparent 10%) 50%, color-mix(in srgb, var(--ifm-color-danger-lighter), transparent 40%) 100%), url('/img/paper-no-color.svg');
+  --admonition-bg: #eaece6;
+  --admonition-border: #b8c0b4;
 }
 
 .theme-admonition-warning {
-    background-image: linear-gradient(90deg, color-mix(in srgb, var(--ifm-color-warning-lightest), transparent 30%) 0%, color-mix(in srgb, var(--ifm-color-warning-lightest), transparent 10%) 50%, color-mix(in srgb, var(--ifm-color-warning-lighter), transparent 40%) 100%), url('/img/paper-no-color.svg');
+  --admonition-bg: #f5ebd8;
+  --admonition-border: #d8b06a;
 }
 
-[data-theme='dark'] .theme-admonition-note,
-[data-theme='dark'] .theme-admonition-tip,
-[data-theme='dark'] .theme-admonition-info,
-[data-theme='dark'] .theme-admonition-danger,
+.theme-admonition-danger {
+  --admonition-bg: #f3e4de;
+  --admonition-border: #c9998c;
+}
+
+.theme-admonition a {
+  color: var(--ifm-link-color);
+}
+
+.theme-admonition code {
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+[data-theme='dark'] .theme-admonition {
+  --admonition-bg: #211810;
+  --admonition-border: rgba(134, 115, 71, 0.5);
+  color: #d4c4a8;
+}
+
+[data-theme='dark'] .theme-admonition-note {
+  --admonition-bg: #221a10;
+  --admonition-border: #5a4a2a;
+}
+
+[data-theme='dark'] .theme-admonition-tip {
+  --admonition-bg: #1f2418;
+  --admonition-border: #4f5e3f;
+}
+
+[data-theme='dark'] .theme-admonition-info {
+  --admonition-bg: #1c211f;
+  --admonition-border: #415958;
+}
+
 [data-theme='dark'] .theme-admonition-warning {
-    background-image: none;
+  --admonition-bg: #2a1f0c;
+  --admonition-border: #7a5c30;
 }
 
-.theme-admonition::before,
-.theme-admonition::after {
-    content: '';
-    position: absolute;
-    bottom: 10px;
-    width: 30%;
-    height: 10px;
-    box-shadow: 0 5px 14px rgba(163, 106, 0, .7);
-    transition: all .3s ease-in-out;
-    z-index: -10;
+[data-theme='dark'] .theme-admonition-danger {
+  --admonition-bg: #2b1914;
+  --admonition-border: #7a3f33;
 }
 
-.theme-admonition::before {
-    left: 15px;
-    transform: skew(-3deg) rotate(-3deg);
-}
-
-.theme-admonition::after {
-    right: 25px;
-    transform: skew(3deg) rotate(3deg);
-}
-
-.theme-admonition:hover::before,
-.theme-admonition:hover::after {
-    box-shadow: 0 2px 14px rgba(163, 106, 0, .4);
-}
-
-.theme-admonition:hover::before[data-theme='dark'],
-.theme-admonition:hover::after[data-theme='dark'] {
-    box-shadow: 0 2px 14px rgba(163, 106, 0, .4);
-}
-
-.theme-admonition:hover::before {
-    left: 5px;
-}
-
-.theme-admonition:hover::after {
-    right: 25px;
+[data-theme='dark'] .theme-admonition code {
+  background-color: rgba(255, 182, 48, 0.1);
 }

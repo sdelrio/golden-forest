@@ -1,27 +1,46 @@
-.pagination-nav[data-theme='dark'] {
-    background: var(--docusaurus-highlighted-code-line-bg);
+.pagination-nav {
+  margin: 2.5rem 0 1rem;
+  position: relative;
 }
 
 .pagination-nav__link {
-    background: var(--ifm-card-background-color);
-    box-shadow: 0 2px 14px rgba(163, 106, 0, .4);
-    transition: box-shadow .2s ease-in-out;
-    border: 0px solid var(--ifm-color-emphasis-300);
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--ifm-card-background-color);
+  box-shadow: var(--shadow-paper-rest);
+  transition: box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out, transform 0.2s ease-in-out;
 }
 
 .pagination-nav__link:hover {
-    box-shadow: 0 5px 14px rgba(163, 106, 0, .7);
+  border-color: var(--gold-600);
+  box-shadow: var(--shadow-paper-hover);
+  transform: translateY(-1px);
 }
 
 .pagination-nav__link--prev {
-    text-align: right;
+  text-align: right;
 }
 
 .pagination-nav__link--next {
-    text-align: left;
+  text-align: left;
 }
 
-.pagination-nav {
-    margin: 1em;
-    position: relative;
+.pagination-nav__sublabel {
+  color: var(--muted-ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pagination-nav__label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.pagination-nav__link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }

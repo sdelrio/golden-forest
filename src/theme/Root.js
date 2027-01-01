@@ -48,6 +48,7 @@ export default function Root({ children }) {
           </filter>
         </defs>
       </svg>
+      <div className="mist-margin" aria-hidden="true" />
       {children}
       <div className="reading-progress" aria-hidden="true" />
     </>

@@ -1,8 +1,8 @@
 /**
- * Mermaid "Ink Plate" theme - see DESIGN.md, "Signature: Ink Plate".
+ * Mermaid "Mist Clearing" theme - see DESIGN.md, "Signature: Clearing Plate".
  *
- * A diagram is a plate in the field manual: paper field, ink labels, gold
- * hairline structure, and amber only on the one node that carries the point.
+ * A diagram floats on the mist field: warm-brown hairlines and ink labels,
+ * with the golden leaf only on the one node that carries the point.
  * Every colour a diagram may use lives here; articles never write hex, they
  * opt into one of three hooks: `plain`, `external`, `highlight`.
  *
@@ -14,36 +14,36 @@
 const FONT_FAMILY =
   '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif';
 
-// Twelve-series scale for radar, mindmap and friends: amber ramp, oxblood and
-// the warm neutrals. Never a fourth hue, never the freshness greens.
+// Twelve-series scale for radar, mindmap and friends: golden leaf, rust,
+// bark and lichen, never a cool fourth hue.
 const scale = (colors) =>
   Object.fromEntries(colors.map((color, i) => [`cScale${i}`, color]));
 const scaleLabels = (color) =>
   Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`cScaleLabel${i}`, color]));
 
-// Amber ramp + oxblood: no fourth hue, and never the freshness greens.
+// Golden leaf, rust, bark and lichen: the Mistwood warm family.
 const CHART_RAMP = {
-  pie1: '#e99700',
-  pie2: '#c9ad6a',
-  pie3: '#a36a00',
-  pie4: '#9c2b1b',
-  pie5: '#58180d',
-  pie6: '#d28800',
+  pie1: '#c88f2c',
+  pie2: '#e0a83e',
+  pie3: '#8b4a23',
+  pie4: '#6f7c59',
+  pie5: '#5a3e2a',
+  pie6: '#9b6b1b',
 };
 
 const LIGHT_SCALE = [
-  '#e99700',
-  '#a36a00',
-  '#58180d',
-  '#c9ad6a',
-  '#766649',
-  '#9c2b1b',
-  '#ffb630',
-  '#2b2b2b',
-  '#7a4f00',
-  '#c68000',
-  '#8b6d52',
-  '#f8e9c8',
+  '#c88f2c',
+  '#e0a83e',
+  '#8b4a23',
+  '#6f7c59',
+  '#5a3e2a',
+  '#9b6b1b',
+  '#7a5a40',
+  '#b0a58f',
+  '#4b3321',
+  '#c1b6a4',
+  '#6f3c15',
+  '#f0c56e',
 ];
 
 // Every step must clear the sepia field: no oxblood or bark darks here,
@@ -64,50 +64,50 @@ const DARK_SCALE = [
 ];
 
 const light = {
-  background: '#fffaeb', // parchment-page
-  primaryColor: '#f8e9c8', // parchment-shade
-  primaryBorderColor: '#a36a00', // amber-darkest
-  primaryTextColor: '#2a2010', // ink
-  secondaryColor: '#fcefd4', // parchment-edge
-  secondaryBorderColor: '#a36a00',
-  secondaryTextColor: '#2a2010',
-  tertiaryColor: '#fffaeb',
-  tertiaryBorderColor: '#c9ad6a', // gold-rule
-  tertiaryTextColor: '#2a2010',
-  mainBkg: '#f8e9c8',
-  nodeBorder: '#a36a00',
-  nodeTextColor: '#2a2010',
-  textColor: '#2a2010',
-  lineColor: '#a36a00',
-  defaultLinkColor: '#a36a00',
-  arrowheadColor: '#a36a00',
+  background: '#e8e3d8', // morning mist
+  primaryColor: '#f2eee5', // clearing surface
+  primaryBorderColor: '#7a5a40', // warm bark
+  primaryTextColor: '#241b14', // ink
+  secondaryColor: '#ece7dd',
+  secondaryBorderColor: '#8a6a4a',
+  secondaryTextColor: '#241b14',
+  tertiaryColor: '#e8e3d8',
+  tertiaryBorderColor: '#c1b6a4',
+  tertiaryTextColor: '#241b14',
+  mainBkg: '#f2eee5',
+  nodeBorder: '#7a5a40',
+  nodeTextColor: '#241b14',
+  textColor: '#241b14',
+  lineColor: '#7a5a40',
+  defaultLinkColor: '#7a5a40',
+  arrowheadColor: '#7a5a40',
   clusterBkg: 'transparent',
-  clusterBorder: '#c9ad6a',
-  titleColor: '#58180d', // oxblood: subgraph titles are headings
-  edgeLabelBackground: '#fffaeb',
-  labelBackground: '#fffaeb',
-  noteBkgColor: '#fcefd4',
-  noteBorderColor: '#c9ad6a',
-  noteTextColor: '#2a2010',
+  clusterBorder: '#c1b6a4',
+  titleColor: '#6f3c15', // rust: subgraph titles are headings
+  edgeLabelBackground: '#e8e3d8',
+  labelBackground: '#e8e3d8',
+  noteBkgColor: '#f1ede4',
+  noteBorderColor: '#c1b6a4',
+  noteTextColor: '#241b14',
   errorBkgColor: 'rgba(180, 60, 40, 0.1)',
   errorTextColor: '#8b2520',
-  actorBkg: '#f8e9c8',
-  actorBorder: '#a36a00',
-  actorTextColor: '#2a2010',
-  actorLineColor: '#c9ad6a',
-  signalColor: '#a36a00',
-  signalTextColor: '#2a2010',
-  labelBoxBkgColor: '#fcefd4',
-  labelBoxBorderColor: '#c9ad6a',
-  labelTextColor: '#2a2010',
-  loopTextColor: '#2a2010',
-  activationBkgColor: '#fae5b6',
-  activationBorderColor: '#a36a00',
-  sequenceNumberColor: '#fffaeb',
+  actorBkg: '#f2eee5',
+  actorBorder: '#7a5a40',
+  actorTextColor: '#241b14',
+  actorLineColor: '#c1b6a4',
+  signalColor: '#7a5a40',
+  signalTextColor: '#241b14',
+  labelBoxBkgColor: '#f1ede4',
+  labelBoxBorderColor: '#c1b6a4',
+  labelTextColor: '#241b14',
+  loopTextColor: '#241b14',
+  activationBkgColor: '#e0d7c7',
+  activationBorderColor: '#7a5a40',
+  sequenceNumberColor: '#f2eee5',
   ...scale(LIGHT_SCALE),
-  ...scaleLabels('#2a2010'),
+  ...scaleLabels('#241b14'),
   // Radar style options are read from themeVariables, not from config.radar.
-  radar: { axisColor: '#a36a00', graticuleColor: '#c9ad6a', curveOpacity: 0.35 },
+  radar: { axisColor: '#7a5a40', graticuleColor: '#c1b6a4', curveOpacity: 0.35 },
 };
 
 const dark = {

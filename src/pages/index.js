@@ -1,7 +1,6 @@
 import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useGarden } from '../data/garden';
 import styles from './index.module.css';
@@ -24,60 +23,63 @@ function ToolList({ tools }) {
 export default function Home() {
   const { siteConfig } = useDocusaurusContext();
   const { title, tagline, sections, tools, startHere } = useGarden();
-  const photo = useBaseUrl('/img/sdr-forest-01.jpg');
 
   return (
     <Layout title={siteConfig.title} description={siteConfig.tagline}>
       <main className={styles.home}>
-        <div className="container">
-          <div className={styles.split}>
-            <div
-              className={styles.plate}
-              style={{ backgroundImage: `url(${photo})` }}
-              aria-hidden="true"
-            />
+        <section className={styles.threshold}>
+          <div className={`container ${styles.thresholdInner}`}>
             <div className={styles.copy}>
               <h1 className={styles.title}>{title}</h1>
               <p className={styles.tagline}>{tagline}</p>
-              <nav className={styles.quick}>
-                <Link className={styles.pill} to="/docs/docs-intro/">
+              <nav className={styles.quick} aria-label="Quick links">
+                <Link className={styles.trailLink} to="/docs/docs-intro/">
                   Docs
                 </Link>
-                <Link className={styles.pill} to="/tutorial/tutorial-intro/">
+                <Link className={styles.trailLink} to="/tutorial/tutorial-intro/">
                   Tutorial
                 </Link>
-                <Link className={styles.pill} to="/blog/">
+                <Link className={styles.trailLink} to="/blog/">
                   Journal
                 </Link>
               </nav>
-
               <p className={styles.garden}>
                 A <a href="https://joelhooks.com/digital-garden">digital garden</a> is a
                 metaphor for thinking and writing that focuses on the process, care, and
                 craft of growth. This is a living space where ideas are planted and
                 nurtured over time.
               </p>
-
-              <h3 className={styles.startHeading}>Start here</h3>
-              <ul className={styles.start}>
-                {startHere.map((link) => (
-                  <li key={link.to}>
-                    <Link to={link.to}>{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
+        </section>
 
-          <section className={styles.index}>
-            <h2>Index</h2>
+        <div className={`container ${styles.clear}`}>
+          <section className={styles.startSection} aria-labelledby="start-here">
+            <h2 id="start-here" className={styles.sectionTitle}>
+              Start here
+            </h2>
+            <ul className={styles.start}>
+              {startHere.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className={styles.index} aria-labelledby="index">
+            <h2 id="index" className={styles.sectionTitle}>
+              Index
+            </h2>
             <ul className={styles.ledger}>
               {sections.map((section) => (
                 <li key={section.dir}>
                   <Link className={styles.entry} to={section.to}>
                     <span className={styles.entryHead}>
                       <span className={styles.entryTitle}>{section.label}</span>
-                      <span className={styles.entryCount}>{section.count}</span>
+                      <span className={styles.entryCount}>
+                        {section.count} {section.count === 1 ? 'note' : 'notes'}
+                      </span>
                     </span>
                     <span className={styles.entryBlurb}>{section.blurb}</span>
                   </Link>
@@ -86,8 +88,10 @@ export default function Home() {
             </ul>
           </section>
 
-          <section className={styles.bench}>
-            <h2>Workbenches</h2>
+          <section className={styles.bench} aria-labelledby="workbenches">
+            <h2 id="workbenches" className={styles.sectionTitle}>
+              Workbenches
+            </h2>
             <ToolList tools={tools} />
           </section>
         </div>
