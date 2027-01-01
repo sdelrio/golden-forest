@@ -1,18 +1,18 @@
 ---
 title: "Tools and Websites"
-description: "The Path of Exile 2 tools worth bookmarking: FilterBlade loot filters, Exiled Exchange 2 price checks, Path of Building 2 builds, PoE2DB data, Craft of Exile planning, and Solved Exile."
+description: "The Path of Exile 2 tools worth bookmarking: FilterBlade loot filters, Exiled Exchange 2 price checks, Path of Building 2 builds, PoE2DB data, Craft of Exile planning, Solved Exile, and Gamers Calc."
 tags: [gaming]
 last_update:
-  date: 2026-12-26
+  date: 2027-01-01
 ---
 
 # Tools and Websites
 
 :::note
-Last updated for Path of Exile 2 v1.0 on 2026-12-26.
+Last updated for Path of Exile 2 v1.0 on 2027-01-01.
 :::
 
-Path of Exile 2 leaves loot filtering, price checking, build math, and crafting odds to the community. These six tools cover those gaps, from a loot filter that hides junk drops to a simulator that tests a crafting plan before you spend currency on it.
+Path of Exile 2 leaves loot filtering, price checking, build math, and crafting odds to the community. These seven tools cover those gaps, from a loot filter that hides junk drops to a simulator that tests a crafting plan before you spend currency on it.
 
 For the shortcuts these tools replace, see [beginner tricks](Beginner/beginner-tricks.md).
 
@@ -26,6 +26,7 @@ For the shortcuts these tools replace, see [beginner tricks](Beginner/beginner-t
 | [PoE2DB](https://poe2db.tw) | Item, skill, and modifier database | Web |
 | [Craft of Exile](https://beta.craftofexile.com) | Crafting calculator and simulator | Web (beta) |
 | [Solved Exile](https://app.solvedexile.com/) | Browser build planner and calculator | Web, desktop and mobile |
+| [Gamers Calc](https://gamerscalc.com/poe2/) | Quick weapon DPS, hit, defence, and currency calculators | Web |
 
 ## FilterBlade
 
@@ -83,6 +84,12 @@ It covers the same ground as a desktop planner: import from a Path of Building c
 
 The manual is upfront about Path of Exile 2's state in the planner: it follows the early access game, data lags the live patch, some mechanics are still missing, and the numbers are less trustworthy than the Path of Exile 1 planner's.
 
+## Gamers Calc
+
+[Gamers Calc](https://gamerscalc.com/poe2/) is a set of small browser calculators for Path of Exile 2, each answering one question: paste an item for its physical, elemental, and total DPS (plus a 20%-quality estimate), compare two items side by side, work out hit and crit damage after resistance and armour, or check effective HP, armour, and evasion and block numbers. A currency calculator pulls live league rates from poe.ninja and converts between Divine, Exalted, and Chaos, including a pasted stash tab.
+
+It is a lookup tool rather than a build planner: item text stays in the browser, and every calculator has a "how it's calculated" page listing the formula, a worked example, and sources. Constants are re-checked against patch notes, Path of Building, and PoE2DB, with the date shown on each tool.
+
 ## Which Tool to Open First
 
 - **Leveling**: FilterBlade on Semi-Strict or Strict, plus Path of Building 2 to test tree routes.
@@ -105,3 +112,4 @@ The manual is upfront about Path of Exile 2's state in the planner: it follows t
 - [Solved Exile](https://app.solvedexile.com/)
 - [Solved Exile manual: Path of Exile 2](https://solvedexile.com/manual/poe2)
 - [Solved Exile manual: importing builds](https://solvedexile.com/manual/importing)
+- [Gamers Calc: Path of Exile 2 calculators](https://gamerscalc.com/poe2/)
