@@ -1,22 +1,18 @@
 /**
- * Homepage: the herbarium sheet - photograph on the left plate, the garden
- * copy on the right, the ruled section index and workbenches below.
+ * Home page: the woodland threshold.
+ * A dark, misty canopy photograph holds the title; below it the reading ground
+ * opens into the start paths, the section ledger and the workbenches. All
+ * content is live from src/data/garden.js.
  */
 
 .home {
-  --muted: #6b6152;
-  --hair: rgba(201, 173, 106, 0.5);
-  padding: 3rem 0 4.5rem;
+  --home-hair: var(--hairline);
+  padding-bottom: 4.5rem;
   color: var(--ifm-font-color-base);
 }
 
-:global(html[data-theme='dark']) .home {
-  --muted: #a89b82;
-  --hair: rgba(134, 115, 71, 0.45);
-}
-
 .home ::selection {
-  background: rgba(233, 151, 0, 0.35);
+  background: rgba(215, 154, 50, 0.32);
 }
 
 .home a:focus-visible {
@@ -25,116 +21,226 @@
   border-radius: 3px;
 }
 
-/* Masthead: the photograph holds the left panel, the sheet the right. */
+/* ---------- Threshold ---------- */
 
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 3rem 3.5rem;
-  align-items: stretch;
+.threshold {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 5.25rem 0 5.5rem;
+  color: #f2e9d9;
+  background-color: #1c140f;
+  border-bottom: 1px solid rgba(224, 168, 62, 0.3);
 }
 
-.plate {
-  min-height: 27rem;
-  background-color: #2a2010;
-  background-position: 50% 45%;
-  background-size: cover;
-  box-shadow: 0 1px 2px rgba(23, 15, 0, 0.2), 0 18px 34px -22px rgba(23, 15, 0, 0.55);
+/* The author's own golden canopy becomes the dark, misty threshold ground. */
+.threshold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('/img/sdr-forest-01.jpg') 50% 38% / cover no-repeat;
+  filter: sepia(0.28) saturate(1.08) brightness(0.58) contrast(1.06);
+  transform: scale(1.03);
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.threshold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(17, 12, 9, 0.97) 0%, rgba(17, 12, 9, 0.93) 30%, rgba(17, 12, 9, 0.72) 55%, rgba(17, 12, 9, 0.36) 82%, rgba(17, 12, 9, 0.25) 100%),
+    linear-gradient(180deg, rgba(17, 12, 9, 0.55) 0%, rgba(17, 12, 9, 0.08) 28%, rgba(17, 12, 9, 0.32) 68%, #1a120d 100%),
+    radial-gradient(46% 70% at 80% 18%, rgba(224, 168, 62, 0.26), rgba(224, 168, 62, 0) 70%);
+  transition: background 0.35s ease;
+}
+
+:global(html.mist-cleared) .threshold::before {
+  opacity: 0.22;
+  filter: grayscale(0.5) brightness(0.35);
+}
+
+:global(html.mist-cleared) .threshold::after {
+  background: linear-gradient(180deg, #201711 0%, #1a120d 100%);
+}
+
+.thresholdInner {
+  position: relative;
+  z-index: 1;
 }
 
 .copy {
-  padding-top: 0.5rem;
+  min-width: 0;
+  max-width: 660px;
 }
 
 .title {
   margin: 0;
-  font-size: clamp(2rem, 3.6vw, 2.9rem);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 5.6vw, 4.85rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: #f4ecdc;
+  text-wrap: balance;
 }
 
 .tagline {
-  margin: 0.45rem 0 1.1rem;
-  color: var(--muted);
+  margin: 0.7rem 0 1.55rem;
+  color: #d2c4ad;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
 }
 
 .quick {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
 }
 
-.pill {
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 9999px;
-  color: var(--ifm-font-color-base);
-  font-size: 0.85rem;
-  font-weight: 500;
+.trailLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(240, 197, 110, 0.35);
+  color: #f1e8d8;
+  font-size: 0.95rem;
+  font-weight: 600;
   text-decoration: none;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.pill:hover {
-  border-color: var(--ifm-color-primary);
-  color: var(--ifm-link-color);
-  text-decoration: none;
+.trailLink::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 0.62em;
+  height: 0.78em;
+  background-color: var(--gold-400);
+  -webkit-mask: var(--leaf-mask) center / contain no-repeat;
+  mask: var(--leaf-mask) center / contain no-repeat;
+}
+
+.trailLink:hover {
+  border-color: var(--gold-300);
+  color: var(--gold-300);
 }
 
 .garden {
-  max-width: 66ch;
-  margin: 1.5rem 0 0;
-  color: var(--muted);
+  max-width: 62ch;
+  margin: 1.7rem 0 0;
+  color: #d8cdbc;
   font-size: 0.95rem;
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 .garden a {
+  color: var(--gold-300);
+  text-decoration-color: rgba(240, 197, 110, 0.45);
   text-underline-offset: 3px;
 }
 
-.startHeading {
-  margin: 1.6rem 0 0.3rem;
+.garden a:hover {
+  color: #ffe0a3;
+}
+
+/* ---------- Clearing below the threshold ---------- */
+
+.clear {
+  position: relative;
+  padding-top: 2.75rem;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  margin: 0 0 0.95rem;
+  border: 0;
   color: var(--ifm-heading-color);
-  font-size: 1rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  scroll-margin-top: 5rem;
+}
+
+.sectionTitle::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 0.62em;
+  height: 0.78em;
+  background-color: var(--gold-500);
+  -webkit-mask: var(--leaf-mask) center / contain no-repeat;
+  mask: var(--leaf-mask) center / contain no-repeat;
+}
+
+/* Start here: three trail heads on hairlines. */
+.startSection {
+  margin-bottom: 2.1rem;
 }
 
 .start {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 2rem;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--hair);
+  border-top: 1px solid var(--home-hair);
   list-style: none;
 }
 
 .start li {
-  border-bottom: 1px solid var(--hair);
+  border-bottom: 1px solid var(--home-hair);
 }
 
 .start a {
-  display: block;
-  padding: 0.55rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.7rem 0;
+  color: var(--ifm-link-color);
   font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
   text-underline-offset: 3px;
 }
 
-/* Index: a ruled ledger of sections, never a card grid. */
-
-.index {
-  padding-top: 2.5rem;
+.start a::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 0.55em;
+  height: 0.72em;
+  background-color: var(--gold-500);
+  -webkit-mask: var(--leaf-mask) center / contain no-repeat;
+  mask: var(--leaf-mask) center / contain no-repeat;
 }
 
+.start a:hover {
+  color: var(--ifm-link-hover-color);
+  text-decoration: underline;
+}
+
+/* Index: two columns of ruled entries, never a card grid. */
 .ledger {
-  columns: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 3rem;
-  margin: 1.5rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .ledger li {
   break-inside: avoid;
-  border-top: 1px solid var(--hair);
+  border-top: 1px solid var(--home-hair);
 }
 
 .entry {
@@ -158,49 +264,52 @@
 
 .entryTitle {
   color: var(--ifm-heading-color);
-  font-size: 1.125rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .entry:hover .entryTitle,
 .entry:focus-visible .entryTitle {
   color: var(--ifm-link-color);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 .entryCount {
-  color: var(--muted);
-  font-size: 0.85rem;
+  color: var(--muted-ink);
+  font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
 }
 
 .entryBlurb {
   display: block;
-  margin-top: 0.15rem;
-  color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.45;
+  margin-top: 0.18rem;
+  color: var(--muted-ink);
+  font-size: 0.87rem;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
-/* Workbenches: ruled links, three across. */
-
+/* Workbenches: three-across ruled links. */
 .bench {
-  margin-top: 3rem;
+  margin-top: 2.9rem;
 }
 
 .benchList {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
   gap: 1.25rem 2.5rem;
-  margin: 1.25rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .benchList li {
   padding-top: 0.85rem;
-  border-top: 1px solid var(--hair);
+  border-top: 1px solid var(--home-hair);
 }
 
 .toolLink {
@@ -216,45 +325,83 @@
 .toolName {
   display: block;
   color: var(--ifm-link-color);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
   font-weight: 600;
+  letter-spacing: -0.005em;
 }
 
 .toolLink:hover .toolName,
 .toolLink:focus-visible .toolName {
   color: var(--ifm-link-hover-color);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
 .toolBlurb {
   display: block;
-  margin-top: 0.2rem;
-  color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.5;
+  margin-top: 0.25rem;
+  color: var(--muted-ink);
+  font-size: 0.87rem;
+  line-height: 1.55;
 }
 
 @media screen and (max-width: 996px) {
-  .split {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+  .threshold {
+    padding: 3.25rem 0 3.5rem;
   }
 
-  .plate {
-    min-height: 20rem;
-  }
 }
 
 @media screen and (max-width: 768px) {
   .home {
-    padding-top: 2.25rem;
+    padding-bottom: 3rem;
   }
 
-  .plate {
-    min-height: 15rem;
+  .threshold {
+    padding: 2.5rem 0 2.75rem;
+  }
+
+  .threshold::after {
+    background:
+      linear-gradient(180deg, rgba(17, 12, 9, 0.88) 0%, rgba(17, 12, 9, 0.66) 42%, rgba(17, 12, 9, 0.76) 76%, #1a120d 100%),
+      radial-gradient(70% 44% at 72% 16%, rgba(224, 168, 62, 0.2), rgba(224, 168, 62, 0) 70%);
+  }
+
+  .title {
+    font-size: clamp(2.45rem, 12.5vw, 3.4rem);
+  }
+
+  .tagline {
+    margin-bottom: 1.2rem;
+  }
+
+  .quick {
+    gap: 0.35rem 1.1rem;
+  }
+
+  .garden {
+    margin-top: 1.35rem;
+  }
+
+  .clear {
+    padding-top: 2.1rem;
+  }
+
+  .start {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ledger {
-    columns: 1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sectionTitle {
+    font-size: 1.35rem;
+  }
+
+  .bench {
+    margin-top: 2.3rem;
   }
 }

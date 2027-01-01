@@ -3,16 +3,16 @@
    highlight). */
 
 .docusaurus-mermaid-container {
-  /* The diagram floats on the paper: no border, no wash, no shadow. */
+  /* The diagram floats on the mist: no border, no wash, no shadow. */
   margin: 1.5rem 0 2rem;
   text-align: center;
 
-  --mermaid-rule: #c9ad6a; /* gold-rule */
-  --mermaid-frame: #a36a00; /* amber-darkest */
-  --mermaid-lit: #e99700; /* amber */
-  --mermaid-lit-ink: #2a2010; /* ink, 6.77:1 on amber */
-  --mermaid-page: #fffaeb; /* parchment-page */
-  --mermaid-surface: #f8e9c8; /* parchment-shade, liftable node */
+  --mermaid-rule: #c1b6a4; /* mist shadow */
+  --mermaid-frame: #7a5a40; /* warm bark */
+  --mermaid-lit: #c88f2c; /* golden leaf */
+  --mermaid-lit-ink: #241b14; /* ink, 6.17:1 on golden leaf */
+  --mermaid-page: #e8e3d8; /* morning mist */
+  --mermaid-surface: #f2eee5; /* clearing surface, liftable node */
 }
 
 html[data-theme='dark'] .docusaurus-mermaid-container {

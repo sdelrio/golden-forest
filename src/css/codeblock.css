@@ -1,26 +1,26 @@
 /**
- * Golden Forest - Honey Wax code blocks
- * A warm opaque panel lit from above: no lid, no leaves.
- * No backdrop blur on purpose: the panel is a solid sticker, so scrolling
- * long articles never pays for a full-page composite per code block.
+ * Mistwood - bark slab code blocks.
+ * An opaque deep-bark panel with a thin gold frame and a leaf-label tab.
+ * No backdrop blur on purpose: the panel is solid, so scrolling long
+ * articles never pays for a full-page composite per code block.
  */
 
 .theme-code-block {
-    --panel-bg: rgba(247, 231, 194, 0.96);
-    --panel-frame: #c9ad6a;
-    --panel-inner: rgba(255, 255, 255, 0.8);
-    --panel-shadow: 0 16px 30px -26px rgba(163, 106, 0, 0.75);
-    --panel-glow: radial-gradient(60% 100% at 18% 0%, rgba(255, 182, 48, 0.24) 0%, rgba(255, 182, 48, 0) 72%);
-    --panel-title-bg: rgba(255, 253, 245, 0.7);
-    --panel-title-ink: #8f5d00;
-    --panel-title-border: rgba(201, 173, 106, 0.6);
+    --panel-bg: #1f1711;
+    --panel-frame: rgba(224, 168, 62, 0.32);
+    --panel-inner: rgba(255, 240, 210, 0.06);
+    --panel-shadow: 0 16px 30px -24px rgba(20, 14, 9, 0.8);
+    --panel-glow: radial-gradient(60% 100% at 18% 0%, rgba(224, 168, 62, 0.16) 0%, rgba(224, 168, 62, 0) 72%);
+    --panel-title-bg: rgba(224, 168, 62, 0.12);
+    --panel-title-ink: #f0c56e;
+    --panel-title-border: rgba(224, 168, 62, 0.3);
     /* Keeps the highlighted line's bleed equal to the plate inset. */
     --ifm-pre-padding: 0.9rem;
     position: relative;
     overflow: hidden;
     margin: 1.5rem 0;
-    padding: 2.85rem var(--ifm-pre-padding) 0.95rem;
-    border-radius: 28px 12px 35px 15px;
+    padding: 2.7rem var(--ifm-pre-padding) 0.95rem;
+    border-radius: 8px;
     background: var(--panel-bg);
     border: 1px solid var(--panel-frame);
     box-shadow: inset 0 1px 0 var(--panel-inner), var(--panel-shadow);
@@ -38,11 +38,11 @@
 }
 
 html[data-theme='dark'] .theme-code-block {
-    --panel-bg: rgba(52, 34, 4, 0.94);
+    --panel-bg: #241a0a;
     --panel-frame: rgba(255, 182, 48, 0.3);
     --panel-inner: rgba(255, 182, 48, 0.16);
     --panel-shadow: 0 20px 36px -28px rgba(0, 0, 0, 0.9);
-    --panel-glow: radial-gradient(60% 100% at 18% 0%, rgba(255, 182, 48, 0.16) 0%, rgba(255, 182, 48, 0) 70%);
+    --panel-glow: radial-gradient(60% 100% at 18% 0%, rgba(255, 182, 48, 0.12) 0%, rgba(255, 182, 48, 0) 70%);
     --panel-title-bg: rgba(255, 182, 48, 0.1);
     --panel-title-ink: #ffb630;
     --panel-title-border: rgba(255, 182, 48, 0.28);
@@ -77,22 +77,22 @@ html[data-theme='dark'] .theme-code-block {
 .theme-code-block>[class*='codeBlockTitle_'] {
     position: absolute;
     top: 11px;
-    left: 13px;
+    left: 14px;
     z-index: 3;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     width: fit-content;
     max-width: calc(100% - 100px);
     margin: 0;
-    padding: 0.2rem 0.7rem;
-    border-radius: 9999px;
+    padding: 0.18rem 0.6rem;
+    border-radius: 3px;
     background: var(--panel-title-bg);
     border: 1px solid var(--panel-title-border);
     color: var(--panel-title-ink);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -101,11 +101,11 @@ html[data-theme='dark'] .theme-code-block {
 .theme-code-block>[class*='codeBlockTitle_']::before {
     content: '';
     flex: 0 0 auto;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--ifm-color-primary);
-    box-shadow: 0 0 10px rgba(255, 166, 1, 0.9);
+    width: 0.62em;
+    height: 0.8em;
+    background-color: var(--ifm-color-primary);
+    -webkit-mask: var(--leaf-mask) center / contain no-repeat;
+    mask: var(--leaf-mask) center / contain no-repeat;
 }
 
 /* Copy and word-wrap controls: unchanged from the live site. */
@@ -121,23 +121,23 @@ html[data-theme='dark'] .theme-code-block {
 }
 
 html[data-theme='light'] [class*='codeBlockContainer_'] button[class*='copyButton_'] {
-    background: rgba(0, 0, 0, 0.05);
-    color: #3e2723;
-    border-color: rgba(62, 39, 35, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f0c56e;
+    border-color: rgba(224, 168, 62, 0.3);
 }
 
 /*
- * Syntax palette in the garden's own inks. The Prism theme ships cool greys,
- * teal and pink that belong to another world; these override the inline token
- * colours the theme writes into the markup.
+ * Syntax palette on the bark slab. The Prism theme ships cool greys, teal and
+ * pink that belong to another world; these override the inline token colours
+ * the theme writes into the markup.
  */
 [class*='codeBlockContainer_'] {
-    --syntax-plain: #2a2010;
-    --syntax-key: #8f5d00;
-    --syntax-string: #58180d;
-    --syntax-number: #7a4f00;
-    --syntax-function: #7a4f00;
-    --syntax-comment: #766649;
+    --syntax-plain: #e8dfd0;
+    --syntax-key: #f0c56e;
+    --syntax-string: #d9ad7a;
+    --syntax-number: #b9c48f;
+    --syntax-function: #f4d59a;
+    --syntax-comment: #9f917e;
 }
 
 [data-theme='dark'] [class*='codeBlockContainer_'] {
@@ -189,13 +189,13 @@ html[data-theme='light'] [class*='codeBlockContainer_'] button[class*='copyButto
     font-style: italic;
 }
 
-/* Highlighted line: an amber wash, not the stock grey strip. */
+/* Highlighted line: a soft golden wash, never a side stripe. */
 .theme-code-block .theme-code-block-highlighted-line {
-    background-color: rgba(233, 151, 0, 0.18);
-    box-shadow: inset 2px 0 0 var(--ifm-color-primary-darkest);
+    background-color: rgba(224, 168, 62, 0.16);
+    box-shadow: none;
 }
 
 [data-theme='dark'] .theme-code-block .theme-code-block-highlighted-line {
     background-color: rgba(255, 182, 48, 0.13);
-    box-shadow: inset 2px 0 0 var(--ifm-color-primary);
+    box-shadow: none;
 }

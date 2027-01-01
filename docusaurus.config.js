@@ -157,6 +157,7 @@ const config = {
 
   clientModules: [
     require.resolve('./src/client/theme-transition.js'),
+    require.resolve('./src/client/mist-toggle.js'),
     require.resolve('./src/bones/registry.js'),
     require.resolve('./src/client/bookmark-button.js'),
     require.resolve('./src/client/fallback-search.js'),
@@ -231,6 +232,11 @@ const config = {
           },
           */
           // { to: '/blog', label: 'Blog', position: 'left' },
+          {
+            type: 'html',
+            position: 'right',
+            value: '<button class="mist-toggle" type="button" aria-pressed="true" title="Lift the mist"><svg class="mist-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8.5h18M5 12.5h14M8 16.5h8"/></svg><span class="mist-toggle-label">Mist on</span></button>',
+          },
           {
             href: 'https://github.com/sdelrio/golden-forest',
             position: 'right',

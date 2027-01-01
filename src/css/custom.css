@@ -2,51 +2,114 @@
 /*
 */
 @import './tabs.css';
-/* Inconsolatafont  */
+/* Inconsolata: Mermaid playground editor face. */
 @import url('https://fonts.googleapis.com/css2?family=Inconsolata:wdth,wght@50..200,200..900&display=swap');
 
 /*
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * The Golden Forest - Mistwood design system.
+ * Tokens and the light/dark register live here; component styles live in the
+ * imported files and in the signing blocks below.
  */
 
+/* Self-hosted display voice: Bricolage Grotesque (variable, latin + latin-ext). */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('/fonts/mistwood/bricolage-grotesque-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('/fonts/mistwood/bricolage-grotesque-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
-/* You can override the default Infima variables here. */
-/* Autumn Yellow HEX #E99700 / RGB (233, 151, 0)  */
-/* https://docusaurus.io/docs/styling-layout */
-/* Infima variables https://github.com/facebook/docusaurus/issues/3955 */
 :root {
+  /* Mistwood palette: deep bark frame, morning-mist field, one golden leaf. */
+  --wood-950: #17100c;
+  --wood-900: #221911;
+  --wood-850: #291e15;
+  --wood-800: #2b1f16;
+  --wood-700: #3a2b20;
+  --wood-600: #5a3e2a;
+  --wood-500: #7a5a40;
+  --mist-50: #f6f3ec;
+  --mist-100: #f0ece3;
+  --mist-200: #e8e3d8;
+  --mist-300: #d8d1c3;
+  --mist-400: #c1b6a4;
+  --gold-300: #f0c56e;
+  --gold-400: #e0a83e;
+  --gold-500: #d79a32;
+  --gold-600: #c88f2c;
+  --gold-700: #9b6b1b;
+  --gold-800: #7e5714;
+  --rust-600: #8b4a23;
+  --rust-700: #6f3c15;
+  --rust-800: #4d290d;
+  --muted-ink: #5e4c3b;
+  --hairline: rgba(90, 65, 47, 0.22);
+  --hairline-strong: rgba(90, 65, 47, 0.34);
+  --panel-bg: #1f1711;
+  --panel-ink: #e8dfd0;
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --shadow-paper-rest: 0 2px 10px rgba(46, 32, 18, 0.14);
+  --shadow-paper-hover: 0 8px 22px rgba(46, 32, 18, 0.26);
+  --leaf-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M20.6 3.4C12 4 6.1 8.4 4.4 15c-.4 1.5-.5 3-.4 4.4 1.4.1 2.9 0 4.4-.4 6.6-1.7 11-7.6 12.2-15.6ZM18.3 4.8l.9.9L5.8 19.5l-.9-.9ZM4.4 19.6l.8.8L3.2 22l-.8-.8Z'/%3E%3C/svg%3E");
 
-  --ifm-color-primary: #e99700;
-  --ifm-color-primary-dark: #d28800;
-  --ifm-color-primary-darker: #c68000;
-  --ifm-color-primary-darkest: #a36a00;
-  --ifm-color-primary-light: #ffa601;
-  --ifm-color-primary-lighter: #ffaa0d;
-  --ifm-color-primary-lightest: #ffb630;
+  /* Infima primary ramp: golden leaf, carried from the Mistwood palette. */
+  --ifm-color-primary: #c88f2c;
+  --ifm-color-primary-dark: #b37e23;
+  --ifm-color-primary-darker: #9b6b1b;
+  --ifm-color-primary-darkest: #7e5714;
+  --ifm-color-primary-light: #dba544;
+  --ifm-color-primary-lighter: #e4b55d;
+  --ifm-color-primary-lightest: #f0cd84;
   --ifm-code-font-size: 90%;
-  --ifm-font-family-monospace: "Roboto Mono";
-  --ifm-font-weight-monospace: 300;
-  --ifm-font-size-base: 110%;
+  --ifm-font-family-monospace: "Source Code Pro", Consolas, "Ubuntu Mono", Menlo, "DejaVu Sans Mono", monospace;
+  --ifm-font-weight-monospace: 350;
+  --ifm-font-size-base: 16px;
   --ifm-font-weight-bold: 700;
   --ifm-table-cell-padding: 0.25rem;
   --ifm-heading-margin-bottom: 0.25rem;
-  /* Darker than --ifm-color-primary-darkest: that step is only 4.36:1 on the
-     paper field, below WCAG AA. Hover darkens so the link stays readable. */
-  --ifm-link-color: #8f5d00;
-  --ifm-link-hover-color: #7a4f00;
-  /* Ink and focus ring: amber at #e99700 is only 2.26:1 on the paper field,
-     below the 3:1 non-text floor, so both get their own ramp value. */
-  --ink: #2a2010;
-  --focus-ring: #8f5d00;
-  /* Status inks: dark enough to clear AA on their own 12% fill. The bright
-     hue is a fill and a dot colour only, never label text. */
+  /* Links use rust ink, not the gold fill: 7.17:1 on the mist field. */
+  --ifm-link-color: var(--rust-700);
+  --ifm-link-hover-color: var(--rust-800);
+  --ifm-heading-color: #2b1e13;
+  --ifm-font-color-base: #241b14;
+  --ifm-background-color: #e8e3d8;
+  --ifm-background-surface-color: #f0ece3;
+  --ifm-card-background-color: #f2eee5;
+  --ifm-navbar-background-color: #221911;
+  --ifm-navbar-link-color: #d9cebd;
+  --ifm-navbar-link-hover-color: var(--gold-300);
+  --ifm-footer-background-color: #1a130e;
+  --ifm-footer-color: #d9cebd;
+  --ifm-footer-link-color: #e7c98d;
+  --ifm-footer-link-hover-color: #fff3da;
+  --ifm-toc-border-color: var(--hairline);
+  --ifm-color-emphasis-100: #f4f1ea;
+  --ifm-color-emphasis-200: #ebe6dc;
+  --ifm-color-emphasis-300: #d7cfc1;
+  --ifm-color-emphasis-400: #b9ad9b;
+  --ifm-color-emphasis-500: #948573;
+  --ifm-color-emphasis-600: #6e5d4b;
+  --ifm-color-emphasis-700: #544434;
+  --ifm-color-emphasis-800: #3a2d22;
+  --ifm-color-emphasis-900: #241b14;
+  --ink: #241b14;
+  --focus-ring: #7a4512;
+  /* Status inks: dark enough to clear AA on their own 12% fill. */
   --status-fresh-ink: #146c34;
   --status-stale-ink: #96450a;
   --status-outdated-ink: #b91c1c;
-  --docusaurus-highlighted-code-line-bg: #efefef;
-  /* Handbook variables */
+  --docusaurus-highlighted-code-line-bg: rgba(224, 168, 62, 0.22);
+  /* Handbook variables (handbook register, unchanged). */
   --HB_Color_Background: #EEE5CE;
   --HB_Color_Accent: #E0E5C1;
   --HB_Color_HeaderUnderline: #C0AD6A;
@@ -58,7 +121,7 @@
   --HB_Color_Footnotes: #C9AD6A;
   --TOC: 'include';
 
-  /* D&D Parchment Theme Tokens */
+  /* D&D Parchment Theme Tokens (handbook register, unchanged). */
   --dnd-parchment-bg: #fcf5e5;
   --dnd-parchment-input-bg: #fdf1dc;
   --dnd-parchment-accent: #e69a28;
@@ -78,18 +141,43 @@
   --ifm-heading-color-light: #58180D;
   --ifm-heading-color-dark: #c68000;
 
-  --bg-table-row-odd: #f8f9fa;
-  --bg-table-row-even: #e9ecef;
+  --bg-table-row-odd: transparent;
+  --bg-table-row-even: rgba(90, 65, 47, 0.055);
 }
 
 html[data-theme='light'] {
-  --ifm-font-color-base: #2a2010;
-  --ifm-heading-color: var(--ifm-heading-color-light);
+  --ifm-font-color-base: var(--ink);
+  --ifm-heading-color: #2b1e13;
 }
 
 html[data-theme='dark'] {
   --ifm-font-color-base: #d4c4a8;
   --ifm-heading-color: var(--ifm-heading-color-dark);
+  --ifm-background-color: #170f00;
+  --ifm-background-surface-color: #1e1508;
+  --ifm-card-background-color: #211810;
+  --ifm-navbar-background-color: #170f00;
+  --ifm-footer-background-color: #120d09;
+  --ifm-footer-color: #d4c4a8;
+  --ifm-footer-link-color: #ffd98a;
+  --ifm-footer-link-hover-color: #fff3da;
+  --ifm-toc-border-color: rgba(134, 115, 71, 0.45);
+  --ifm-color-emphasis-100: #241a0a;
+  --ifm-color-emphasis-200: #2a2010;
+  --ifm-color-emphasis-300: #3f3122;
+  --ifm-color-emphasis-400: #5a4a2a;
+  --ifm-color-emphasis-500: #7a6a49;
+  --ifm-color-emphasis-600: #a89977;
+  --ifm-color-emphasis-700: #c9b993;
+  --ifm-color-emphasis-800: #ded1b3;
+  --ifm-color-emphasis-900: #eee4cd;
+  --muted-ink: #b3a386;
+  --hairline: rgba(134, 115, 71, 0.35);
+  --hairline-strong: rgba(134, 115, 71, 0.55);
+  --panel-bg: #241a0a;
+  --panel-ink: #d4c4a8;
+  --shadow-paper-rest: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-paper-hover: 0 8px 22px rgba(0, 0, 0, 0.55);
 }
 
 html[data-theme='dark'] img[alt="D&D Dragon with Dice"] {
@@ -124,60 +212,80 @@ html[data-theme='dark'] img[alt="D&D Dragon with Dice"] {
   --dnd-error-text: #e0a090;
 }
 
+::selection {
+  background: rgba(215, 154, 50, 0.32);
+  color: #241b14;
+}
+
+[data-theme='dark'] ::selection {
+  background: rgba(255, 182, 48, 0.26);
+  color: #fff6e4;
+}
+
+html {
+  caret-color: var(--ifm-link-color);
+  scrollbar-color: var(--wood-600) var(--mist-200);
+}
+
+html[data-theme='dark'] {
+  caret-color: #ffb630;
+  scrollbar-color: #5a4a2a #170f00;
+}
+
 /* ============================================
-   Terminal Window Styling — Nature Theme
-   Scoped to .terminal-window class
+   Terminal window: a dark bark slab with three golden leaf marks.
+   Scoped to .terminal-window class.
    ============================================ */
 .terminal-window {
-  border-radius: 28px 12px 35px 15px;
+  border-radius: 8px;
   overflow: hidden;
   margin: 1.5rem 0;
   position: relative;
-  padding: calc(32px + 0.25rem) 1rem 1rem 1rem;
-  background-color: #2b2b2b;
-  border: 2px solid var(--ifm-color-primary-darkest);
+  padding: calc(32px + 0.4rem) 1rem 1rem 1rem;
+  background-color: #1f1711;
+  border: 1px solid rgba(224, 168, 62, 0.3);
+  box-shadow: 0 16px 30px -24px rgba(20, 14, 9, 0.8);
 }
 
-/* Header/Wood Plaque Bar */
+/* Header bar: bark, not wood plaque. */
 .terminal-window::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 28px;
-  background: linear-gradient(to bottom, var(--ifm-color-primary-darker), var(--ifm-color-primary-darkest));
+  height: 30px;
+  background: linear-gradient(180deg, #3a2b20, #2b1f16);
   display: block;
   z-index: 1;
-  border-bottom: 2px solid var(--ifm-color-primary-darker);
+  border-bottom: 1px solid rgba(224, 168, 62, 0.25);
 }
 
-/* Leaf Controls (Trio of Wide Leaf SVGs) */
+/* Three golden leaf marks, all in the leaf family. */
 .terminal-window::after {
   content: '';
   position: absolute;
-  top: 4px;
+  top: 6px;
   left: 14px;
-  width: 85px;
-  height: 20px;
+  width: 64px;
+  height: 18px;
   z-index: 2;
   background-repeat: no-repeat;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d32f2f' d='M21,11C21,11 15,7 12,2C9,7 3,11 3,11C3,11 5,16 12,22C19,16 21,11 21,11Z'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e99700' d='M21,11C21,11 15,7 12,2C9,7 3,11 3,11C3,11 5,16 12,22C19,16 21,11 21,11Z'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23388e3c' d='M21,11C21,11 15,7 12,2C9,7 3,11 3,11C3,11 5,16 12,22C19,16 21,11 21,11Z'/%3E%3C/svg%3E");
-  background-size: 18px 18px, 18px 18px, 18px 18px;
-  background-position: 0px 0px, 20px 0px, 40px 0px;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f0c56e' d='M12 2.2c4.7 3.8 7.8 7.7 7.8 11.6 0 4.2-3.3 7.2-7.8 7.2s-7.8-3-7.8-7.2C4.2 9.9 7.3 6 12 2.2Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d79a32' d='M12 2.2c4.7 3.8 7.8 7.7 7.8 11.6 0 4.2-3.3 7.2-7.8 7.2s-7.8-3-7.8-7.2C4.2 9.9 7.3 6 12 2.2Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b97c1f' d='M12 2.2c4.7 3.8 7.8 7.7 7.8 11.6 0 4.2-3.3 7.2-7.8 7.2s-7.8-3-7.8-7.2C4.2 9.9 7.3 6 12 2.2Z'/%3E%3C/svg%3E");
+  background-size: 13px 15px, 13px 15px, 13px 15px;
+  background-position: 0 0, 20px 0, 40px 0;
 }
 
-/* Light Mode Overrides */
-html[data-theme='light'] .terminal-window {
-  background-color: var(--ifm-card-background-color);
+/* Tree-view labels inside the dark slab stay light in both themes. */
+.terminal-window .treeView-node-label {
+  fill: #efe6d6 !important;
 }
 
-html[data-theme='light'] .terminal-window::before {
-  background: linear-gradient(to bottom, var(--HB_Color_HeaderUnderline), var(--HB_Color_HeaderText));
-  border-bottom-color: var(--HB_Color_HorizontalRule);
+.terminal-window .treeView-node-line {
+  stroke: #cbbda6 !important;
 }
 
 /* SVG Responsive */
@@ -285,18 +393,16 @@ html[data-theme='light'] .terminal-window::before {
 
 
 /*
- * Nature-themed Inline Code
- * Aligned with 'The Golden Forest' schema
+ * Mistwood inline code: a small leaf-ink chip, never a paper stamp.
  */
 code {
-  background-color: var(--HB_Color_Accent);
-  color: var(--HB_Color_HeaderText);
-  border: 1px solid var(--HB_Color_HeaderUnderline);
-  padding: 0.1rem 0.3rem;
-  border-radius: 4px;
+  background-color: rgba(224, 168, 62, 0.16);
+  color: var(--rust-700);
+  border: 1px solid rgba(110, 74, 36, 0.22);
+  padding: 0.08rem 0.32rem;
+  border-radius: 3px;
   font-size: var(--ifm-code-font-size);
   vertical-align: baseline;
-  /* Align with standard text flow */
 }
 
 [data-theme='dark'] code {
@@ -318,16 +424,90 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
-  background-color: #fffaeb;
-  background-image: radial-gradient(115% 55vh at 50% -8vh, rgba(233, 151, 0, 0.13) 0%, rgba(233, 151, 0, 0) 68%);
-  background-repeat: no-repeat;
 }
 
-html[data-theme='dark'],
-html[data-theme='dark'] body {
-  background-color: #170f00;
-  background-image: radial-gradient(115% 55vh at 50% -8vh, rgba(233, 151, 0, 0.11) 0%, rgba(233, 151, 0, 0) 68%);
+/*
+ * The mist ground. A faint treeline sits in the lower-right margin, the warm
+ * glow enters from the top-right, and the reading column itself stays flat.
+ * Mist off (html.mist-cleared) reduces both registers to a quiet field.
+ */
+html {
+  background-color: #e8e3d8;
+  background-image:
+    radial-gradient(56% 42vh at 84% -4%, rgba(224, 168, 62, 0.26), rgba(224, 168, 62, 0) 70%),
+    radial-gradient(64% 40vh at 8% 10%, rgba(255, 255, 255, 0.3), transparent 72%),
+    linear-gradient(180deg, #efebe3 0%, #e8e3d8 42%, #e5dfd4 100%);
   background-repeat: no-repeat;
+  background-position: 0 0, 0 0, 0 0;
+  background-size: auto, auto, auto;
+  background-attachment: fixed;
+}
+
+body {
+  background-color: transparent;
+}
+
+html[data-theme='dark'] {
+  background-color: #170f00;
+  background-image:
+    radial-gradient(115% 55vh at 50% -8vh, rgba(233, 151, 0, 0.11) 0%, rgba(233, 151, 0, 0) 68%),
+    linear-gradient(180deg, #1b1206 0%, #170f00 42%, #140d00 100%);
+  background-repeat: no-repeat;
+  background-position: 0 0, 0 0;
+  background-size: auto, auto;
+  background-attachment: fixed;
+}
+
+html.mist-cleared {
+  background-image: none;
+  background-color: #ece8df;
+}
+
+html[data-theme='dark'].mist-cleared {
+  background-image: none;
+  background-color: #170f00;
+}
+
+/*
+ * The margin canopy: the author's own forest photograph, filtered to a soft
+ * warm shadow and held behind the reading frame with a radial mask so it
+ * lives in the margin and never under the reading column.
+ */
+.mist-margin {
+  position: fixed;
+  right: -20px;
+  bottom: -20px;
+  z-index: -1;
+  width: min(31vw, 470px);
+  height: min(62vh, 560px);
+  background: url('/img/sdr-forest-01.jpg') center / cover no-repeat;
+  -webkit-mask-image: radial-gradient(120% 110% at 100% 100%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 76%);
+  mask-image: radial-gradient(120% 110% at 100% 100%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 76%);
+  filter: sepia(0.35) saturate(0.85) contrast(1.04);
+  opacity: 0.16;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+html[data-theme='dark'] .mist-margin {
+  filter: sepia(0.2) saturate(0.65) brightness(0.6);
+  opacity: 0.2;
+}
+
+html.mist-cleared .mist-margin {
+  opacity: 0;
+}
+
+@media (max-width: 996px) {
+  .mist-margin {
+    width: 62vw;
+    height: 44vh;
+    opacity: 0.1;
+  }
+
+  html[data-theme='dark'] .mist-margin {
+    opacity: 0.12;
+  }
 }
 
 .header-github-link:hover {
@@ -367,41 +547,63 @@ html[data-theme='dark'] .header-github-link:before {
   border-color: var(--ifm-color-primary-lightest);
 }
 
-/* Estilos para encabezados en tema claro (por defecto) */
-html[data-theme='light'] .markdown h1,
-html[data-theme='light'] h2,
-h2:after,
-html[data-theme='light'] h3,
-h3:after,
-html[data-theme='light'] h4,
-html[data-theme='light'] h5,
-html[data-theme='light'] h6,
-html[data-theme='light'] th {
-  color: var(--ifm-heading-color-light);
+/*
+ * Headings: Bricolage Grotesque for the display voice. D&D pages carry their
+ * own handbook faces and colours (custom-dnd.css), so the global heading
+ * rules here stay low-specificity.
+ */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
-/* Estilos para encabezados en tema oscuro */
-html[data-theme='dark'] .markdown h1,
-html[data-theme='dark'] h2,
-h2::after,
-html[data-theme='dark'] h3,
-h3::after,
-html[data-theme='dark'] h4,
-html[data-theme='dark'] h5,
-html[data-theme='dark'] h6,
-html[data-theme='dark'] th {
-  color: var(--ifm-heading-color-dark);
+h1 {
+  line-height: 1.06;
 }
 
-/* Color del subrayado para h2 en tema oscuro */
-html[data-theme='dark'] h2 {
-  border-bottom: 2px solid rgb(134, 115, 71);
+h2 {
+  line-height: 1.16;
 }
 
-/* Estilo para h2 con subrayado de ancho completo */
-html h2 {
+h3 {
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+/* The world's h2 opener is a golden leaf, not an underline. */
+html:not([class*="-doc-id-DnD/"]) h2 {
+  border-bottom: 0;
+}
+
+html:not([class*="-doc-id-DnD/"]) .markdown h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.42em;
+  margin-top: 2.15rem;
+  margin-bottom: 0.85rem;
+}
+
+html:not([class*="-doc-id-DnD/"]) .markdown h2::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 0.62em;
+  height: 0.78em;
+  background-color: var(--gold-500);
+  -webkit-mask: var(--leaf-mask) center / contain no-repeat;
+  mask: var(--leaf-mask) center / contain no-repeat;
+  transform: translateY(0.06em);
+}
+
+/* D&D keeps the ruled handbook heading it has always had. */
+html[class*="-doc-id-DnD/"] h2 {
   border-bottom: 2px solid rgb(201, 173, 106);
-  /* Subrayado dorado */
+}
+
+html[class*="-doc-id-DnD/"][data-theme='dark'] h2 {
+  border-bottom-color: rgb(134, 115, 71);
 }
 
 /* Estilo para h3: subrayado que se extiende */
@@ -434,22 +636,15 @@ html h2 {
   /* Incluye padding y border en el width */
 }
 
-/* Aplicar el SVG */
-.markdown hr {
-  background-image: url('/img/divider-02.svg');
-}
-
-.markdown hr {
-  height: 20px;
-  /* La altura de tu SVG. Ajusta según el 'height' de tu viewBox */
-  background-repeat: no-repeat;
-  background-position: left top;
-  /* Ajuste si la imagen no cubre todo el alto */
-  background-size: 100% auto;
-  margin: 0.33rem 0;
-  /* Espacio para el HR, ajusta según sea necesario */
-  background-color: transparent;
-  /* docusaurus sobreescribe transparencias en algunos elementos */
+/* Mistwood section break: two warm hairlines holding a single golden leaf. */
+html:not([class*="-doc-id-DnD/"]) .markdown hr {
+  height: 22px;
+  border: 0;
+  margin: 2.2rem 0;
+  background:
+    linear-gradient(90deg, transparent, var(--hairline-strong)) left center / calc(50% - 24px) 1px no-repeat,
+    linear-gradient(90deg, var(--hairline-strong), transparent) right center / calc(50% - 24px) 1px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b97c1f' d='M12 2.2c4.7 3.8 7.8 7.7 7.8 11.6 0 4.2-3.3 7.2-7.8 7.2s-7.8-3-7.8-7.2C4.2 9.9 7.3 6 12 2.2ZM12 20.6V23'/%3E%3C/svg%3E") center / 14px 17px no-repeat;
 }
 
 @import './table.css';
@@ -474,16 +669,19 @@ html h2 {
 }
 
 
-[data-theme='light'] .navbar {
-  background: linear-gradient(-90deg, rgba(252, 239, 212, 1) 0%, var(--ifm-navbar-background-color) 1%, var(--ifm-navbar-background-color) 99%, rgba(252, 239, 212, 1) 100%);
+.navbar {
+  background: var(--ifm-navbar-background-color);
+  border-bottom: 1px solid rgba(224, 168, 62, 0.28);
+  box-shadow: none;
 }
 
 [data-theme='dark'] .navbar {
-  background: linear-gradient(-90deg, rgba(83, 56, 0, 1) 0%, var(--ifm-navbar-background-color) 1%, var(--ifm-navbar-background-color) 99%, rgba(83, 56, 0, 1) 100%);
+  border-bottom-color: rgba(224, 168, 62, 0.18);
 }
 
 .footer {
-  background: linear-gradient(0deg, var(--ifm-footer-background-color) 0%, var(--ifm-footer-background-color) 90%, #404040 100%);
+  background: linear-gradient(180deg, var(--ifm-footer-background-color) 0%, #140e0a 100%);
+  border-top: 1px solid rgba(224, 168, 62, 0.18);
 }
 
 .table-of-contents {
@@ -566,39 +764,46 @@ html h2 {
   height: 100%;
 }
 
-/* One grove look for every card in doc content: intro tiles, section index
+/* One clearing look for every card in doc content: intro tiles, section index
    pages (DocCardList) and plain <Card> components inside articles. */
 .grove-tile.card,
 .theme-doc-card-container,
 .markdown .card {
   width: 100%;
-  gap: 0.5rem;
-  border: 1px solid rgba(201, 173, 106, 0.5);
-  border-radius: 28px 12px 35px 15px;
+  gap: 0.55rem;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
   background: var(--ifm-card-background-color);
-  box-shadow: 0 1px 4px rgba(163, 106, 0, 0.12);
+  box-shadow: var(--shadow-paper-rest);
   transition: box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out, transform 0.2s ease-in-out;
 }
 
 .grove-tile.card:hover,
-.grove-tile.card:focus-visible,
+.grove-tile.card:focus-within,
 .theme-doc-card-container:hover,
-.theme-doc-card-container:focus-visible,
+.theme-doc-card-container:focus-within,
 .markdown .card:hover,
-.markdown .card:focus-visible {
-  border-color: var(--ifm-color-primary-dark);
-  box-shadow: 0 5px 14px rgba(163, 106, 0, 0.7);
+.markdown .card:focus-within {
+  border-color: var(--gold-600);
+  box-shadow: var(--shadow-paper-hover);
   transform: translateY(-2px);
 }
 
-/* gold hairline at the foot of every tile, pushed down by margin-top: auto */
+.grove-tile.card:focus-visible,
+.theme-doc-card-container:focus-visible,
+.markdown .card:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* A golden hairline at the foot of every tile, pushed down by margin-top: auto. */
 .grove-tile.card::after,
 .theme-doc-card-container::after,
 .markdown .card::after {
   content: '';
   margin-top: auto;
   height: 1px;
-  background: linear-gradient(90deg, #c9ad6a, rgba(201, 173, 106, 0));
+  background: linear-gradient(90deg, rgba(215, 154, 50, 0.7), rgba(215, 154, 50, 0));
 }
 
 /* Tile copy: tighter rhythm and no lone word on the last line */
@@ -880,3 +1085,605 @@ html h2 {
 }
 
 /* Kept under prefers-reduced-motion: scroll-scrubbed position indicator, not decoration. */
+
+/* ==========================================================================
+   Mistwood chrome
+   Deep-bark masthead and trunk rail, a mist-pale clearing, golden leaf marks.
+   ========================================================================== */
+
+:root {
+  --ifm-navbar-height: 64px;
+  --doc-sidebar-width: 280px;
+  --ifm-heading-font-family: var(--font-display);
+  --ifm-font-size-base: 16px;
+}
+
+/* ---------- Masthead ---------- */
+
+.navbar {
+  height: var(--ifm-navbar-height);
+  background: var(--ifm-navbar-background-color);
+  border-bottom: 1px solid rgba(224, 168, 62, 0.28);
+  box-shadow: none;
+  padding: 0 1.35rem 0 1.5rem;
+}
+
+.navbar__brand {
+  margin-right: 1rem;
+  gap: 0.55rem;
+}
+
+.navbar__logo {
+  height: 30px;
+  width: 30px;
+  margin-right: 0.45rem;
+}
+
+.navbar__logo img,
+[class*='sidebarLogo'] img {
+  filter: brightness(0) invert(0.92) sepia(0.18);
+}
+
+.navbar__title {
+  color: #f3ead9;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.navbar__brand:hover .navbar__title {
+  color: #fff6e6;
+}
+
+.navbar .navbar__link {
+  color: #d9cebd;
+  font-size: 0.9rem;
+  transition: color 0.15s ease;
+}
+
+.navbar .navbar__link:hover,
+.navbar .navbar__link:focus-visible {
+  color: var(--gold-300);
+}
+
+/* Active nav link: a golden leaf mark and gold label, never a pill. */
+html[data-theme='light'] .navbar .navbar__link--active,
+html[data-theme='dark'] .navbar .navbar__link--active {
+  background: transparent;
+  border-radius: 0;
+  color: var(--gold-300);
+  font-weight: 600;
+}
+
+html[data-theme='light'] .navbar .navbar__link--active::before,
+html[data-theme='dark'] .navbar .navbar__link--active::before {
+  content: "";
+  display: inline-block;
+  width: 0.62em;
+  height: 0.78em;
+  margin-right: 0.38em;
+  background-color: var(--gold-400);
+  -webkit-mask: var(--leaf-mask) center / contain no-repeat;
+  mask: var(--leaf-mask) center / contain no-repeat;
+  vertical-align: -0.04em;
+}
+
+html[data-theme='light'] .navbar .navbar__link--active:hover,
+html[data-theme='dark'] .navbar .navbar__link--active:hover {
+  color: #f8d996;
+}
+
+.navbar .navbar__items--right {
+  gap: 0.85rem;
+}
+
+.navbar .navbar__toggle {
+  color: #e9e2d5;
+}
+
+.navbar .header-github-link {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+}
+
+html[data-theme='light'] .header-github-link:before {
+  filter: brightness(0) invert(0.9) sepia(0.2);
+}
+
+.navbar [class*='colorModeToggle'],
+.navbar [class*='toggleButton'] {
+  color: #d9cebd;
+}
+
+.navbar [class*='toggleButton']:hover {
+  color: var(--gold-300);
+}
+
+.navbar [class*='colorModeToggle'] button:focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 2px;
+}
+
+/* DocSearch button on the dark masthead. */
+.navbar .DocSearch-Button {
+  height: 38px;
+  min-width: 220px;
+  padding: 0 10px 0 13px;
+  margin-left: 4px;
+  border: 1px solid rgba(233, 196, 116, 0.28);
+  border-radius: 8px;
+  background: #2e2219;
+  color: #cbbda6;
+  box-shadow: none;
+  font-family: inherit;
+}
+
+.navbar .DocSearch-Button:hover,
+.navbar .DocSearch-Button:focus-visible {
+  background: #37291d;
+  border-color: rgba(233, 196, 116, 0.55);
+  box-shadow: none;
+}
+
+.navbar .DocSearch-Button:focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 2px;
+}
+
+.navbar .DocSearch-Button .DocSearch-Search-Icon {
+  width: 18px;
+  height: 18px;
+  color: #d9cebd;
+}
+
+.navbar .DocSearch-Button-Placeholder {
+  padding: 0 8px;
+  color: #cbbda6;
+  font-size: 0.84rem;
+}
+
+.navbar .DocSearch-Button-Key {
+  height: 20px;
+  min-width: auto;
+  margin: 0;
+  padding: 0 5px;
+  border: 1px solid rgba(233, 196, 116, 0.25);
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: #b9aa94;
+  font-size: 0.66rem;
+}
+
+/* ---------- Mist control ---------- */
+
+.mist-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 34px;
+  padding: 0 0.8rem;
+  border: 1px solid rgba(233, 196, 116, 0.35);
+  border-radius: 999px;
+  background: rgba(224, 168, 62, 0.1);
+  color: var(--gold-300);
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mist-toggle:hover {
+  background: rgba(224, 168, 62, 0.18);
+  border-color: rgba(233, 196, 116, 0.6);
+  color: #f8d996;
+}
+
+.mist-toggle:focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 2px;
+}
+
+.mist-toggle-icon {
+  width: 16px;
+  height: 14px;
+  flex: none;
+}
+
+/* ---------- Trunk rail (docs sidebar) ---------- */
+
+.theme-doc-sidebar-container {
+  background: var(--wood-800);
+  border-right: 1px solid rgba(224, 168, 62, 0.18);
+}
+
+.theme-doc-sidebar-container .menu {
+  background: transparent;
+  padding: 0.6rem 0.7rem 0.8rem;
+}
+
+.theme-doc-sidebar-container .menu__link {
+  border-radius: 6px;
+  color: #d9cebd;
+  line-height: 1.35;
+  padding: 0.36rem 0.6rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-doc-sidebar-container .menu__link--sublist {
+  color: #efe5d4;
+}
+
+.theme-doc-sidebar-container .theme-doc-sidebar-menu .menu__list .menu__list .menu__link {
+  color: #cbbda6;
+}
+
+.theme-doc-sidebar-container .menu__link:hover,
+.theme-doc-sidebar-container .menu__list-item-collapsible:hover {
+  background: rgba(224, 168, 62, 0.1);
+  color: #f0d08a;
+}
+
+.theme-doc-sidebar-container .menu__caret,
+.theme-doc-sidebar-container .menu__link--sublist-caret:after {
+  color: #cbbda6;
+}
+
+.theme-doc-sidebar-container .menu__caret:hover {
+  background: rgba(224, 168, 62, 0.12);
+}
+
+html[data-theme] .theme-doc-sidebar-container .theme-doc-sidebar-menu .menu__link--active {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  color: var(--gold-300);
+  font-weight: 600;
+}
+
+html[data-theme] .theme-doc-sidebar-container .theme-doc-sidebar-menu .menu__link--active:hover {
+  background: rgba(224, 168, 62, 0.08);
+  color: #f8d996;
+}
+
+/* Only the current page carries the leaf and the warm row. */
+html[data-theme] .theme-doc-sidebar-container .theme-doc-sidebar-menu .menu__link--active[aria-current='page'] {
+  gap: 0.42em;
+  background: rgba(224, 168, 62, 0.16);
+}
+
+html[data-theme] .theme-doc-sidebar-container .theme-doc-sidebar-menu .menu__link--active[aria-current='page']:hover {
+  background: rgba(224, 168, 62, 0.24);
+}
+
+.theme-doc-sidebar-container .theme-doc-sidebar-menu .menu__link--active[aria-current='page']::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 0.62em;
+  height: 0.78em;
+  background-color: var(--gold-400);
+  -webkit-mask: var(--leaf-mask) center / contain no-repeat;
+  mask: var(--leaf-mask) center / contain no-repeat;
+}
+
+html .theme-doc-sidebar-container [class*='collapseSidebarButton_'] {
+  border-top-color: rgba(224, 168, 62, 0.2);
+  background-color: transparent;
+  color: #cbbda6;
+  box-shadow: none;
+}
+
+html .theme-doc-sidebar-container [class*='collapseSidebarButton_']:hover {
+  background-color: rgba(224, 168, 62, 0.12);
+  box-shadow: none;
+  color: var(--gold-300);
+}
+
+html .theme-doc-sidebar-container [class*='collapseSidebarButton_'] svg,
+html .theme-doc-sidebar-container [class*='expandButton_'] svg {
+  color: var(--gold-400);
+}
+
+html .theme-doc-sidebar-container [class*='expandButton_'] {
+  background-color: transparent;
+  color: var(--gold-400);
+}
+
+html .theme-doc-sidebar-container [class*='expandButton_']:hover,
+html .theme-doc-sidebar-container [class*='expandButton_']:focus {
+  background-color: rgba(224, 168, 62, 0.12);
+}
+
+.theme-doc-sidebar-container [class*='sidebarLogo'] b {
+  color: #f3ead9;
+  font-family: var(--font-display);
+}
+
+/* Mobile drawer inherits the same dark wood. */
+.navbar-sidebar {
+  background: var(--wood-900);
+  color: #e9e2d5;
+}
+
+.navbar-sidebar__backdrop {
+  background: rgba(18, 13, 9, 0.72);
+}
+
+.navbar-sidebar .menu__link {
+  color: #e9e2d5;
+}
+
+.navbar-sidebar .menu__link:hover,
+.navbar-sidebar .menu__link--active {
+  color: var(--gold-300);
+}
+
+.navbar-sidebar__brand .navbar__title {
+  color: #f3ead9;
+}
+
+.navbar-sidebar__items .menu__list-item-collapsible:hover {
+  background: rgba(224, 168, 62, 0.1);
+}
+
+/* ---------- Breadcrumbs ---------- */
+
+.breadcrumbs__link {
+  border-radius: 4px;
+  color: var(--muted-ink);
+  padding: 0.18rem 0.35rem;
+  background: transparent;
+}
+
+.breadcrumbs__link:hover {
+  background: rgba(224, 168, 62, 0.12);
+  color: var(--ifm-link-color);
+}
+
+.breadcrumbs__link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+html[data-theme] .breadcrumbs__item--active .breadcrumbs__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38em;
+  padding: 0.18rem 0.35rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+}
+
+.breadcrumbs__item--active .breadcrumbs__link::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 0.62em;
+  height: 0.78em;
+  background-color: var(--gold-500);
+  -webkit-mask: var(--leaf-mask) center / contain no-repeat;
+  mask: var(--leaf-mask) center / contain no-repeat;
+}
+
+/* ---------- Reading rail (right TOC) ---------- */
+
+.table-of-contents.table-of-contents__left-border {
+  border-left: 1px solid var(--hairline-strong);
+  padding-left: 0.85rem;
+}
+
+.table-of-contents .table-of-contents__link {
+  color: var(--muted-ink);
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.table-of-contents .table-of-contents__link:hover {
+  color: var(--ifm-link-color);
+}
+
+.table-of-contents .table-of-contents__link--active {
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+}
+
+.table-of-contents .table-of-contents__link--active::before {
+  content: "";
+  position: absolute;
+  left: -1em;
+  top: 0.4em;
+  width: 0.62em;
+  height: 0.78em;
+  background-color: var(--gold-500);
+  -webkit-mask: var(--leaf-mask) center / contain no-repeat;
+  mask: var(--leaf-mask) center / contain no-repeat;
+}
+
+/* ---------- Clearing: reading layout, links and tables ---------- */
+
+.theme-doc-markdown {
+  max-width: 700px;
+}
+
+.markdown a {
+  text-underline-offset: 0.17em;
+  text-decoration-thickness: 0.06em;
+}
+
+html:not([class*="-doc-id-DnD/"]) .markdown table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+html:not([class*="-doc-id-DnD/"]) .markdown table th {
+  padding: 0.42rem 0.7rem 0.48rem 0;
+  border-bottom: 1px solid var(--hairline-strong);
+  background: transparent;
+  color: var(--muted-ink);
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+html:not([class*="-doc-id-DnD/"]) .markdown table td {
+  padding: 0.55rem 0.7rem 0.55rem 0;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+}
+
+html:not([class*="-doc-id-DnD/"]) .markdown table tr:last-child td {
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* Reading progress: a golden thread at the masthead edge. */
+.reading-progress {
+  background: linear-gradient(90deg, var(--gold-800), var(--gold-400));
+}
+
+/* Focus rings on the paper ground stay dark enough to see. */
+html:not([class*="-doc-id-DnD/"]) a:focus-visible,
+html:not([class*="-doc-id-DnD/"]) button:focus-visible,
+html:not([class*="-doc-id-DnD/"]) summary:focus-visible {
+  outline-color: var(--focus-ring);
+}
+
+.navbar a:focus-visible,
+.navbar button:focus-visible,
+.theme-doc-sidebar-container a:focus-visible,
+.theme-doc-sidebar-container button:focus-visible {
+  outline-color: var(--gold-300);
+}
+
+/* Intro illustration: the old woodcut trees warm into the golden leaf. */
+.intro-hero > p img {
+  opacity: 0.82;
+  filter: sepia(0.7) saturate(1.6) hue-rotate(-28deg) brightness(0.88);
+}
+
+/* ---------- Small screens: compact masthead, icon-only search and mist ---------- */
+
+.mist-toggle-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 996px) {
+  .navbar {
+    padding: 0 0.85rem;
+    gap: 0.35rem;
+  }
+
+  .navbar__brand {
+    min-width: 0;
+    margin-right: 0.2rem;
+  }
+
+  .navbar__logo {
+    width: 26px;
+    height: 26px;
+    margin-right: 0.35rem;
+  }
+
+  .navbar__title {
+    font-size: 1.08rem;
+  }
+
+  .navbar .navbar__items--right {
+    gap: 0.45rem;
+    min-width: 0;
+    margin-right: 44px;
+  }
+
+  /* Docusaurus hides custom navbar items on phones; surface the Mist control
+     as a compact button just left of the search button. */
+  .navbar .navbar__items--right > .navbar__item:has(.mist-toggle) {
+    display: inline-flex !important;
+    align-items: center;
+  }
+
+  .navbar .mist-toggle {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .navbar .mist-toggle-label {
+    display: none;
+  }
+
+  .navbar .mist-toggle-icon {
+    width: 17px;
+    height: 15px;
+  }
+
+  .navbar .DocSearch-Button {
+    width: 38px;
+    min-width: 0;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .navbar .DocSearch-Button .DocSearch-Button-Placeholder,
+  .navbar .DocSearch-Button .DocSearch-Button-Keys {
+    display: none;
+  }
+
+  .navbar .DocSearch-Button-Container {
+    gap: 0;
+  }
+
+  .navbar .DocSearch-Button .DocSearch-Search-Icon {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+  }
+
+  .navbar .navbar__items--right .header-github-link {
+    display: none;
+  }
+}
+
+/* Mobile drawer: the mist control reads as a labeled row beside the nav links. */
+.navbar .navbar-sidebar .mist-toggle {
+  width: auto;
+  height: auto;
+  padding: 0.4rem 0.35rem;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #e9e2d5;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.navbar .navbar-sidebar .mist-toggle:hover {
+  background: rgba(224, 168, 62, 0.12);
+  color: var(--gold-300);
+}
+
+.navbar .navbar-sidebar .mist-toggle-label {
+  display: inline;
+}
+
+.navbar .navbar-sidebar .mist-toggle-icon {
+  width: 18px;
+  height: 15px;
+  color: var(--gold-400);
+}
