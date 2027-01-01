@@ -14,9 +14,9 @@ import Step from '@site/src/components/Steps/Step';
 
 # Reverse API Engineer: Turn Browser Traffic into an API Client
 
-Many websites have no public API, yet their frontend fetches structured data from private JSON endpoints. **Reverse API Engineer** (`rae`, installed as `reverse-api-engineer`) records those requests while a person or an AI agent browses, asks a coding agent to determine which calls matter, and writes a runnable client in Python, TypeScript, Go or seven other languages. It then executes the client against the live site and reports whether the data actually came back.
+Many websites have no public API, yet their frontend fetches structured data from private JSON endpoints. **Reverse API Engineer** (short name `rae`, installed as `reverse-api-engineer`) records those requests while a person or an AI agent browses, asks a coding agent to determine which calls matter, and writes a runnable client in Python, TypeScript, Go or seven other languages. It then executes the client against the live site and reports whether the data actually came back.
 
-It is a local CLI under the MIT license, written in Python and maintained by kalil0321. Unlike a scraping framework, its output is source code you own: a client file, a README with permission and rate-limit guidance, and an optional CLI or MCP server. No browser is needed after generation unless the site relies on JavaScript challenges.
+It is a local CLI under the MIT license, written in Python and maintained by kalil0321. Unlike a scraping framework, its output is source code you own: a client file, a README with permission and rate-limit guidance, and an optional CLI or MCP server. The generated client is plain code and needs no browser at runtime, though endpoints may still require session credentials, anti-bot libraries or a token computed by the page.
 
 ## How It Works
 
@@ -75,7 +75,7 @@ flowchart TB
 | `manual` | You browse while rae records. Switch with `Shift+Tab`. | Your installed Chrome (dedicated `rae` profile or a window of your own). Always saves a recording. | Signed-in sites, 2FA, captchas or a precise click path. |
 | `engineer` | Edits or regenerates a client from an existing recording. | Uses the saved HAR. | Iterating on fields, pagination or output language. |
 
-The default browser provider is `chrome-mcp`, which drives your real Chrome profile. That makes signed-in sites work, but it **does not save a HAR**, so those runs cannot be re-engineered later. If you expect to iterate, set `agent_provider` to `auto` in `/settings` before the first run.
+The default browser provider is `chrome-mcp`, which drives your real Chrome profile. That makes signed-in sites work, but it **does not save a HAR**, so `engineer` cannot reuse those runs (you can still continue the conversation with `/resume`). If you expect to iterate on the capture itself, set `agent_provider` to `auto` in `/settings` before the first run.
 
 ## Installation and Setup
 
@@ -103,10 +103,10 @@ reverse-api-engineer agent --headless --dry-run -u https://example.com/jobs \
 
 ### Prerequisites
 
-- **An agent backend.** Claude is the default and uses your Claude Code sign-in or `ANTHROPIC_API_KEY`. Codex, Copilot, Cursor, OpenCode, Hermes, Antigravity CLI and the Antigravity SDK are selectable in `/settings`; Codex, Copilot and Antigravity require optional extras.
-- **Node.js 20.19 or later** for agent mode, because the browser tooling is launched over MCP through npx.
-- **Chrome 146 or later** for a visible `chrome-mcp` run, with remote debugging enabled at `chrome://inspect/#remote-debugging`. Add `--headless` to launch a separate browser with no setup and no logged-in sessions.
-- **Playwright Chromium** only when Chrome is missing and you use manual mode; install the `[manual]` extra and run `playwright install chromium`.
+- **An agent backend.** Claude is the default and uses your Claude Code sign-in or `ANTHROPIC_API_KEY`. Codex, Copilot, Cursor, OpenCode, Hermes, Antigravity CLI and the Antigravity SDK are selectable in `/settings`; Codex, Copilot and the Antigravity SDK require optional extras, and Hermes can only revise an existing recording rather than capture a new one.
+- **Node.js 20.19 or later with `npm`** for agent mode, because the browser tooling is launched over MCP through `npx`. The Cursor SDK needs Node.js 22.13+, and a sandboxed OpenCode server needs 22.12+.
+- **Chrome 146 or later** for a visible `chrome-mcp` run, with Chrome left running and remote debugging enabled at `chrome://inspect/#remote-debugging`. Add `--headless` to launch a separate browser with no setup and no logged-in sessions.
+- **Playwright Chromium** only when Chrome is missing and you use manual mode; install the `[manual]` extra (with `uv tool`, add `--with-executables-from playwright`) and run `playwright install chromium`.
 
 ## Quick Start
 
@@ -136,12 +136,14 @@ reverse-api-engineer agent --headless --dry-run -u https://example.com/jobs \
     reverse-api-engineer run <run_id> --file api_client.py
     reverse-api-engineer check <run_id> --file api_client.py
     ```
+
+    `check` saves the first successful answer as a baseline and compares later runs against it.
   </Step>
 </Steps>
 
 ### Output Languages and Extras
 
-Clients can be generated in Python (default), JavaScript, TypeScript, Go, Java, C#, PHP, Ruby, C or PowerShell. For Python, JavaScript and TypeScript, `/settings` can also request a `cli.*` wrapper or an `mcp_server.*` wrapper. The runner expects the language's toolchain to be installed before `run` is used, and Java and PowerShell reject extra arguments from the runner.
+Clients can be generated in Python (default), JavaScript, TypeScript, Go, Java, C#, PHP, Ruby, C or PowerShell. For Python, JavaScript and TypeScript, `/settings` can also request a `cli.*` wrapper or an `mcp_server.*` wrapper. The runner expects the language's toolchain to be installed before `run` is used; C also needs a POSIX toolchain with libcurl headers, PowerShell needs `pwsh` 7+, and Java and PowerShell reject extra arguments from the runner.
 
 ## Using It from Scripts and Coding Agents
 
@@ -152,7 +154,7 @@ Clients can be generated in Python (default), JavaScript, TypeScript, Go, Java, 
 | `list --json` | Find saved runs by prompt, model or mode. |
 | `show --json` | Inspect the latest or a specific run, including paths and HAR count. |
 | `batch sites.txt -p "..." --parallel 4` | Run the same goal across many sites, with per-job outcomes and optional shared budget. |
-| `check <run_id> --json` | Compare the client's current output with the last baseline and flag missing items or fields. |
+| `check <run_id> --json` | Save a baseline on first use, then flag missing items or fields; `--accept` saves an expected change. |
 | `purge --older-than 30` | Remove old recordings, conversations and optionally generated clients. |
 
 rae also ships a project skill for coding assistants, so Claude Code, Codex, Cursor or OpenCode can find existing clients and drive the CLI themselves:
@@ -172,10 +174,10 @@ npx skills add kalil0321/reverse-api-engineer
 ## When Not to Use It
 
 - **An official API or SDK already covers the data.** Use it first; it is supported, stable and usually allowed by the terms.
-- **The site's terms, robots.txt or the law prohibit this access.** The generated README summarizes robots.txt and access details, but confirming permission is your responsibility. This is not a tool for bypassing authorization or scraping private data.
+- **The site's terms, robots.txt or the law prohibit this access.** The generated README records what robots.txt says about the endpoints the client calls, but confirming permission is your responsibility. This is not a tool for bypassing authorization or scraping private data.
 - **The site relies on captchas, 2FA or aggressive bot detection.** rae does not try to defeat them. Capture the signed-in flow yourself in manual mode instead.
 - **You need zero-LLM, deterministic scraping.** A direct HTTP or browser scraper such as [Scrapling](scrapling.md) is cheaper and simpler.
-- **You only need HTML text, not the underlying data feed.** A client that parses markup is more brittle than one calling the site's JSON endpoints.
+- **You only need rendered HTML text, or the page has no JSON behind it.** There is no private data feed to recover, and parsing markup is better left to a scraper.
 - **You need production guarantees or SLAs.** This is a local beta-stage tool whose output is model-written code and still needs review.
 
 ## Speed, Cost and Limits
@@ -186,17 +188,17 @@ Practical ways to keep runs fast and cheap:
 
 - Keep recordings short. Show one search, the next page and one detail item instead of wandering through the site.
 - Use manual mode for authenticated flows so the agent does not spend turns guessing logins.
-- Preview with `--dry-run`, set `--max-cost` per run, and cap `--max-total-cost` for batch jobs. Claude and OpenCode enforce these limits, though an in-flight call can overshoot.
+- Preview with `--dry-run`, set `--max-cost` per run, and cap `--max-total-cost` for batch jobs. Claude and OpenCode enforce these limits, though an in-flight call can overshoot; other SDKs refuse cost flags before starting.
 - Choose a lower `--effort` or a smaller model for straightforward endpoints; use a stronger model for paginated or authenticated APIs.
 - Reuse a saved HAR with `engineer` instead of capturing again.
 
 Known limits to plan around:
 
 - `chrome-mcp` saves no HAR, so `engineer` refuses those runs. Use `auto` or manual mode when you want to iterate.
-- Hidden credential masking is best effort. It misses some SDK and command-output paths, and prompts, page content and screenshots can still expose secrets. Use a test account and keep `.env` and HAR files private.
+- Hidden credential masking is best effort. It is off with the `agent-browser` provider and when a remote OpenCode server starts the browser, and it misses some SDK and command-output paths. Prompts, page content and screenshots can still expose secrets, so use a test account and keep `.env`, HAR and message files private.
 - Sessions expire. A client that hardcodes or caches cookies will fail later; regenerate or make it read fresh credentials.
-- `--sandbox` covers generation only. Later `run` and `check` executions happen outside the sandbox, and `check` is refused while isolation is enabled.
-- Sandboxed runs require Claude or OpenCode on macOS or Linux, with limited language and browser combinations.
+- `--sandbox` covers generation only; later `run` and `check` executions happen outside the sandbox. Sandboxed runs require the Claude or OpenCode SDK on macOS, Linux or WSL, with limited language and browser combinations.
+- **Isolated engineering** (`--isolated` or `"isolated": true`) builds a client from a saved HAR with only a local Ollama model and no agent tools; it works with `engineer` alone and refuses capture, `run`, `check` and batch. The model sees a summary of the requests, not the raw HAR, though route names and JSON keys can still contain personal data.
 
 ## Issues and Fixes
 
@@ -206,15 +208,15 @@ Known limits to plan around:
 | --- | --- | --- |
 | `chrome-mcp:auto-connect` error | Chrome is closed, too old or remote debugging is off. | Open Chrome 146+, enable `chrome://inspect/#remote-debugging`, accept the connection prompt when the run starts, or add `--headless` for public sites. |
 | Headed run ends quickly without a client | Chrome's connection prompt went unanswered. | Watch Chrome and accept the prompt, then rerun. |
-| `engineer` exits `2` with "captured with chrome-mcp" | That provider keeps no HAR. | Rerun `agent` with a sharper goal, or set `agent_provider` to `auto` for future captures. |
+| `engineer` exits `2` with "captured with chrome-mcp" | That provider keeps no HAR. | Continue the conversation with `/resume`, rerun `agent` with a sharper goal, or set `agent_provider` to `auto` for future captures. |
 | `node` or `npx` not found | Node.js is missing or older than 20.19. | Install Node.js 20.19+ and confirm it is on `PATH`. |
 | `config_invalid` | Bad value in `~/.reverse-api/config.json`, or an unknown SDK/provider. | Run `agent --dry-run` to find the named setting and correct it in `/settings`. |
 | `secret_in_output` | A generated file contains a literal credential outside `.env`. | Move it into `.env` and rerun `engineer` with "read it from .env", or edit the client manually. |
 | `budget_exceeded` | `--max-cost` was reached, possibly leaving an unfinished client. | Inspect `script_path`, narrow the goal or raise the limit. |
-| Client runs but returns empty or wrong data | Missing endpoint, wrong pagination, or UI-only state. | Read `report.endpoints`, `report.warnings` and `report.sample`; rerun with a goal that exercises page 2, or use `engineer`. |
+| Client runs but returns empty or wrong data | Missing endpoint, wrong pagination, or UI-only state. | Read `report.endpoints`, `report.sample` and `warnings`; rerun with a goal that exercises page 2, or use `engineer`. |
 | Auth works once, then fails | Captured cookies or tokens expired. | Regenerate the client or change it to read fresh credentials from the environment. |
-| Site shows a captcha, 2FA or device check | Automated browsing is blocked. | Do not bypass. Capture the flow in manual mode with your own browser, then use `engineer`. |
-| `check` fails or refuses | Output is not JSON, arguments changed, or isolation is on. | Make the client print only JSON, keep arguments identical, or disable isolation for checks. |
+| Site shows a captcha, 2FA or device check | Automated browsing is blocked. | Do not bypass. Capture the flow in manual mode with your own browser, then refine the client with `engineer` if needed. |
+| `check` fails or refuses | Output is not JSON, isolation is on, or the arguments changed so a new baseline starts. | Make the client print only JSON, keep arguments identical to reuse the baseline, or disable isolation for checks. |
 | Run stalls after closing the browser | Older `rae-playwright-mcp` on Node 26. | Fetch the current MCP release or upgrade rae. |
 
 </Accordion>
