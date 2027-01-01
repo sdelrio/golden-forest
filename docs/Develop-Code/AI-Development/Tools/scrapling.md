@@ -315,4 +315,7 @@ claude mcp add ScraplingServer "$(which scrapling-mcp)"
   <Card title="Lightpanda Headless Browser" icon="mdi:zap" href="lightpanda">
     Zig-based engine focused on high-concurrency crawling with a small memory footprint.
   </Card>
+  <Card title="Reverse API Engineer" icon="mdi:api" href="reverse-api-engineer">
+    Capture browser traffic and generate a typed API client instead of scraping markup.
+  </Card>
 </CardGroup>
