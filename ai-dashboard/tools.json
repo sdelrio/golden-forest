@@ -1303,6 +1303,31 @@
     "docPath": "/docs/Develop-Code/AI-Development/Skills/remotion-skills"
   },
   {
+    "id": "reverse-api-engineer",
+    "name": "Reverse API Engineer",
+    "description": "Local CLI that records browser traffic and uses an AI coding agent to generate a runnable API client in Python, TypeScript, Go and seven other languages.",
+    "category": "tools",
+    "github": "https://github.com/kalil0321/reverse-api-engineer",
+    "npm": null,
+    "pip": "reverse-api-engineer",
+    "install": "uv tool install reverse-api-engineer",
+    "site": "https://reverseapi.dev/",
+    "license": "MIT",
+    "tags": [
+      "api",
+      "reverse-engineering",
+      "web-scraping",
+      "code-generation"
+    ],
+    "supportedBy": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "opencode"
+    ],
+    "docPath": "/docs/Develop-Code/AI-Development/Tools/reverse-api-engineer"
+  },
+  {
     "id": "rtk",
     "name": "RTK (Rust Token Killer)",
     "description": "Token optimization middleware in Rust that reduces LLM consumption by 60-90% for AI coding agents.",
