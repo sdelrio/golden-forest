@@ -18,9 +18,9 @@ It is aimed at developers and DevOps engineers who want systems-level performanc
 The compiler is built around short feedback loops rather than start-from-scratch builds.
 
 - `blood check` reuses earlier results. Checking a one-line change to a compiler function in Blood's own 3.6 million lines took about 0.2 seconds.
-- `blood test` skips tests whose inputs and dependencies cannot have changed.
+- `blood test` skips tests whose results cannot have changed.
 - WebAssembly output is compact: the benchmark module is reported 25% to 27% smaller than the Rust version after gzip.
-- Ownership is checked at compile time with no runtime garbage collector, avoiding pauses and keeping memory use predictable.
+- No garbage collector means no GC pauses, so latency and memory use stay predictable.
 
 :::info
 The speed claims come from Blood's own repository and benchmark suite. There is no independent production benchmark yet, and the compiler is pre-alpha, so measure your own workloads rather than treating these numbers as guarantees.
@@ -34,7 +34,7 @@ Ownership is explicit and checked at compile time:
 
 - Parameters are read borrows by default; `mut` grants exclusive access and `move` transfers ownership.
 - `let` bindings are mutable, and values are affine unless marked `@derive(Copy)` or `linear`.
-- `str`, `Vec<T>` and small buffers avoid reference counting; `Shared<T>` and channels use atomic reference counting for cross-task sharing.
+- `str`, `Vec<T>` and other buffers have no hidden reference counting, and strings up to 23 bytes store inline; `Shared<T>` and channels use atomic reference counting for cross-task sharing.
 - Recursive values and generics work, but there are no lifetime annotations to write.
 
 Failure handling is part of the signature. A function declares `fails { E }`, and callers propagate with `?`, supply a default with `??`, or match with `catch`; there is no `.unwrap()`. Integer overflow, out-of-bounds indexing and UTF-8 slicing violations trap instead of silently corrupting data, and `@overflow(wrap)` opts into wrapping arithmetic where needed.
@@ -62,7 +62,7 @@ Key pieces:
 - **Service replacement.** `provide { std.sys.MemFs }`, `std.sys.Clock.Test`, `Env.Test` and `Stdio.Capture` give each test a deterministic environment. Crash sweeps can replay power loss around file system writes via `std.sim`.
 - **Property-based testing.** A test taking `(seed: u64)` seeds trials; `(seed: u64, mut t: std.Tape)` generates inputs and shrinks a failing `assert` to a small example. Run it with `--seed`, `--seeds`, `--fuzz`, and reproduce failures with `--replay`.
 - **Model checking.** The `verify` package adds `verify.property` and `verify.compare`, plus `Model<S, A>` drivers to explore states, check liveness, test conformance and linearizability. Results are reported as `Proved`, `Bounded`, `Sampled`, `Violated` or `Unknown`; `ReachTracker` catches vacuous passes.
-- **Deterministic concurrency.** `blood test --engine vm` runs `std.tasks.Tasks.Deterministic` on fibers with virtual time, so `race` and sleeps are repeatable. Native tests run forks inline and are less deterministic.
+- **Deterministic concurrency.** `blood test --engine vm` runs `std.tasks.Tasks.Deterministic` on fibers with virtual time, so `race` and sleeps are repeatable. Native tests run forks inline and are less deterministic; real services or `Tasks.Live` can force a test onto the native engine, which `--engine vm` refuses.
 
 Tests support attributes such as `@tag("slow")`, `@skip("why")`, `@timeout(ms: 500)` and `@target(os: "linux")`, with `--tag`, `--skip-tag`, `--list` and `-k` for filtering. `blood test` exits with code 2 when no test matches.
 
@@ -89,7 +89,7 @@ Blood does not choose a crypto or TLS backend for you. Packages such as `http`, 
 
 | Option | Status | Use it for |
 | --- | --- | --- |
-| `crypto.awslc` + `tls.awslc` | Wraps audited AWS-LC and Argon2, auto-downloaded and linked into the binary | Real applications; requires `allow_ffi: true` in `package.blood` |
+| `crypto.awslc` + `tls.awslc` | Wraps audited AWS-LC and the reference Argon2 library, auto-downloaded and linked into the binary | Real applications; requires `allow_ffi: true` in `package.blood` |
 | `crypto.Unaudited` + `tls.Unaudited` | Pure Blood, in progress and unaudited | Tests and experiments only |
 | `tls.Disabled` | Rejects any TLS connection | Plain local `http://` or unencrypted databases |
 
@@ -145,7 +145,7 @@ Supported hosts are macOS 15+ on Apple Silicon with Xcode Command Line Tools (Ap
 - **Missing language features.** There is no `dyn` dispatch, no associated types, no generic trait methods, no arithmetic operator overloading, no implicit sharing, no `as` casts (use `to_u64()` and friends), and no `Map.iter()` or `Vec.iter()`. There is no `String` or `Substring` type: use `str` or `std.bytes.Bytes`.
 - **Failure and trap semantics.** Failures propagate explicitly through `fails` and `?`; uncaught failures exit with code 1, traps (such as overflow or bounds violations) exit with code 101 in built programs. Integer conversions wrap, so clamp input when that matters.
 - **Hash maps are unseeded.** Use `std.SecureMap` for keys from untrusted sources.
-- **Platform gaps.** Windows is experimental. Native GPU UI on Linux needs Clang 19+, a Vulkan driver, `wgpu-native` v29 and Wayland/XCB/xkbcommon/fontconfig development packages; on macOS it needs Xcode Command Line Tools 16.3+.
+- **Platform gaps.** Windows is experimental, and on Windows `blood update`, toolchain downloads, `blood toolchain default` and `blood rewrite --apply` are unavailable; re-run the installer to upgrade. Native GPU UI on Linux needs Clang 19+, a Vulkan driver, `wgpu-native` v29 in `/usr/local`, and development packages for Wayland, XCB, xkbcommon, FreeType, HarfBuzz and Fontconfig; on macOS it needs Xcode Command Line Tools 16.3+.
 - **No guaranteed tail calls.** Use `loop` with `continue(...)` instead of relying on recursion depth.
 - **Repo default branch.** The GitHub repository defaults to `dev`, not `main`, so source links and raw file URLs use `dev`.
 
@@ -155,5 +155,5 @@ Supported hosts are macOS 15+ on Apple Silicon with Xcode Command Line Tools (Ap
 - [GitHub Repository](https://github.com/anomalyco/blood)
 - [Language Guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md)
 - [Testing and Verification Guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md)
-- [Traps and Current Gaps](https://github.com/anomalyco/blood/blob/dev/docs/guide/traps.md)
+- [Traps, Gotchas and Current Gaps](https://github.com/anomalyco/blood/blob/dev/docs/guide/traps.md)
 - [YouTube: Blood Is SO MUCH Better Than You Think (Not Just for AI Agents)](https://youtu.be/GIL1i7oURWo)
