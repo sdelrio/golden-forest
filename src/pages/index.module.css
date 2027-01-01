@@ -256,12 +256,53 @@
   column-gap: 3rem;
   margin: 0;
   padding: 0;
+  border-bottom: 1px solid var(--home-hair);
   list-style: none;
 }
 
 .ledger li {
   break-inside: avoid;
   border-top: 1px solid var(--home-hair);
+}
+
+/* A golden leaf settles onto the rule of the row being tended. */
+.ledger li,
+.benchList li {
+  position: relative;
+  transition: border-color 0.15s ease;
+}
+
+.ledger li::before,
+.benchList li::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 0.58em;
+  height: 0.74em;
+  background-color: var(--gold-500);
+  -webkit-mask: var(--leaf-mask) center / contain no-repeat;
+  mask: var(--leaf-mask) center / contain no-repeat;
+  opacity: 0;
+  transform: translateY(-4px) rotate(-14deg);
+  transform-origin: 20% 95%;
+  transition: opacity 0.15s ease, transform 180ms var(--expo-out);
+  pointer-events: none;
+}
+
+.ledger li:hover,
+.ledger li:focus-within,
+.benchList li:hover,
+.benchList li:focus-within {
+  border-top-color: var(--gold-600);
+}
+
+.ledger li:hover::before,
+.ledger li:focus-within::before,
+.benchList li:hover::before,
+.benchList li:focus-within::before {
+  opacity: 1;
+  transform: translateY(0) rotate(0);
 }
 
 .entry {
@@ -289,14 +330,32 @@
   font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: -0.01em;
+  transition: color 0.15s ease;
+}
+
+.entryCount {
+  flex: none;
+  color: var(--muted-ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  transition: color 0.15s ease;
 }
 
 .entry:hover .entryTitle,
 .entry:focus-visible .entryTitle {
-  color: var(--ifm-link-color);
+  color: var(--ifm-link-hover-color);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
+}
+
+.entry:hover .entryCount,
+.entry:focus-visible .entryCount,
+.entry:hover .entryBlurb,
+.entry:focus-visible .entryBlurb {
+  color: var(--ifm-link-color);
 }
 
 .entryBlurb {
@@ -306,6 +365,7 @@
   font-size: 0.87rem;
   line-height: 1.5;
   text-wrap: pretty;
+  transition: color 0.15s ease;
 }
 
 /* Workbenches: three-across ruled links. */
@@ -315,10 +375,11 @@
 
 .benchList {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
-  gap: 1.25rem 2.5rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem 2.25rem;
   margin: 0;
   padding: 0;
+  border-bottom: 1px solid var(--home-hair);
   list-style: none;
 }
 
@@ -339,11 +400,12 @@
 
 .toolName {
   display: block;
-  color: var(--ifm-link-color);
+  color: var(--ifm-heading-color);
   font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-size: 1.08rem;
   font-weight: 600;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.01em;
+  transition: color 0.15s ease;
 }
 
 .toolLink:hover .toolName,
@@ -360,6 +422,19 @@
   color: var(--muted-ink);
   font-size: 0.87rem;
   line-height: 1.55;
+  text-wrap: pretty;
+  transition: color 0.15s ease;
+}
+
+.toolLink:hover .toolBlurb,
+.toolLink:focus-visible .toolBlurb {
+  color: var(--ifm-link-color);
+}
+
+@media screen and (max-width: 1199px) {
+  .benchList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media screen and (max-width: 996px) {
@@ -412,12 +487,24 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .benchList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .sectionTitle {
     font-size: 1.35rem;
   }
 
   .bench {
     margin-top: 2.3rem;
+  }
+}
+
+/* Touch has no hover: skip the per-row leaf elements entirely. */
+@media (hover: none) {
+  .ledger li::before,
+  .benchList li::before {
+    display: none;
   }
 }
 
@@ -435,6 +522,19 @@
   .trailLink:focus-visible::before,
   .start a:hover::before,
   .start a:focus-visible::before {
+    transform: none;
+  }
+
+  .ledger li::before,
+  .benchList li::before {
+    transform: none;
+    transition: none;
+  }
+
+  .ledger li:hover::before,
+  .ledger li:focus-within::before,
+  .benchList li:hover::before,
+  .benchList li:focus-within::before {
     transform: none;
   }
 }
