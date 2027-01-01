@@ -77,7 +77,6 @@ export default function Home() {
                   <Link className={styles.entry} to={section.to}>
                     <span className={styles.entryHead}>
                       <span className={styles.entryTitle}>{section.label}</span>
-                      <span className={styles.entryCount}>{section.count}</span>
                     </span>
                     <span className={styles.entryBlurb}>{section.blurb}</span>
                   </Link>

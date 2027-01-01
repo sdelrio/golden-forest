@@ -23,10 +23,6 @@ if (typeof document !== 'undefined') {
       if (btn.getAttribute('aria-pressed') !== pressed) btn.setAttribute('aria-pressed', pressed);
       const title = cleared ? 'Restore the mist' : 'Lift the mist';
       if (btn.getAttribute('title') !== title) btn.setAttribute('title', title);
-      if (btn.getAttribute('aria-label') !== title) btn.setAttribute('aria-label', title);
-      const label = btn.querySelector('.mist-toggle-label');
-      const text = cleared ? 'Mist off' : 'Mist on';
-      if (label && label.textContent !== text) label.textContent = text;
     });
   };
 

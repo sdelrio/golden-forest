@@ -235,7 +235,7 @@ const config = {
           {
             type: 'html',
             position: 'right',
-            value: '<button class="mist-toggle" type="button" aria-pressed="true" aria-label="Lift the mist" title="Lift the mist"><svg class="mist-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8.5h18M5 12.5h14M8 16.5h8"/></svg><span class="mist-toggle-label">Mist on</span></button>',
+            value: '<button class="mist-toggle" type="button" aria-pressed="true" aria-label="Mist" title="Lift the mist"><svg class="mist-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8.5h18M5 12.5h14M8 16.5h8"/></svg><span class="mist-toggle-label">Mist</span></button>',
           },
           {
             href: 'https://github.com/sdelrio/golden-forest',
